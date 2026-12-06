@@ -2645,7 +2645,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-06 05:02 UTC';
+var BUILD_TS='2026-12-06 16:07 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3004,8 +3004,8 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
   function localTodayStr(){ var t = new Date(); function p(n){ return (n < 10 ? "0" : "") + n; } return t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); }
   // 数据截至时间按浏览者本地日期显示：updated_at 是 UTC，直接 slice 会在 UTC 跨日后显示成用户眼里的「明天」（2026-10-21 晚实测）
   function fmtDateLocal(ts){ if (!ts) return ""; var d = new Date(ts); if (isNaN(d)) return String(ts).slice(0, 10); function p(n){ return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
-  // 待还账单语义（2026-10-21 铁律）：优先消费写库时的解读结论 statement_status（paid/due/unknown，由 statement_status_compute.py 依据最低还款与已入账还款流水判定）——banner 与待还合计只认解读，不再自行拿原始账单额+到期日推断逾期。paid/unknown 一律不计待还；仅当解读列缺失（旧数据）才回退最低还款口径：min_payment=0 视为已结清、缺失时按账单额计。
-  function stmtOwed(a){ var stmt = a.statement_balance == null ? 0 : Number(a.statement_balance); if (stmt <= 0) return 0; if (a.statement_status) return a.statement_status === "due" ? stmt : 0; if (a.min_payment != null && Number(a.min_payment) <= 0) return 0; return stmt; }
+  // 待还账单语义（2026-10-21 铁律，2026-12-07 补 overdue 口径）：优先消费写库时的解读结论 statement_status（paid/due/overdue/unknown，由 statement_status_compute.py 依据最低还款与已入账还款流水判定；overdue 仅当 Plaid is_overdue 为真时写入）——banner 与待还合计只认解读，不再自行拿原始账单额+到期日推断逾期；“due 但到期日已过”不等于逾期（还款在途时 Plaid 仍报 is_overdue=false，见 2026-12-06 Smartly ··1875 实案：$572.46 还款 12-05 已发起未落账、到期日 12-06 已过，Plaid is_overdue 仍为 false）。paid/unknown 一律不计待还；仅当解读列缺失（旧数据）才回退最低还款口径：min_payment=0 视为已结清、缺失时按账单额计。
+  function stmtOwed(a){ var stmt = a.statement_balance == null ? 0 : Number(a.statement_balance); if (stmt <= 0) return 0; if (a.statement_status) return (a.statement_status === "due" || a.statement_status === "overdue") ? stmt : 0; if (a.min_payment != null && Number(a.min_payment) <= 0) return 0; return stmt; }
   function dueInWindow(rows, n){ var s = 0; rows.forEach(function(a){ if (!a.due_date) return; var stmt = stmtOwed(a); if (stmt <= 0) return; var dd = daysFromToday(a.due_date); if (dd !== null && dd >= -3 && dd < n) s += stmt; }); return s; }
   function cashPrimary(){ if (!CASH) return null; var sum = 0, n = 0, single = null, sav = 0, cd = 0; CASH.forEach(function(a){ var av = a.available == null ? (a.balance == null ? 0 : Number(a.balance)) : Number(a.available); if (a.kind === "checking") { sum += av; n++; single = { a: a, av: av }; } else if (a.kind === "savings") { sav += av; } else if (a.kind === "cd") { cd += av; } }); if (!n) return null; return { sum: sum, n: n, single: n === 1 ? single : null, sav: sav, cd: cd }; }
   function renderCover(){
@@ -3024,7 +3024,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
   function renderAlerts(){
     var b = $("alertBanner"); if (!b || !ACCT) return;
     var alerts = [];
-    ACCT.forEach(function(a){ var stmt = stmtOwed(a); var dd = daysFromToday(a.due_date); if (a.due_date && stmt > 0 && dd !== null && dd < 0) alerts.push({ lv: "red", txt: "🔴 <b>账单已逾期</b>：" + esc(a.card_name) + (a.mask ? " ··" + esc(a.mask) : "") + " 账单余额 " + money(stmt) + " 已于 " + esc(a.due_date) + " 到期，请尽快还款" }); });
+    ACCT.forEach(function(a){ var stmt = stmtOwed(a); var dd = daysFromToday(a.due_date); if (stmt > 0 && (a.statement_status === "overdue" || (!a.statement_status && a.due_date && dd !== null && dd < 0))) alerts.push({ lv: "red", txt: "🔴 <b>账单已逾期</b>：" + esc(a.card_name) + (a.mask ? " ··" + esc(a.mask) : "") + " 账单余额 " + money(stmt) + " 已于 " + esc(a.due_date) + " 到期，请尽快还款" }); });
     if (CASH) { var cp = cashPrimary(); if (cp) { var d14 = dueInWindow(ACCT, 14); if (d14 > cp.sum) alerts.push({ lv: "red", txt: "🔴 <b>还款资金缺口</b>：14 天内到期账单 " + money(d14) + "，Checking 可用 " + money(cp.sum) + "，差额 " + money(d14 - cp.sum) + "——记得从 Savings 挪钱或提前安排" }); } }
     ACCT.forEach(function(a){ if (a.credit_limit != null && Number(a.credit_limit) > 0) { var u = Number(a.balance || 0) / Number(a.credit_limit); if (u >= 0.5) alerts.push({ lv: "orange", txt: "🟠 <b>额度吃紧</b>：" + esc(a.card_name) + (a.mask ? " ··" + esc(a.mask) : "") + " 利用率 " + Math.round(u * 100) + "%（余额 " + money(a.balance) + " / 额度 " + money(a.credit_limit) + "）" }); } });
     if (!alerts.length) { b.style.display = "none"; b.innerHTML = ""; b.className = ""; return; }
@@ -3327,7 +3327,8 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
           var owed = stmtOwed(a);
           var dd = (a.due_date && owed > 0) ? daysTo(a.due_date) : null;
           var cls = "acct-box", chips = "";
-          if (a.statement_status === "paid" && stmt > 0) chips += "<span class='acct-chip paid-chip'>账单已还清</span>";
+          if (a.statement_status === "overdue") chips += "<span class='acct-chip due-chip'>账单已逾期</span>";
+          else if (a.statement_status === "paid" && stmt > 0) chips += "<span class='acct-chip paid-chip'>账单已还清</span>";
           else if (a.statement_status === "due") chips += "<span class='acct-chip due-chip'>账单待还</span>";
           else if (a.statement_status === "unknown") chips += "<span class='acct-chip warn-chip'>账单状态未知</span>";
           if (bal === 0) cls += " dim";
