@@ -264,7 +264,7 @@
 <!-- RECOMMENDATIONS - Grouped -->
 <div class="section rec-section">
 <h2>🎯 消费推荐速查 <span class="xlink" onclick="goTab('cards')">→ 💳 卡片看单卡详情</span></h2>
-<p style="color:#888;font-size:0.72em;margin:-4px 0 12px">💱 等效返现按 TPG 2026-10 估值：MR 2.0¢｜UR 2.05¢｜Bilt 2.2¢（转Hyatt按2.5¢）｜Atmos 1.55¢｜Marriott 0.7¢ —— 实际价值看你换什么</p>
+<p style="color:#888;font-size:0.72em;margin:-4px 0 12px">💱 等效返现按 TPG 2026-12 估值：MR 2.0¢｜UR 2.1¢｜Bilt 2.2¢（转Hyatt按2.5¢）｜Atmos 1.55¢｜Marriott 0.7¢ —— 实际价值看你换什么</p>
 
 <!-- Group: Daily -->
 <div class="group-header open" onclick="this.classList.toggle('open')"><h3>🛒 日常消费</h3><span class="garrow">›</span></div>
@@ -286,7 +286,7 @@
 
 <script>
 // ===== 消费推荐：数据驱动渲染（改季度只改 REC_ROTATION / 候选数据，禁止手改推荐行）=====
-var REC_CPP = { UR: 2.05, MR: 2.0, Bilt: 2.5, Atmos: 1.55, Marriott: 0.7, cash: 1.0 };
+var REC_CPP = { UR: 2.1, MR: 2.0, Bilt: 2.5, Atmos: 1.55, Marriott: 0.7, cash: 1.0 };
 var REC_ROTATION = {
   quarter: "2026Q4", qLabel: "Q4(10-12月)",
   chase: { cats: { grocery: 5, dining: 5, redcross: 5 }, cap: 1500, activateBy: "12/14" },
@@ -819,7 +819,7 @@ renderRecs();
 <div class="tab-page" id="tp-redeem">
 <div class="section reco-section">
 <h2>🎁 积分兑换指南 <span style="font-size:0.55em;color:#888">(数字全部有来源)</span></h2>
-<p style="color:#888;font-size:0.78em;margin-bottom:10px">每个体系怎么换最值、最高返现比例怎么达成。基准估值：TPG 2026-10（MR 2.0¢｜UR 2.05¢｜Bilt 2.2¢｜Atmos 1.55¢｜Marriott 0.7¢）——下面是<span style="color:#ffd93d">真实兑换案例</span>能达到的价值上限。</p>
+<p style="color:#888;font-size:0.78em;margin-bottom:10px">每个体系怎么换最值、最高返现比例怎么达成。基准估值：TPG 2026-12（MR 2.0¢｜UR 2.1¢｜Bilt 2.2¢｜Atmos 1.55¢｜Marriott 0.7¢）——下面是<span style="color:#ffd93d">真实兑换案例</span>能达到的价值上限。</p>
 <!-- REDEEM-CONTENT-START -->
 <div class="reco-tier">📐 先看懂公式</div>
 <div class="reco-card">
@@ -844,7 +844,7 @@ renderRecs();
 </ul></div>
 </div>
 
-<div class="reco-tier">💳 Chase Ultimate Rewards <span style="font-size:0.7em;color:#888">基准 2.05¢</span></div>
+<div class="reco-tier">💳 Chase Ultimate Rewards <span style="font-size:0.7em;color:#888">基准 2.1¢</span></div>
 <div class="reco-card">
 <div class="rc-head"><span class="rc-name">转分伙伴</span></div>
 <div class="rc-sec">Hyatt（<b>CSR 1:1 永久</b>；CSP/Ink Preferred 2026-10-01 起 <b>4:3</b>）｜United 1:1｜Southwest 1:1</div>
@@ -903,7 +903,7 @@ renderRecs();
 <li>步骤：① 5 晚连住触发免第 5 晚 ② 房券可 top-up 加点数升级到更贵酒店 ③ Marriott 积分贬值快，有就早点烧</li>
 </ul></div>
 </div>
-<p style="color:#666;font-size:0.72em;margin-top:8px">📚 数据口径：TPG 2026-10 估值／AwardWallet／10xtravel 现行 Atmos 表／Thrifty Traveler／onpointswithkids（Hyatt 新表）／creditpoints.cash（2026-08 实战）／liveandletsfly／OMAAT。cpp =（现金价−税费）÷ 里程数，均为实测口径、不是承诺。兑换表会贬值，出行前请以官网实时为准。</p>
+<p style="color:#666;font-size:0.72em;margin-top:8px">📚 数据口径：TPG 2026-12 估值／AwardWallet／10xtravel 现行 Atmos 表／Thrifty Traveler／onpointswithkids（Hyatt 新表）／creditpoints.cash（2026-08 实战）／liveandletsfly／OMAAT。cpp =（现金价−税费）÷ 里程数，均为实测口径、不是承诺。兑换表会贬值，出行前请以官网实时为准。</p>
 <!-- REDEEM-CONTENT-END -->
 </div>
 </div>
@@ -1018,7 +1018,7 @@ renderRecs();
 <div class="tab-page" id="tp-updates">
 <!-- CHANGELOG -->
 <div class="section changelog-section">
-<h2>📢 卡片动态追踪 <span style="font-size:0.55em;color:#888">最近更新 <span id="ch-updated">2026-12-07</span> · 每周一自动检查</span></h2>
+<h2>📢 卡片动态追踪 <span style="font-size:0.55em;color:#888">最近更新 <span id="ch-updated">2026-12-10</span> · 每周一自动检查</span></h2>
 <div class="status-card">
 <div class="st-row"><span class="st-label">🔄 检查频率</span><span>每周一 ~09:13（太平洋时间）自动检查</span></div>
 <div class="st-row"><span class="st-label">✅ 上次更新</span><span id="st-last">—</span></div>
@@ -1027,6 +1027,9 @@ renderRecs();
 <div class="st-tags-row"><span class="st-label">👀 追踪项目</span><div class="st-tags"><span>季度 5% 类别</span><span>年费·credits·福利变化</span><span>开卡奖励</span><span>贬值·转分 bonus</span><span>博主爆料</span><span>行动节点倒计时</span></div></div>
 </div>
 <!-- CHANGELOG-START -->
+<div class="change-item"><span class="ch-date">2026-12-10</span><span class="ch-tag new">NEW</span><div class="ch-text"><b>TPG 12 月点值：UR 2.05→2.1¢，本站推荐点值同步上调</b>——TPG 12/1 发布 12 月估值（12/8 更新）：Chase UR 从 2.05¢ 涨到 2.1¢，主因是 Chase 新增国泰 Asia Miles 与澳航 Qantas 两个 1:1 转分伙伴（见 11-18 条）；MR 仍 2.0¢、Bilt 2.2¢不变，万豪 0.75→0.7¢（本站早已是 0.7¢，不用改）。对你：UR 更值钱了，CSR 的 UR 消费推荐等效返现跟着上调约 2.4%；本站 REC_CPP 与三处基准文案已同步改成 2.1¢，推荐引擎自动重算，无需你操作。（来源：<a href="https://thepointsguy.com/loyalty-programs/monthly-valuations">TPG 12 月估值</a>）</div></div>
+
+<div class="change-item"><span class="ch-date">2026-12-10</span><span class="ch-tag new">NEW</span><div class="ch-text"><b>CSR DoorDash 每月优惠 $25→$35（10/1 起，补记）</b>——Chase 10/1 起把 CSR 的 DoorDash 餐厅 $5/月优惠改成 $15/月、且不限餐厅（外卖/生鲜/日用都能用），另两笔 $10/月非餐厅优惠不变，DashPass 会员每月合计最高 $35（年 $420），免费 DashPass 延至 2029-12-31。对你：三笔优惠须分三单用、当月过期不累计；你在北京用不上，回美国后每月记得领满——CSR 降级（2027-05-11）前一直有效。（来源：<a href="https://thriftytraveler.com/news/credit-card/chase-sapphire-reserve-doordash-credit-increase/">Thrifty Traveler</a> / <a href="https://www.joinkudos.com/blog/doordash-dashpass-free-with-chase-cards">Kudos</a>）</div></div>
 <div class="change-item"><span class="ch-date">2026-12-07</span><span class="ch-tag new">NEW</span><div class="ch-text"><b>Hyatt 2027 计划改版（11/18 官宣，补记）：Milestone 奖励从 10 晚起、奖励可叠加，环球客丢免费停车</b>——2027-01-01 起：Milestone Rewards 从 10 晚（原 20 晚）起领，每 10 晚一档至 150 晚；同一住宿可叠加多项奖励（套房升级 + Guest of Honor + 免费停车等）；所有奖励统一 365 天有效期；新增 Delta 奖励选项。收紧的一刀：环球客在积分房晚的免费停车不再是自动福利，改成 Milestone 可选项（现有环球客过渡到 2028-02-29）；My Hyatt Concierge 同样改成可选项。积分房价表本身没动。对你：你不是环球客，停车那刀不影响你；10 晚起就有奖励对偶尔住 Hyatt 的你是小利好；Bilt→Hyatt 仍按 1:1 到 12/31（见 11-07 条），有明确 Hyatt 房晚计划的仍先转。（来源：<a href="https://awardwallet.com/news/world-of-hyatt/hyatt-introduces-new-milestone-rewards-more/">AwardWallet</a> / <a href="https://pointsatelier.com/world-of-hyatt-2027-changes/">Points Atelier</a>，11/18–11/21）</div></div>
 
 <div class="change-item"><span class="ch-date">2026-12-02</span><span class="ch-tag new">NEW</span><div class="ch-text"><b>Discover 2027 Q1 轮转类别公布：超市 + 家居建材 + 百货，12/1 起可激活</b>——Discover 12/1 公布 2027 年 Q1（1/1–3/31）5% 类别：超市（不含 Walmart / Target）、家居建材店、百货，$1,500 合计上限；12/1 起即可激活，激活后消费才算、不追溯。对你：Discover it ··8877 本季（Q4 餐饮/娱乐/水电）用到 12/31，Q1 改刷超市+家居+百货；Chase Q1 也是超市 5%（+流媒体），两张卡超市重叠，Q1 超市先看哪张剩余额度多。12 月内记得先把 Q1 激活开了。（来源：Doctor of Credit 12/1 / Capital One 新闻稿）</div></div>
@@ -1037,16 +1040,14 @@ renderRecs();
 <div class="change-item"><span class="ch-date">2026-11-18</span><div class="ch-text"><b>Chase UR 新增两家转分伙伴：国泰 Asia Miles 与澳航 Qantas，均为 1:1</b>——Chase 11/18 官宣，Ultimate Rewards 新增国泰航空 Asia Miles 与澳洲航空 Qantas Frequent Flyer，1,000 UR 换 1,000 里程，无开局转分 bonus；这是 Chase 约 5 年来首次新增航司伙伴（上次是 2021 年加航 Aeroplan），UR 伙伴总数增至 16 家（12 家航司 + 4 家酒店）。对你：持 CSR 的 UR 现在能 1:1 换国泰里程了——国泰是此前 UR 到不了的一家大航司，换亚洲线（尤其经香港）多了一条路；Amex MR 换国泰今年 3 月已贬为 1,000:800，UR 的 1:1 更划算。先查好票再转，转出不可撤回；Qantas 历来每次转分 bonus 都是 20%，可等以后加成再动。（来源：InsideFlyer / The Points Party / Family Points Guide，11/18）</div></div>
 
 <div class="change-item"><span class="ch-date">2026-11-18</span><div class="ch-text"><b>Chase UR→Virgin Atlantic 40% 转分 bonus，至 12/30</b>——Doctor of Credit 11/17 更新：UR 转 Virgin Atlantic 有 40% 加成（1,000 UR 变 1,400 Virgin 点），至 12 月 30 日。注意别跟 11-16 条的 MR→Virgin 30%（至 11/30）混淆——这是 UR 的另一档，比例更高、窗口更长。对你：有 CSR 的 UR 且想换维珍/伙伴票（如飞伦敦）时先算这档；先查好票再转，转出不可撤回。（来源：<a href="https://www.doctorofcredit.com/2026/11/17/">Doctor of Credit</a> / CardPolo 11/18）</div></div>
-<div class="change-item"><span class="ch-date">2026-11-16</span><div class="ch-text"><b>11 月转分 bonus 汇总（更新）：IHG 80% / Wyndham 30% 已于 12/3 到期，新增 UR→Virgin Atlantic 40% 至 12/30</b>——仍在跑的两档：MR→Marriott 35% 至 12/10（1,000 MR 变 1,350 万豪分）、UR→Virgin Atlantic 40% 至 12/30（11/19 新增，1,000 UR 变 1,400 Virgin 点）。已到期：UR→IHG 80% / Wyndham 30%（12/3 截止）、UR→Avios 30%（12/1）、MR→Virgin Atlantic 30%（11/30）。新增：11/9 起 MR 可转 Fanatics FanCash，1,000 MR = $10 FanCash（约 1¢/分），是 MR 首个非航司酒店转分伙伴——但价值只有 MR 正常估值的一半左右，FanCash 还会过期，除非正好要买 Fanatics 球衣装备，否则别转。对你：一律先查好票再转，转出不可撤回；MR→Marriott 这档 12/10 截止，想用万豪分订 12 月行程的抓紧。（来源：<a href="https://frequentmiler.com/current-point-transfer-bonuses/">Frequent Miler 11 月在跑转分表</a> / <a href="https://www.doctorofcredit.com/best-posts-last-week-year-end-card-checklist-free-turkey-more/">Doctor of Credit</a> / Fanatics 11/9 官宣 / <a href="https://thepointsguy.com/loyalty-programs/current-transfer-bonuses">TPG 12 月在跑转分表</a>）</div></div>
+<div class="change-item"><span class="ch-date">2026-11-16</span><div class="ch-text"><b>转分 bonus 汇总（12/10 更新）：MR→Marriott 35% 已到期，MR→Avianca 10% 至 12/16、UR→Virgin 40% 至 12/30 仍在跑</b>——仍在跑的两档：MR→Avianca LifeMiles 10% 至 12/16（1,000 MR 变 1,100 里程）、UR→Virgin Atlantic 40% 至 12/30（1,000 UR 变 1,400 Virgin 点）。已到期：MR→Marriott 35%（12/10 截止）、UR→IHG 80% / Wyndham 30%（12/3）、UR→Avios 30%（12/1）、MR→Virgin Atlantic 30%（11/30）。新增：11/9 起 MR 可转 Fanatics FanCash，1,000 MR = $10 FanCash（约 1¢/分），是 MR 首个非航司酒店转分伙伴——但价值只有 MR 正常估值的一半左右，FanCash 还会过期，除非正好要买 Fanatics 球衣装备，否则别转。对你：一律先查好票再转，转出不可撤回；Avianca 这档只有 10%，除非已有 LifeMiles 行程要订，否则不必专门为它转分。（来源：<a href="https://frequentmiler.com/current-point-transfer-bonuses/">Frequent Miler 11 月在跑转分表</a> / <a href="https://www.doctorofcredit.com/best-posts-last-week-year-end-card-checklist-free-turkey-more/">Doctor of Credit</a> / Fanatics 11/9 官宣 / <a href="https://thepointsguy.com/loyalty-programs/current-transfer-bonuses">TPG 12 月在跑转分表</a>）</div></div>
 <div class="change-item"><span class="ch-date">2026-11-16</span><div class="ch-text"><b>Rakuten 申 Citi Strata Premier 的返现涨到 $170</b>——Doctor of Credit 11/11 更新：经 Rakuten 链接申 Strata Premier，除 Citi 本身 60,000 TYP（3 个月消费 $4,000）外，另得 $170 返现（Rakuten 账户设为返现或 Bilt 模式时显示；若设为赚 MR 则看不到，改 Bilt 模式可拿 17,000 Bilt 分）。须同一浏览器会话内完成申请、批卡后账户至少保留 3 个月。对你：Strata Premier 仍是本站“新卡推荐”之一（$95 年费、解锁 TYP 转分）；但 60k 是这张卡的低档，80k 曾多次出现且常在 Q4，不急的话可等 80k 再申（等的话 Rakuten 通常回落到 $50 档）。（来源：<a href="https://www.doctorofcredit.com/rakuten-100-bonus-for-citi-strata-premier-signup/">Doctor of Credit</a> / <a href="https://milestomemories.com/rakuten-offer-for-citi-strata-premier/">Miles to Memories</a>）</div></div>
 <div class="change-item urgent"><span class="ch-date">2026-11-15</span><span class="ch-tag urgent">⏰ 紧急</span><div class="ch-text"><b>Bilt 2027 大改版：4% Bilt Cash 只留给老持卡人，须在 App 里主动保留</b>——Bilt 10/27 官宣（Doctor of Credit / The Points Guy / Frequent Miler 一致）：2027-01-01 起新办卡只能选 Housing-only 奖励，4% Flexible Bilt Cash 选项取消；现有持卡人（12/31 前获批）须在 App 里主动选择保留（Manage card → Bonus rewards → Flexible Bilt Cash；DoC 口径为 12/31 前，Bilt 原文为周年日前——以 App 显示的日期为准），不操作默认切 Housing-only，之后不可改回。另：Bilt Cash 即日起改为赚取后 12 个月滚动过期（原年底清零、仅 $100 结转作废）；Palladium 的 $400 酒店 credit 从 2027-01-15 起改为周年日发 $600 Bilt Cash（保留旧结构者不变）；2027 年起 Bilt Cash 订酒店每年最多用 2 次。对你：你每月 $7,000 房租走 Palladium——打开 Bilt App 看一眼当前是哪种模式、是否已选保留；另 12/31 前转 Hyatt 仍按 1:1（见 11-07 条）。（来源：<a href="https://www.doctorofcredit.com/bilt-revamps-credit-card-rewards-in-2027-discontinuing-4-bilt-cash-for-new-applicants-more/">Doctor of Credit</a> / <a href="https://thepointsguy.com/news/bilt-changes-2027">The Points Guy</a>）</div></div>
 <div class="change-item"><span class="ch-date">2026-11-13</span><div class="ch-text"><b>Chase 提前公布 2027 Q1 轮转类别：超市 + 流媒体，12/15 起激活</b>——Chase 官网日历已列出 2027-01-01–03-31 的 Freedom / Freedom Flex 5% 类别：超市（不含 Walmart / Target）与头部流媒体服务，激活后 $1,500 合计上限；激活 12/15 开放、3/14 截止（AwardWallet / DansDeals）。对你：超市 5% 将连上 Q4、连续六个月（2026-10 至 2027-03），Q4 与 Q1 是各自独立的 $1,500 额度；Q1 餐饮不再是轮转类别，Flex 餐饮回落到常驻 3%；流媒体那档具体哪些平台算数以 Chase 激活页为准，12/15 记得去 Chase App 激活 Q1。Discover 的 Q1 类别尚未公布。（来源：<a href="https://www.dansdeals.com/credit-cards/register-now-for-q4-5x-bonus-categories-finish-q3-bonus-category-spending/">DansDeals</a> / <a href="https://awardwallet.com/credit-cards/chase-ultimate-rewards/chase-freedom-categories/">AwardWallet</a> / <a href="https://milestalk.com/chase-freedom-flex-q1-2027-bonus-categories/">MilesTalk</a>）</div></div>
 
 <div class="change-item"><span class="ch-date">2026-11-10</span><div class="ch-text"><b>更正：Chase Ink Business Cash 公开奖励回落至 $750（昨日 $1,000 条作废）</b>——Doctor of Credit 今晨确认：Ink Cash / Unlimited 公开奖励标准价为 $750（75,000 分，3 个月消费 $6,000），10 月底短暂回升的 $1,000（100,000 分）已结束；BonusCeiling 11/09 亦列现价 $750。昨日站内 $1,000 条所引的 DoC 在跑开卡表已 5 天未更新，属过期来源。对你：Ink Cash 仍是本站“新卡推荐”最优先项（免年费 + 办公用品/话费 5x UR），公开价 $750 仍可申；申前先查 Chase App → Just for You 有无定向 $1,200（DoC 10/30 爆料，仍在跑），有定向先拿定向；11-02 条中提到的公开价 $1,000 同样已过时。站内推荐卡片与申请顺序已同步改回 $750。（来源：<a href="https://www.doctorofcredit.com/targeted-chase-ink-cash-unlimited-1200-bonus-ink-preferred-125000-points-bonus/">Doctor of Credit</a> / <a href="https://www.bonusceiling.com/best/sign-up-bonuses-this-month/">BonusCeiling</a>）</div></div>
 
-<div class="change-item"><span class="ch-date">2026-11-10</span><div class="ch-text"><b>Chase Q4 定向消费 offer 新一轮已发，至 12/31</b>——Doctor of Credit 11/10 更新：Chase 新一轮定向 spend offer 已发出，覆盖 Q4（10/1–12/31），须先在 <a href="https://www.chase.com/mybonus" target="_blank" rel="noopener">chase.com/mybonus</a> 查自己每张卡被定向到什么、激活后才生效；往期形态多为指定类别高返（如 Amazon Prime Visa 卡曾有超市/加油/餐饮 9% 返现、上限 $1,000 消费）。对你：你手里的 CSR、Freedom Flex、老 Freedom、CFU、Amazon Prime Visa 都可能被定向到——花一分钟逐张查 mybonus，有就先激活，年底前的大额消费先看有没有定向 offer 再刷；定向因人而异，没被定向到也不用急。（来源：<a href="https://www.doctorofcredit.com/q3-2026-chase-credit-card-spend-offers-grocery-gas-restaurants-more/" target="_blank" rel="noopener">Doctor of Credit</a>）</div></div>
 
-<div class="change-item"><span class="ch-date">2026-11-09</span><div class="ch-text"><b>CSR 十周年四档旅行返现 12/14 截止，合计最高 $925</b>——Chase 官网十周年页（TPG / View from the Wing 9/16 确认）：须先在 Chase 账户里激活各档 Chase Offer、再直接向合作方付款（不走 Chase Travel），12/14 前完成付款：Miraval / Alila（美国境内 Hyatt 系）消费 $1,000 返 $250、JSX 半私人航班消费 $200 返 $200、SIXT 高端租车消费 $500 返 $125、Wander 度假屋消费 $1,500 返 $350；IHG 那档 $125 已于 10/16 过期。均为定向 Offer，不一定人人都有，先在账户里查。对你：普吉租车如考虑 SIXT，先查账户里有没有这档再决定；JSX 只飞美国境内，本趟用不上；Miraval / Alila、Wander 看 12 月后有无美国境内计划再说，别为返现硬凑消费。（来源：<a href="https://www.chase.com/sapphire-cards/reserve-tenth-anniversary">Chase 官网</a> / The Points Guy）</div></div>
 
 <div class="change-item"><span class="ch-date">2026-11-09</span><div class="ch-text"><b>Amex Platinum $600 酒店 credit 改名 Lodging Credit、新增 Airbnb：2027 年起 FHR 需住 2 晚才触发</b>——Amex 10/22 官宣（View from the Wing / Frequent Miler 已确认）：$600 credit 改名 Lodging Credit，预付 Airbnb Luxe（2 晚起、经 Amex Travel）也可触发；Amex Travel 预付 Airbnb 住宿新增 5x MR；订一次 Luxe 还解锁当年 $250 Airbnb Experiences credit。收紧的一刀：2027-01-01 起 FHR 也要住满 2 晚才能触发 credit（2026 年内单晚仍可）。对你：Plat 12/17 就关，2027 年规则与你无关；关卡前若经 Amex Travel 订 Airbnb 可拿 5x，下半年 $300 credit 已于 10 月到账（已用过）就不用再惦记。本站 Plat 卡片已同步改名。（来源：Amex 官网 / <a href="https://cardpolo.com/news/amex-platinum-airbnb-5x-lodging-credit-airbnb-experiences-credit-october-2026">CardPolo</a> / View from the Wing）</div></div>
 
@@ -2645,7 +2646,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-09 13:03 UTC';
+var BUILD_TS='2026-12-09 18:07 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
