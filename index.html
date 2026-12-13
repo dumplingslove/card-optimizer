@@ -198,7 +198,7 @@
 <div class="share-wrap"><button class="share-btn" id="shareBtn" title="复制分享链接" aria-label="复制分享链接" onclick="shareSite()">🔗</button></div>
 <div class="fab-wrap fab-refresh" style="position:fixed;right:18px;bottom:82px;z-index:9000"><button id="frBtn" title="强制刷新：清缓存并重新加载最新版本" aria-label="强制刷新" onclick="forceRefreshSite()" style="width:52px;height:52px;border-radius:50%;background:#16213e;border:1px solid #667eea;color:#8f9bff;font-size:1.35em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;padding:0">🔄</button></div>
 <div class="fab-wrap fab-auth" style="position:fixed;right:18px;bottom:146px;z-index:9000"><button id="authFab" title="登录（邮箱魔法链接）" aria-label="登录" onclick="authFabClick()" style="width:52px;height:52px;border-radius:50%;background:#16213e;border:1px solid #667eea;color:#8f9bff;font-size:1.35em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;padding:0">🔒</button></div>
-<div id="authPanel" style="display:none;position:fixed;right:18px;bottom:210px;z-index:9001;width:min(320px,calc(100vw - 36px));background:#16213e;border:1px solid #667eea;border-radius:12px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,0.55);font-size:0.85em"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span id="authStatus">🔒 登录后看我的实测数据</span><span id="authBtnWrap"><button class="auth-btn" onclick="toggleLoginForm()">邮箱登录</button></span></div><div id="loginForm" style="display:none;width:100%;margin-top:8px"><input class="auth-input" id="loginEmail" type="email" placeholder="输入白名单邮箱" autocomplete="email" style="width:100%;box-sizing:border-box;margin-bottom:8px"><button class="auth-btn" onclick="sendMagicLink()">发送登录链接</button><div id="loginMsg" style="color:#9fd8ff;margin-top:6px"></div><div style="margin-top:10px;border-top:1px solid #2a3350;padding-top:8px"><div style="color:#9fb4d8;font-size:0.92em;line-height:1.55">📱 在 iPad／手机桌面 App 里登录：<b>不要点开</b>邮件里的链接（点开只会登录浏览器，App 里还是未登录，这是苹果的隔离机制）。在邮件里<b>长按链接→拷贝</b>，回来粘贴到这里：</div><textarea id="pasteLink" class="auth-input" rows="3" placeholder="把拷贝的登录链接粘贴到这里" style="width:100%;box-sizing:border-box;margin-top:6px;font-size:0.85em"></textarea><button class="auth-btn" onclick="pasteLinkLogin()" style="margin-top:6px">用粘贴的链接登录</button><div id="pasteMsg" style="color:#9fd8ff;margin-top:6px"></div><div style="color:#778;font-size:0.88em;margin-top:4px;line-height:1.5">链接一次性：一封只能给一个设备用一次；在别处点开过或用过都会作废，这个设备请重新发送一封、只用最新那封。</div></div></div><div id="buildStamp" style="margin-top:9px;padding-top:8px;border-top:1px solid #2a3350;color:#778;font-size:0.85em">版本 …</div></div>
+<div id="authPanel" style="display:none;position:fixed;right:18px;bottom:210px;z-index:9001;width:min(320px,calc(100vw - 36px));background:#16213e;border:1px solid #667eea;border-radius:12px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,0.55);font-size:0.85em"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span id="authStatus">🔒 登录后看我的实测数据</span><span id="authBtnWrap"><button class="auth-btn" onclick="toggleLoginForm()">邮箱登录</button></span></div><div id="loginForm" style="display:none;width:100%;margin-top:8px"><input class="auth-input" id="loginEmail" aria-label="白名单邮箱" type="email" placeholder="输入白名单邮箱" autocomplete="email" style="width:100%;box-sizing:border-box;margin-bottom:8px"><button class="auth-btn" onclick="sendMagicLink()">发送登录链接</button><div id="loginMsg" style="color:#9fd8ff;margin-top:6px"></div><div style="margin-top:10px;border-top:1px solid #2a3350;padding-top:8px"><div style="color:#9fb4d8;font-size:0.92em;line-height:1.55">📱 在 iPad／手机桌面 App 里登录：<b>不要点开</b>邮件里的链接（点开只会登录浏览器，App 里还是未登录，这是苹果的隔离机制）。在邮件里<b>长按链接→拷贝</b>，回来粘贴到这里：</div><textarea id="pasteLink" aria-label="粘贴登录链接" class="auth-input" rows="3" placeholder="把拷贝的登录链接粘贴到这里" style="width:100%;box-sizing:border-box;margin-top:6px;font-size:0.85em"></textarea><button class="auth-btn" onclick="pasteLinkLogin()" style="margin-top:6px">用粘贴的链接登录</button><div id="pasteMsg" style="color:#9fd8ff;margin-top:6px"></div><div style="color:#778;font-size:0.88em;margin-top:4px;line-height:1.5">链接一次性：一封只能给一个设备用一次；在别处点开过或用过都会作废，这个设备请重新发送一封、只用最新那封。</div></div></div><div id="buildStamp" style="margin-top:9px;padding-top:8px;border-top:1px solid #2a3350;color:#778;font-size:0.85em">版本 …</div></div>
 <div class="share-toast" id="shareToast">✅ 链接已复制，快去分享吧！</div>
 <div class="share-toast" id="frToast" style="border-color:#667eea;color:#cfe3ff;white-space:nowrap"></div>
 <div class="navstick" id="navstick">
@@ -252,7 +252,7 @@
 <div class="section bilt-section">
 <h2>🧮 Bilt房租积分计算器</h2>
 <p style="color:#aaa;font-size:0.8em;margin-bottom:6px">每月Bilt非房租消费:</p>
-<input type="range" class="bilt-slider" id="bs" min="0" max="10000" value="5250" step="100" oninput="cb()">
+<input type="range" class="bilt-slider" id="bs" aria-label="每月Bilt非房租消费" min="0" max="10000" value="5250" step="100" oninput="cb()">
 <p style="text-align:center;color:#fff;font-size:0.9em" id="bS">$5,250/月</p>
 <div class="bilt-result"><div class="bilt-stat"><div class="num" id="bR">75%</div><div class="label">消费/房租比</div></div><div class="bilt-stat"><div class="num" id="bM">1.0x</div><div class="label">房租倍率</div></div><div class="bilt-stat"><div class="num" id="bP">7,000</div><div class="label">积分/月</div></div></div>
 <p style="color:#888;margin-top:8px;text-align:center;font-size:0.75em" id="bV">≈$126/月(1.8cpp) | $175/月(Hyatt 2.5cpp)</p>
@@ -1683,19 +1683,19 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 #bh-map.bh-map-big{height:75vh!important}
 </style>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px">
-<select id="bh-sort" onchange="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em">
+<select id="bh-sort" aria-label="房源排序" onchange="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em">
 <option value="rec">排序：推荐度</option>
 <option value="plo">价格：低 → 高</option>
 <option value="phi">价格：高 → 低</option>
 <option value="sqft">面积：大 → 小</option>
 </select>
-<select id="bh-fprice" onchange="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em">
+<select id="bh-fprice" aria-label="价格区间筛选" onchange="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em">
 <option value="all">价格档：全部</option>
 <option value="b1">&lt; $250 万</option>
 <option value="b2">$250–350 万</option>
 <option value="b3">$350–500 万</option>
 </select>
-<select id="bh-fchain" onchange="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em">
+<select id="bh-fchain" aria-label="学校链筛选" onchange="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em">
 <option value="all">学校链：全部</option>
 <option value="bellevue">Bellevue HS 链</option>
 <option value="newport">Newport HS 链</option>
@@ -1704,7 +1704,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 </select>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fstar" onchange="bhRender()"> 只看 ⭐重点推荐</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fup" onchange="bhRender()"> 只看升级线</label>
-<input id="bh-q" type="search" placeholder="🔍 搜地址 / 社区 / 学校链…" oninput="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
+<input id="bh-q" type="search" aria-label="搜地址、社区或学校链" placeholder="🔍 搜地址 / 社区 / 学校链…" oninput="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-foh" onchange="bhRender()"> 🗓️ 只看有开放日</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fneg" onchange="bhRender()"> 🎯 只看谈判目标</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fbest" onchange="bhRender()"> 🏆 只看最佳链</label>
@@ -2649,7 +2649,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 16:01 UTC';
+var BUILD_TS='2026-12-13 18:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -5530,7 +5530,7 @@ function mfRenderAll(){
   h += "<div id='mf-childsim' data-subpage='plan'></div>";
   /* MC */
   h += "<details open style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🎲 Monte Carlo 与压力测试</summary>"
-    + "<div style='margin:8px 0;line-height:2'>分布 <select id='mf-mc-dist'><option value='lognormal'" + (A.mcDistribution === "lognormal" ? " selected" : "") + ">对数正态</option><option value='normal'" + (A.mcDistribution === "normal" ? " selected" : "") + ">正态</option></select>"
+    + "<div style='margin:8px 0;line-height:2'>分布 <select id='mf-mc-dist' aria-label='Monte Carlo 分布'><option value='lognormal'" + (A.mcDistribution === "lognormal" ? " selected" : "") + ">对数正态</option><option value='normal'" + (A.mcDistribution === "normal" ? " selected" : "") + ">正态</option></select>"
     + " σ <input type='number' id='mf-mc-sigma' value='" + (A.mcSigmaBps / 100) + "' step='0.5' style='width:70px'> %"
     + " 次数 <input type='number' id='mf-mc-runs' value='" + A.mcRuns + "' style='width:80px'>"
     + " 种子 <input type='number' id='mf-mc-seed' value='" + A.mcSeed + "' style='width:110px'>"
@@ -5540,7 +5540,7 @@ function mfRenderAll(){
     + "<div style='margin:10px 0'>压力预设："
     + "<button data-stress='ret'>回报 −1.5pp</button> <button data-stress='inf'>通胀 +0.7pp</button> <button data-stress='spend'>支出 +10%</button> <button data-stress='early'>提前退休 3 年</button></div>"
     + "<div id='mf-stress-out'></div>"
-    + "<div style='margin:10px 0'>反向求解：目标通过率 <input type='number' id='mf-solve-target' value='90' style='width:60px'> % <button data-act='solve'>求可承受 σ 上限 / 所需延退年数</button></div>"
+    + "<div style='margin:10px 0'>反向求解：目标通过率 <input type='number' id='mf-solve-target' aria-label='反向求解目标通过率' value='90' style='width:60px'> % <button data-act='solve'>求可承受 σ 上限 / 所需延退年数</button></div>"
     + "<div id='mf-solve-out'></div></details>";
   /* 资产配置 */
   h += "<details style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🧭 资产配置（glide path / 集中度 / 账户定位）</summary><div id='mf-alloc'></div></details>";
@@ -6430,10 +6430,10 @@ function mfRenderScenarios(){
       + (st.scenarios.length > 1 ? "<button data-sc-del='" + i + "'>删除</button>" : "") + "</div>";
   }).join("");
   h += "<div style='margin:10px 0'>一键预设：" + MF_PRESETS.map(function(p, i){ return "<button data-preset='" + i + "'>" + mfEsc(p.name) + "</button>"; }).join(" ") + "</div>";
-  h += "<div style='border-top:1px dashed #345;padding-top:8px;line-height:2'>新建场景：名称 <input type='text' id='mf-sc-name' style='width:130px'> "
-    + "年支出总额 $ <input type='number' id='mf-sc-spend' style='width:100px'> 支出比例 % <input type='number' id='mf-sc-scale' style='width:70px'> "
-    + "年储蓄 $ <input type='number' id='mf-sc-save' style='width:100px'> 回报 % <input type='number' id='mf-sc-nom' step='0.1' style='width:70px'> 通胀 % <input type='number' id='mf-sc-inf' step='0.1' style='width:70px'> "
-    + "计划退休年龄 <input type='number' id='mf-sc-ret' style='width:60px'> 卖出租房年份 <input type='number' id='mf-sc-sell' style='width:80px'> "
+  h += "<div style='border-top:1px dashed #345;padding-top:8px;line-height:2'>新建场景：名称 <input type='text' id='mf-sc-name' aria-label='新场景名称' style='width:130px'> "
+    + "年支出总额 $ <input type='number' id='mf-sc-spend' aria-label='新场景年支出总额' style='width:100px'> 支出比例 % <input type='number' id='mf-sc-scale' aria-label='新场景支出比例' style='width:70px'> "
+    + "年储蓄 $ <input type='number' id='mf-sc-save' aria-label='新场景年储蓄' style='width:100px'> 回报 % <input type='number' id='mf-sc-nom' aria-label='新场景回报率' step='0.1' style='width:70px'> 通胀 % <input type='number' id='mf-sc-inf' aria-label='新场景通胀率' step='0.1' style='width:70px'> "
+    + "计划退休年龄 <input type='number' id='mf-sc-ret' aria-label='新场景计划退休年龄' style='width:60px'> 卖出租房年份 <input type='number' id='mf-sc-sell' aria-label='新场景卖出租房年份' style='width:80px'> "
     + "<button data-act='sc-add'>添加场景</button> <span style='color:#888;font-size:.8em'>（留空 = 不覆盖该项）</span></div>";
   box.innerHTML = h;
 }
