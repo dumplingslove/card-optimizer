@@ -2649,7 +2649,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 06:00 UTC';
+var BUILD_TS='2026-12-13 08:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7050,6 +7050,61 @@ function mfOnClick(e){
     window.__sb.auth.onAuthStateChange(function(ev, session){ load(session ? session.user : null); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook); else hook();
+})();
+</script>
+
+<style>
+.group-header:focus-visible,.card-box:focus-visible,.rec-row:focus-visible,[data-kb-toggle]:focus-visible{outline:2px solid #ffd93d;outline-offset:2px}
+</style>
+<script>
+/* kb-toggle: make click-to-expand divs keyboard operable (Enter/Space) with aria-expanded */
+(function(){
+  var SEL = '.group-header[onclick],.card-box[onclick],.rec-row[onclick],div[onclick*="querySelector"]';
+  function sync(el){
+    var open;
+    if (el.classList.contains('group-header') || el.classList.contains('card-box') || el.classList.contains('rec-row')) {
+      open = el.classList.contains('open');
+    } else {
+      var pd = el.querySelector('.pd');
+      open = !!(pd && pd.style.display === 'block');
+    }
+    el.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function enhance(el){
+    if (!el || el.dataset.kbToggle) return;
+    el.dataset.kbToggle = '1';
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    sync(el);
+    el.addEventListener('click', function(){ sync(el); });
+    el.addEventListener('keydown', function(ev){
+      if (ev.target !== el) return;
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+        ev.preventDefault();
+        el.click();
+      }
+    });
+  }
+  function scan(root){
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(SEL).forEach(enhance);
+  }
+  function start(){
+    scan(document);
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(function(muts){
+        muts.forEach(function(m){
+          m.addedNodes.forEach(function(n){
+            if (n.nodeType !== 1) return;
+            if (n.matches && n.matches(SEL)) enhance(n);
+            scan(n);
+          });
+        });
+      }).observe(document.body, {childList:true, subtree:true});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
 </script>
 </body></html>
