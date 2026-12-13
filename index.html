@@ -2649,7 +2649,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 10:01 UTC';
+var BUILD_TS='2026-12-13 15:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7198,6 +7198,58 @@ function mfOnClick(e){
     sync();
     if (window.MutationObserver) {
       new window.MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['style'], childList:true, subtree:true});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+<script>
+/* nav-aria-sync (2026-12-13): main/sub tab buttons showed the current
+   section only via the .active class (visual), with no aria-current,
+   and several controls (login email/link paste, Bilt slider, Bellevue
+   sort/filter/search) had no accessible name. Sync aria-current from
+   .active (MutationObserver, writes only on change) and label those
+   controls. No visual or behavior change. */
+(function(){
+  var LABELS = {
+    loginEmail: '白名单邮箱',
+    pasteLink: '粘贴登录链接',
+    bs: '每月 Bilt 非房租消费（美元）',
+    'bh-sort': '房源排序',
+    'bh-fprice': '房源价格筛选',
+    'bh-fchain': '房源学校链筛选',
+    'bh-q': '搜地址、社区或学校链'
+  };
+  function sync(){
+    document.querySelectorAll('.tab-btn, .sub-btn').forEach(function(b){
+      var on = b.classList.contains('active');
+      var cur = b.getAttribute('aria-current');
+      if (on && cur !== 'page') b.setAttribute('aria-current', 'page');
+      else if (!on && cur !== null) b.removeAttribute('aria-current');
+    });
+    var nav = document.querySelector('.tabbar');
+    if (nav && !nav.getAttribute('aria-label')) nav.setAttribute('aria-label', '主导航');
+    document.querySelectorAll('.subbar').forEach(function(bar){
+      if (!bar.getAttribute('aria-label')) bar.setAttribute('aria-label', '子导航');
+    });
+    Object.keys(LABELS).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && !el.getAttribute('aria-label')) el.setAttribute('aria-label', LABELS[id]);
+    });
+  }
+  var queued = false;
+  function queue(){
+    if (queued) return;
+    queued = true;
+    setTimeout(function(){ queued = false; sync(); }, 0);
+  }
+  function start(){
+    sync();
+    if (window.MutationObserver && document.body) {
+      new window.MutationObserver(queue).observe(document.body, {
+        attributes: true, attributeFilter: ['class'], childList: true, subtree: true
+      });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
