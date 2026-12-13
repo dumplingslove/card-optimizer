@@ -216,7 +216,7 @@
 <div class="tab-page" id="tp-home">
 <!-- Warnings -->
 <div class="warn-banner">
-<h2>⚠️ 待关卡/降级 <span class="xlink" onclick="goTab('updates')">→ 📢 动态看相关追踪</span></h2>
+<h2>⚠️ 待关卡/降级 <span class="xlink" tabindex="0" role="link" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}" onclick="goTab('updates')">→ 📢 动态看相关追踪</span></h2>
 <div class="warn-item"><span class="wn">Amex Delta Blue</span><span class="wa">已降级完成(原Gold)，免年费保留中</span><span class="wd">✓</span></div>
 <div class="warn-item"><span class="wn">Amex Platinum</span><span class="wa">先薅1月credit再关(关前问retention!)</span><span class="wd">1/5/27前</span></div>
 <div class="warn-item"><span class="wn">Chase Sapphire Reserve</span><span class="wa">降级→CSP(先用完Edit credits!)</span><span class="wd">5/11/27</span></div>
@@ -263,7 +263,7 @@
 <div class="tab-page active" id="tp-spend">
 <!-- RECOMMENDATIONS - Grouped -->
 <div class="section rec-section">
-<h2>🎯 消费推荐速查 <span class="xlink" onclick="goTab('cards')">→ 💳 卡片看单卡详情</span></h2>
+<h2>🎯 消费推荐速查 <span class="xlink" tabindex="0" role="link" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}" onclick="goTab('cards')">→ 💳 卡片看单卡详情</span></h2>
 <p style="color:#888;font-size:0.72em;margin:-4px 0 12px">💱 等效返现按 TPG 2026-12 估值：MR 2.0¢｜UR 2.1¢｜Bilt 2.2¢（转Hyatt按2.5¢）｜Atmos 1.55¢｜Marriott 0.7¢ —— 实际价值看你换什么</p>
 
 <!-- Group: Daily -->
@@ -1741,7 +1741,7 @@ function bhOffCard(h){
  row("预计",h.expected||"");
  var priceTxt=h.price?(bhMoney(h.price)+(h.starting?' <span style="color:#ffd93d;font-size:.8em">起价（非挂牌价）</span>':'')):"价格未公布";
  var badge='<span class="bh-badge" style="background:#7a5cff;color:#fff">'+(h.off||"off-market")+"</span>";
- return '<div class="bh-card" id="bh-ocard-'+h.oid+'"'+(h.lat&&h.lng?' onclick="bhLocateOff(event,\''+h.oid+'\')"':"")+'>'
+ return '<div class="bh-card" id="bh-ocard-'+h.oid+'"'+(h.lat&&h.lng?' tabindex="0" aria-label="在地图上定位 '+String(h.addr||"").replace(/"/g,"&quot;")+'" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();this.click()}" onclick="bhLocateOff(event,\''+h.oid+'\')"':"")+'>'
  +(h.photos&&h.photos.length?'<div class="bh-phwrap"><img class="bh-photo" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'+badge+(h.photos.length>1?'<span class="bh-pg">1 / '+h.photos.length+"</span>":"")+"</div>":'<div style="margin:2px 0 6px"><span class="bh-badge" style="position:static;background:#7a5cff;color:#fff">'+(h.off||"off-market")+"</span></div>")
  +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="bh-price">'+priceTxt+'</span><span style="color:#8fa3c8;font-size:.78em">'+(h.off||"")+"</span></div>"
  +'<div style="color:#fff;font-weight:600;margin:2px 0">📍 '+h.addr+'</div><div style="color:#9fb6d8;font-size:.8em">'+(h.city||"")+"</div>"
@@ -1973,7 +1973,7 @@ function bhCard(h){
  if(h.renov)age=(age?age+" · ":"")+h.renov;
  row("房龄",age);
  row("开放日",bhOhVal(h));
- return '<div class="bh-card" id="bh-card-'+h.n+'" onclick="bhLocate(event,'+h.n+')">'
+ return '<div class="bh-card" id="bh-card-'+h.n+'" tabindex="0" aria-label="在地图上定位 '+String(h.addr||"").replace(/"/g,"&quot;")+'" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();this.click()}" onclick="bhLocate(event,'+h.n+')">'
  +(h.photos&&h.photos.length?'<div class="bh-phwrap" ontouchstart="bhCardTouchStart(event)" ontouchend="bhCardTouchEnd(event,'+h.n+')"><img class="bh-photo" id="bh-ph-'+h.n+'" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
   +badge
   +(h.photos.length>1?'<button class="bh-nav prev" onclick="bhCardNav(event,'+h.n+',-1)" aria-label="上一张">‹</button><button class="bh-nav next" onclick="bhCardNav(event,'+h.n+',1)" aria-label="下一张">›</button><span class="bh-pg" id="bh-pg-'+h.n+'">1 / '+h.photos.length+"</span>":"")
@@ -2652,7 +2652,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 21:00 UTC';
+var BUILD_TS='2026-12-13 22:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7057,7 +7057,7 @@ function mfOnClick(e){
 </script>
 
 <style>
-.group-header:focus-visible,.card-box:focus-visible,.rec-row:focus-visible,[data-kb-toggle]:focus-visible{outline:2px solid #ffd93d;outline-offset:2px}
+.group-header:focus-visible,.card-box:focus-visible,.rec-row:focus-visible,[data-kb-toggle]:focus-visible,.bh-card:focus-visible,.xlink:focus-visible{outline:2px solid #ffd93d;outline-offset:2px}
 </style>
 <script>
 /* kb-toggle: make click-to-expand divs keyboard operable (Enter/Space) with aria-expanded */
