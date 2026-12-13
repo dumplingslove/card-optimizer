@@ -2649,7 +2649,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 08:02 UTC';
+var BUILD_TS='2026-12-13 09:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3086,7 +3086,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     });
     $("feeSummary").innerHTML = "6 张年费卡年费合计 <b style='color:#ffd93d'>" + money(totFee) + "/年</b>。下表把每张卡<b>当前周期</b>已追踪的 credit（与上方 Credits 追踪同一份数据）拆成已到手 / 待入账 / 还没花，和年费放在一起看。";
     $("feeList").innerHTML = html;
-    $("feeMeta").textContent = "口径：credit 为当前周期快照（月度 / 季度项逐期刷新），已到手只算已记录周期，不等于全年累计；按面值计，酒店 / 入住类 credit 实际价值因人而异。Platinum 待入账含 FHR 入住福利 $575（与具体入住绑定）" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
+    $("feeMeta").textContent = "口径：credit 为当前周期快照（月度 / 季度项逐期刷新），已到手只算已记录周期，不等于全年累计；按面值计，酒店 / 入住类 credit 实际价值因人而异；已结清 / 已终止的 credit 只按实际兑现额计入已到手，作废部分不计面值" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
     box.style.display = "block";
   }
   function renderHoldings(rows){
