@@ -2649,7 +2649,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 09:01 UTC';
+var BUILD_TS='2026-12-13 10:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7101,6 +7101,103 @@ function mfOnClick(e){
           });
         });
       }).observe(document.body, {childList:true, subtree:true});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
+<style>
+#bh-modal:focus{outline:none}
+.bh-gal-thumbs img:focus-visible{outline:2px solid #ffd93d;outline-offset:2px}
+</style>
+<script>
+/* bh-modal-kb: Bellevue detail modal keyboard support (Esc, focus trap/restore, gallery keys) */
+(function(){
+  function bg(){ return document.getElementById('bh-modal-bg'); }
+  function modal(){ return document.getElementById('bh-modal'); }
+  function visible(){ var b = bg(); return !!(b && b.style.display && b.style.display !== 'none'); }
+  var prevFocus = null, wasVisible = false;
+  function focusables(){
+    var m = modal(); if (!m) return [];
+    var out = [];
+    m.querySelectorAll('a[href],button,[tabindex]').forEach(function(el){
+      if (el.disabled) return;
+      var ti = el.getAttribute('tabindex');
+      if (ti !== null && parseInt(ti, 10) < 0) return;
+      out.push(el);
+    });
+    return out;
+  }
+  function enhanceThumbs(){
+    var m = modal(); if (!m) return;
+    m.querySelectorAll('.bh-gal-thumbs img').forEach(function(img, i){
+      if (img.dataset.kbThumb) return;
+      img.dataset.kbThumb = '1';
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', '查看第 ' + (i + 1) + ' 张照片');
+      img.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+          ev.preventDefault();
+          img.click();
+        }
+      });
+    });
+  }
+  function onOpen(){
+    var m = modal(); if (!m) return;
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.setAttribute('aria-label', '房源详情');
+    if (!m.getAttribute('tabindex')) m.setAttribute('tabindex', '-1');
+    var ae = document.activeElement;
+    if (ae && ae !== document.body && !m.contains(ae)) prevFocus = ae;
+    enhanceThumbs();
+    var f = focusables();
+    (f.length ? f[0] : m).focus();
+  }
+  function onClose(){
+    if (prevFocus && document.contains(prevFocus) && prevFocus.focus) prevFocus.focus();
+    prevFocus = null;
+  }
+  function sync(){
+    var v = visible();
+    if (v && !wasVisible) onOpen();
+    else if (!v && wasVisible) onClose();
+    else if (v) enhanceThumbs();
+    wasVisible = v;
+  }
+  document.addEventListener('keydown', function(ev){
+    if (!visible()) return;
+    var t = ev.target;
+    var tag = t && t.tagName;
+    if (ev.key === 'Escape') {
+      ev.preventDefault();
+      if (typeof window.bhClose === 'function') window.bhClose();
+      sync();
+      return;
+    }
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (ev.key === 'Tab') {
+      var f = focusables();
+      if (!f.length) { ev.preventDefault(); return; }
+      var idx = f.indexOf(document.activeElement);
+      if (ev.shiftKey && idx <= 0) { ev.preventDefault(); f[f.length - 1].focus(); }
+      else if (!ev.shiftKey && idx === f.length - 1) { ev.preventDefault(); f[0].focus(); }
+      else if (idx === -1) { ev.preventDefault(); f[0].focus(); }
+    } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+      var m = modal(); if (!m) return;
+      var btn = m.querySelector(ev.key === 'ArrowLeft' ? '.bh-gal-nav.prev' : '.bh-gal-nav.next');
+      if (btn) { ev.preventDefault(); btn.click(); }
+    }
+  });
+  function start(){
+    var b = bg(); if (!b) return;
+    sync();
+    if (window.MutationObserver) {
+      new window.MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['style'], childList:true, subtree:true});
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
