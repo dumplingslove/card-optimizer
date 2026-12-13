@@ -1704,7 +1704,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 </select>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fstar" onchange="bhRender()"> 只看 ⭐重点推荐</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fup" onchange="bhRender()"> 只看升级线</label>
-<input id="bh-q" type="search" aria-label="搜地址、社区或学校链" placeholder="🔍 搜地址 / 社区 / 学校链…" oninput="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
+<input id="bh-q" type="search" aria-label="搜地址、社区或学校链" placeholder="🔍 搜地址 / 社区 / 学校链…" oninput="bhSearchInput()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-foh" onchange="bhRender()"> 🗓️ 只看有开放日</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fneg" onchange="bhRender()"> 🎯 只看谈判目标</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fbest" onchange="bhRender()"> 🏆 只看最佳链</label>
@@ -2067,7 +2067,10 @@ function bhClearFilters(){
  document.getElementById("bh-fprice").value="all";document.getElementById("bh-fchain").value="all";document.getElementById("bh-sort").value="rec";
  bhRender();
 }
+var _bhQT=null;
+function bhSearchInput(){clearTimeout(_bhQT);_bhQT=setTimeout(bhRender,180);}
 function bhRender(){
+ clearTimeout(_bhQT);_bhQT=null;
  if(window.bhClosePopups)window.bhClosePopups();
  var offm=document.getElementById("bh-foff")&&document.getElementById("bh-foff").checked;
  var arr=bhFiltered(),el=document.getElementById("bh-list");
@@ -2649,7 +2652,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 19:01 UTC';
+var BUILD_TS='2026-12-13 21:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
