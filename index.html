@@ -2649,7 +2649,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 15:01 UTC';
+var BUILD_TS='2026-12-13 16:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7254,6 +7254,47 @@ function mfOnClick(e){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+})();
+</script>
+<style>
+/* reduced-motion-guard (2026-12-13): site had an infinite 1.6s blink
+   (chblink), fadein, transitions and JS smooth scrolling, with zero
+   prefers-reduced-motion handling. Respect the OS setting: kill
+   animation/transition motion in CSS, downgrade JS smooth scrolls. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<script>
+(function(){
+  if (!window.matchMedia) return;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function calm(opts){
+    if (!mq.matches || !opts || typeof opts !== 'object') return opts;
+    if (opts.behavior !== 'smooth') return opts;
+    var copy = {};
+    for (var k in opts) copy[k] = opts[k];
+    copy.behavior = 'auto';
+    return copy;
+  }
+  if (window.Element && Element.prototype.scrollIntoView && !Element.prototype.__rmGuard) {
+    var origSIV = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function(opts){ return origSIV.call(this, calm(opts)); };
+    Element.prototype.__rmGuard = true;
+  }
+  if (window.scrollTo && !window.__rmGuard) {
+    var origST = window.scrollTo;
+    window.scrollTo = function(a, b){
+      if (a && typeof a === 'object') return origST.call(window, calm(a));
+      return origST.call(window, a, b);
+    };
+    window.__rmGuard = true;
+  }
 })();
 </script>
 </body></html>
