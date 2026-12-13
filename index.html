@@ -1565,7 +1565,7 @@ function bhSpark(h){
 <span style="flex:1"></span>
 <button id="bh-map-wheel" onclick="bhMapWheel()" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:20px;padding:3px 9px;font-size:.8em;cursor:pointer">滚轮缩放：关</button>
 <button id="bh-map-big" onclick="bhMapBig()" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:20px;padding:3px 9px;font-size:.8em;cursor:pointer">⛶ 放大</button><button id="bh-my-loc" onclick="bhMyLoc()" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:20px;padding:3px 9px;font-size:.8em;cursor:pointer">📍 我的位置</button>
-<button id="bh-map-toggle" onclick="bhMapToggle()" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:20px;padding:3px 9px;font-size:.8em;cursor:pointer">收起地图</button>
+<button id="bh-map-toggle" aria-expanded="true" aria-controls="bh-map" onclick="bhMapToggle()" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:20px;padding:3px 9px;font-size:.8em;cursor:pointer">收起地图</button>
 </div>
 <div id="bh-map" style="height:360px;border-radius:0 0 10px 10px;overflow:hidden;background:#0d1526;border:1px solid #2a4a7f;border-top:none"></div>
 <div id="bh-map-hint" style="color:#8fa3c8;font-size:.76em;background:#0a1224;padding:2px 2px 4px">点标注看房源 · 点卡片定位 · ⛶ 全屏 · 📍 我的位置 · 双指可缩放</div>
@@ -1711,7 +1711,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fdrop" onchange="bhRender()"> 📉 只看降过价</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-foff" onchange="bhRender()"> 🏗️ 只看 off-market</label>
 <button onclick="bhClearFilters()" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:8px;padding:7px 12px;font-size:.85em;cursor:pointer">清除筛选</button>
-<span id="bh-count" style="color:#9fb6d8;font-size:.82em"></span>
+<span id="bh-count" role="status" aria-live="polite" style="color:#9fb6d8;font-size:.82em"></span>
 </div>
 <div id="bh-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px"></div>
 <p style="color:#888;font-size:.78em;line-height:1.6;margin-top:10px">房源数据截至 <span id="bh-list-asof">2026-11-26</span>，来自公开挂牌页（Redfin / Compass / RE/MAX / Homes.com 等）；编号与地图针一一对应。约看前请复核价格与在售状态。off-market 卡片（勾选 🏗️ 只看 off-market 可见）来自建商官网、MyBuildingPermit 公开许可记录与 Zillow / Redfin 房源页，部分条目学区与价格待核。</p>
@@ -2199,12 +2199,12 @@ bhRender();
   if(!m||!w)return;
   if(w.dataset.collapsed==="1"){
     if(m)m.style.display="";if(ht)ht.style.display="";w.dataset.collapsed="";
-    if(b)b.textContent="收起地图";
+    if(b){b.textContent="收起地图";b.setAttribute("aria-expanded","true");}
     if(!map)init();
     if(map)setTimeout(function(){map.invalidateSize()},120);
   } else {
     if(m)m.style.display="none";if(ht)ht.style.display="none";w.dataset.collapsed="1";
-    if(b)b.textContent="展开地图";
+    if(b){b.textContent="展开地图";b.setAttribute("aria-expanded","false");}
   }
  };
  window.bhScrollMapIntoViewIfHidden=function(){
@@ -2427,8 +2427,8 @@ bhRender();
 <p id="st-lock" style="color:#aaa;font-size:.85em;line-height:1.6">登录后查看你的持仓追踪：各仓位市值与权重、1 日 / 1 月 / 1 年曲线、可点事件解释、盘前盘后动向与配置建议。本区数据仅登录白名单邮箱可见。</p>
 <div id="st-body" style="display:none">
 <div style="margin:8px 0">
-<button id="st-tab-prices" style="padding:5px 12px;margin:2px;border-radius:14px;border:1px solid #ffd93d;background:#3a3208;color:#ffd93d;cursor:pointer;font-size:.85em" onclick="stShow('prices')">📈 行情</button>
-<button id="st-tab-advice" style="padding:5px 12px;margin:2px;border-radius:14px;border:1px solid #444;background:#222;color:#ccc;cursor:pointer;font-size:.85em" onclick="stShow('advice')">💡 配置建议</button>
+<button id="st-tab-prices" aria-pressed="true" style="padding:5px 12px;margin:2px;border-radius:14px;border:1px solid #ffd93d;background:#3a3208;color:#ffd93d;cursor:pointer;font-size:.85em" onclick="stShow('prices')">📈 行情</button>
+<button id="st-tab-advice" aria-pressed="false" style="padding:5px 12px;margin:2px;border-radius:14px;border:1px solid #444;background:#222;color:#ccc;cursor:pointer;font-size:.85em" onclick="stShow('advice')">💡 配置建议</button>
 </div>
 <div id="st-prices">
 <div id="st-cats" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>
@@ -2652,7 +2652,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 22:03 UTC';
+var BUILD_TS='2026-12-13 23:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7030,6 +7030,8 @@ function mfOnClick(e){
     document.getElementById("st-advice").style.display = tab === "advice" ? "" : "none";
     document.getElementById("st-tab-prices").style.borderColor = tab === "prices" ? "#ffd93d" : "#444";
     document.getElementById("st-tab-advice").style.borderColor = tab === "advice" ? "#ffd93d" : "#444";
+    document.getElementById("st-tab-prices").setAttribute("aria-pressed", tab === "prices" ? "true" : "false");
+    document.getElementById("st-tab-advice").setAttribute("aria-pressed", tab === "advice" ? "true" : "false");
   };
   function load(user){
     var body = document.getElementById("st-body"), lock = document.getElementById("st-lock");
