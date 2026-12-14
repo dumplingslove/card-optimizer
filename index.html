@@ -1547,7 +1547,7 @@ function bhSpark(h){
 </script>
 
 <div data-subpage="view">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <div id="bh-mapwrap" style="position:sticky;top:104px;z-index:1100;background:#0a1224">
 <div id="bh-mapbar" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0e1830;border:1px solid #2a4a7f;border-bottom:none;border-radius:10px 10px 0 0;padding:5px 8px">
 <span style="font-weight:700;font-size:.9em">🗺️ 地图 · 已置顶</span>
@@ -2129,7 +2129,7 @@ function bhHighlight(n){
 bhRender();
 (function(){var s=document.getElementById("bh-list-asof");if(s&&typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf)s.textContent=BH_TRACK.asOf;})();
 </script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function(){
  var map=null,markers={},myMk=null,myCircle=null;
@@ -2642,7 +2642,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-14 03:00 UTC';
+var BUILD_TS='2026-12-14 04:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
