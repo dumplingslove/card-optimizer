@@ -2652,7 +2652,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-14 09:00 UTC';
+var BUILD_TS='2026-12-14 11:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7059,7 +7059,7 @@ function mfOnClick(e){
 </script>
 
 <style>
-.group-header:focus-visible,.card-box:focus-visible,.rec-row:focus-visible,[data-kb-toggle]:focus-visible,.bh-card:focus-visible,.xlink:focus-visible{outline:2px solid #ffd93d;outline-offset:2px}
+.group-header:focus-visible,.card-box:focus-visible,.rec-row:focus-visible,[data-kb-toggle]:focus-visible,.bh-card:focus-visible,.xlink:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #ffd93d;outline-offset:2px}
 </style>
 <script>
 /* kb-toggle: make click-to-expand divs keyboard operable (Enter/Space) with aria-expanded */
