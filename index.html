@@ -1072,16 +1072,16 @@ renderRecs();
 <div class="fire-demo">演示版 · 演示数据：本页只用虚构 persona 数字在你的浏览器本地计算，不保存、不上传任何数据。公式公开、全程按今天美元（实际购买力）计。</div>
 <p style="color:#aaa;font-size:.85em;line-height:1.6;margin-bottom:12px">60 秒快速模式：填下面几个数，立刻看到 Full FI 目标区间（公式法三档 SWR + 逐年取款模拟求解）、Coast 门槛、Barista 缺口、预计达标年份和逐年现金流表。演示 persona：35 岁、计划 55 岁退休的双职工家庭。</p>
 <div class="fire-grid">
-<label>当前年龄<input type="number" id="f-age" value="35" min="18" max="90" oninput="fireCalc()"></label>
-<label>计划退休年龄<input type="number" id="f-retire" value="55" min="30" max="90" oninput="fireCalc()"></label>
-<label>预期寿命（模拟到几岁）<input type="number" id="f-life" value="95" min="60" max="110" oninput="fireCalc()"></label>
-<label>当前可投资资产 ($)<input type="number" id="f-assets" value="250000" min="0" step="1000" oninput="fireCalc()"></label>
-<label>每年储蓄投入 ($)<input type="number" id="f-save" value="40000" min="0" step="1000" oninput="fireCalc()"></label>
-<label>退休后年支出 ($/年)<input type="number" id="f-spend" value="60000" min="0" step="1000" oninput="fireCalc()"></label>
-<label>名义投资回报 (%)<input type="number" id="f-nom" value="7" step="0.1" oninput="fireCalc()"></label>
-<label>通胀 (%)<input type="number" id="f-infl" value="3" step="0.1" oninput="fireCalc()"></label>
+<label>当前年龄<input type="number" inputmode="numeric" id="f-age" value="35" min="18" max="90" oninput="fireCalc()"></label>
+<label>计划退休年龄<input type="number" inputmode="numeric" id="f-retire" value="55" min="30" max="90" oninput="fireCalc()"></label>
+<label>预期寿命（模拟到几岁）<input type="number" inputmode="numeric" id="f-life" value="95" min="60" max="110" oninput="fireCalc()"></label>
+<label>当前可投资资产 ($)<input type="number" inputmode="numeric" id="f-assets" value="250000" min="0" step="1000" oninput="fireCalc()"></label>
+<label>每年储蓄投入 ($)<input type="number" inputmode="numeric" id="f-save" value="40000" min="0" step="1000" oninput="fireCalc()"></label>
+<label>退休后年支出 ($/年)<input type="number" inputmode="numeric" id="f-spend" value="60000" min="0" step="1000" oninput="fireCalc()"></label>
+<label>名义投资回报 (%)<input type="number" inputmode="decimal" id="f-nom" value="7" step="0.1" oninput="fireCalc()"></label>
+<label>通胀 (%)<input type="number" inputmode="decimal" id="f-infl" value="3" step="0.1" oninput="fireCalc()"></label>
 <label>安全提取率 SWR<select id="f-swr" onchange="fireCalc()"><option value="0.0325">3.25%</option><option value="0.035" selected>3.5%</option><option value="0.04">4%</option></select></label>
-<label>Barista 兼职年收入 ($)<input type="number" id="f-part" value="20000" min="0" step="1000" oninput="fireCalc()"></label>
+<label>Barista 兼职年收入 ($)<input type="number" inputmode="numeric" id="f-part" value="20000" min="0" step="1000" oninput="fireCalc()"></label>
 </div>
 <div class="fire-stats">
 <div class="fire-stat"><div class="num" id="f-fi">—</div><div class="label">Full FI 目标 = 年支出 ÷ SWR</div></div>
@@ -1106,9 +1106,9 @@ renderRecs();
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0">双职工两位成人可各自设退休年龄（如 55 / 57 岁）、各自收入与 401(k) 供款+雇主 match；账户分 Taxable / Traditional / Roth / HSA / 529 五类；两套房两笔贷款（自住房 + 出租房，出租净现金流 = 租金×(1−空置) − 运营成本 − 贷款月供，可设卖出年份）；一个孩子 + 可开关的二孩情景；年支出拆 Must（必要）/ Like（享受）两层，如演示年支出 $60,000 = Must $42,000 + Like $18,000，大额支出（换车、父母支持、旅行）单列。上面的快速计算器是这套完整模型的简化版；私人版才保存真实数字，本页不保存任何输入。</p>
 <h3 style="margin:12px 0 8px;color:#ffd93d;font-size:.95em">💰 房贷摊还演示（标准等额本息）</h3>
 <div class="fire-grid">
-<label>贷款余额 ($)<input type="number" id="f-loan-bal" value="800000" min="0" step="1000" oninput="loanCalc()"></label>
-<label>年利率 (%)<input type="number" id="f-loan-rate" value="6" step="0.05" oninput="loanCalc()"></label>
-<label>期限 (年)<input type="number" id="f-loan-years" value="30" min="1" max="40" oninput="loanCalc()"></label>
+<label>贷款余额 ($)<input type="number" inputmode="numeric" id="f-loan-bal" value="800000" min="0" step="1000" oninput="loanCalc()"></label>
+<label>年利率 (%)<input type="number" inputmode="decimal" id="f-loan-rate" value="6" step="0.05" oninput="loanCalc()"></label>
+<label>期限 (年)<input type="number" inputmode="numeric" id="f-loan-years" value="30" min="1" max="40" oninput="loanCalc()"></label>
 </div>
 <p id="f-loan-out" style="color:#cfe3ff;font-size:.85em;line-height:1.7;margin:8px 0 0">—</p>
 <p style="color:#888;font-size:.72em;margin:6px 0 0">默认数字即校验基线：$800,000、6%、30 年 → 月供 $4,796.40、第 12 期后余额约 $790,176、逐年余额单调下降、30 年还清。</p>
@@ -1118,18 +1118,18 @@ renderRecs();
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🧾 退休工资单演示（某一年怎么发工资 · 均为虚构数字）</h3>
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0 0 8px">退休后每一年的钱从哪来：先领社保与租金，不够的部分按顺序从账户取款——先 Taxable、再 Traditional（取款要计税）、最后 Roth。65 岁前医疗走 ACA 简化档，65 岁后走 Medicare。还没开始领社保或没满 65 岁的年份就是桥接年，缺口全靠组合取款。</p>
 <div class="fire-grid">
-<label>A 在 FRA 的月领额 PIA ($)<input type="number" id="f-pia-a" value="2800" min="0" step="50" oninput="paycheckCalc()"></label>
-<label>B 在 FRA 的月领额 PIA ($)<input type="number" id="f-pia-b" value="2200" min="0" step="50" oninput="paycheckCalc()"></label>
+<label>A 在 FRA 的月领额 PIA ($)<input type="number" inputmode="numeric" id="f-pia-a" value="2800" min="0" step="50" oninput="paycheckCalc()"></label>
+<label>B 在 FRA 的月领额 PIA ($)<input type="number" inputmode="numeric" id="f-pia-b" value="2200" min="0" step="50" oninput="paycheckCalc()"></label>
 <label>A 领取年龄<select id="f-claim-a" onchange="paycheckCalc()"><option>62</option><option>63</option><option>64</option><option>65</option><option>66</option><option selected>67</option><option>68</option><option>69</option><option>70</option></select></label>
 <label>B 领取年龄<select id="f-claim-b" onchange="paycheckCalc()"><option>62</option><option>63</option><option>64</option><option>65</option><option>66</option><option selected>67</option><option>68</option><option>69</option><option>70</option></select></label>
-<label>这一年 A 的年龄<input type="number" id="f-age-a" value="66" min="55" max="100" oninput="paycheckCalc()"></label>
-<label>这一年 B 的年龄<input type="number" id="f-age-b" value="64" min="55" max="100" oninput="paycheckCalc()"></label>
-<label>这一年租金净收入 ($)<input type="number" id="f-rent" value="12000" min="0" step="500" oninput="paycheckCalc()"></label>
-<label>退休平均税率 (%)<input type="number" id="f-tax" value="15" min="0" max="40" step="0.5" oninput="paycheckCalc()"></label>
-<label>ACA 全额保费/人/年 ($)<input type="number" id="f-aca" value="9600" min="0" step="100" oninput="paycheckCalc()"></label>
-<label>Taxable 余额 ($)<input type="number" id="f-bal-tax" value="400000" min="0" step="5000" oninput="paycheckCalc()"></label>
-<label>Traditional 余额 ($)<input type="number" id="f-bal-trad" value="600000" min="0" step="5000" oninput="paycheckCalc()"></label>
-<label>这一年总支出 ($，默认同上年支出)<input type="number" id="f-pay-spend" value="60000" min="0" step="1000" oninput="paycheckCalc()"></label>
+<label>这一年 A 的年龄<input type="number" inputmode="numeric" id="f-age-a" value="66" min="55" max="100" oninput="paycheckCalc()"></label>
+<label>这一年 B 的年龄<input type="number" inputmode="numeric" id="f-age-b" value="64" min="55" max="100" oninput="paycheckCalc()"></label>
+<label>这一年租金净收入 ($)<input type="number" inputmode="numeric" id="f-rent" value="12000" min="0" step="500" oninput="paycheckCalc()"></label>
+<label>退休平均税率 (%)<input type="number" inputmode="decimal" id="f-tax" value="15" min="0" max="40" step="0.5" oninput="paycheckCalc()"></label>
+<label>ACA 全额保费/人/年 ($)<input type="number" inputmode="numeric" id="f-aca" value="9600" min="0" step="100" oninput="paycheckCalc()"></label>
+<label>Taxable 余额 ($)<input type="number" inputmode="numeric" id="f-bal-tax" value="400000" min="0" step="5000" oninput="paycheckCalc()"></label>
+<label>Traditional 余额 ($)<input type="number" inputmode="numeric" id="f-bal-trad" value="600000" min="0" step="5000" oninput="paycheckCalc()"></label>
+<label>这一年总支出 ($，默认同上年支出)<input type="number" inputmode="numeric" id="f-pay-spend" value="60000" min="0" step="1000" oninput="paycheckCalc()"></label>
 </div>
 <p id="f-pay-out" style="color:#cfe3ff;font-size:.85em;line-height:1.8;margin:8px 0 0">—</p>
 <p style="color:#888;font-size:.72em;margin:6px 0 0">社保系数（FRA 67）：62 岁 70.0% · 63 岁 75.0% · 64 岁 80.0% · 65 岁 86.7% · 66 岁 93.3% · 67 岁 100% · 68 岁 108% · 69 岁 116% · 70 岁 124%。规则：提前领按月扣（前 36 个月每月 5/9%、其后每月 5/12%），延迟领每月 +2/3%、封顶 70 岁。Medicare 按 2026 年 Part B 标准保费 $202.90/月（$2,434.80/年）+ 补充险演示 $2,400/年计。ACA 为规划级简化三档（MAGI 代理 ≤$85k 付 30%、≤$150k 付 65%、否则全额），非补贴精确计算。税务为平均税率 gross-up 简化估算，非报税级；WA 无州所得税。</p>
@@ -1145,7 +1145,7 @@ renderRecs();
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🎲 风险演示（Monte Carlo + 压力测试 · 均为虚构数字）</h3>
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0 0 8px">上面的结论用的是固定回报；真实世界回报每年不一样。把每年实际回报换成随机抽取（均值 = 上方 Fisher 实际回报，波动率可调），同一计划跑 300 次，看有多少次能撑到预期寿命——中途任一年断粮即算失败，不只看期末余额。固定种子 20261013，同参数重复运行结果逐位一致、可复现。</p>
 <div class="fire-grid">
-<label>年回报波动率 σ (%)<input type="number" id="f-risk-sigma" value="12" min="1" max="40" step="0.5" oninput="riskCalc()"></label>
+<label>年回报波动率 σ (%)<input type="number" inputmode="decimal" id="f-risk-sigma" value="12" min="1" max="40" step="0.5" oninput="riskCalc()"></label>
 <label>护栏规则<select id="f-risk-guard" onchange="riskCalc()"><option value="on" selected>开：大跌年次年自动降支 10%</option><option value="off">关：支出雷打不动</option></select></label>
 </div>
 <p id="f-risk-out" style="color:#cfe3ff;font-size:.85em;line-height:1.8;margin:8px 0 0">—</p>
@@ -1161,10 +1161,10 @@ renderRecs();
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🧭 资产配置演示（推荐 + 备选并排 · 均为虚构数字）</h3>
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0 0 8px">配多少股票、多少债券，不是看心情：看离退休还有几年（期限）、支出里刚性的部分有多大、退休前后那几年最怕刚退休就遇大跌（序列风险）。下面先按你离退休的年数给一个推荐，再把稳健 / 平衡 / 进取 / 年龄公式四种备选并排算给你看——每种都代入同一套引擎与 200 次 Monte Carlo（固定种子），达标年龄与通过率的差别一目了然。</p>
 <div class="fire-grid">
-<label>当前股票仓位 (%)<input type="number" id="f-alloc-stock" value="90" min="0" max="100" step="1" oninput="allocCalc()"></label>
-<label>当前现金仓位 (%)<input type="number" id="f-alloc-cash" value="5" min="0" max="100" step="1" oninput="allocCalc()"></label>
-<label>雇主股票（同一家公司 RSU/持股，$）<input type="number" id="f-alloc-meta" value="60000" min="0" step="5000" oninput="allocCalc()"></label>
-<label>单一雇主股票上限 (%)<input type="number" id="f-alloc-limit" value="10" min="1" max="50" step="1" oninput="allocCalc()"></label>
+<label>当前股票仓位 (%)<input type="number" inputmode="numeric" id="f-alloc-stock" value="90" min="0" max="100" step="1" oninput="allocCalc()"></label>
+<label>当前现金仓位 (%)<input type="number" inputmode="numeric" id="f-alloc-cash" value="5" min="0" max="100" step="1" oninput="allocCalc()"></label>
+<label>雇主股票（同一家公司 RSU/持股，$）<input type="number" inputmode="numeric" id="f-alloc-meta" value="60000" min="0" step="5000" oninput="allocCalc()"></label>
+<label>单一雇主股票上限 (%)<input type="number" inputmode="numeric" id="f-alloc-limit" value="10" min="1" max="50" step="1" oninput="allocCalc()"></label>
 </div>
 <p id="f-alloc-out" style="color:#cfe3ff;font-size:.85em;line-height:1.8;margin:8px 0 0">—</p>
 <div style="overflow-x:auto"><table class="fire-table"><thead><tr><th>方案</th><th>股 / 债 / 现金</th><th>预期名义回报</th><th>实际回报（Fisher）</th><th>波动率 σ</th><th>预计达标</th><th>期末余额</th><th>MC 通过率（200 次）</th></tr></thead><tbody id="f-alloc-tbody"></tbody></table></div>
@@ -1177,7 +1177,7 @@ renderRecs();
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0 0 8px">退休不是一个开关，是两条时间线：每人都可以全职 → 降档（收入打折多干几年）→ 全退。下面把六种走法用同一套引擎并排算：谁先退、谁降档，差别不只在自由时间，还在医保——只要还有一人在全职，家庭走雇主医保（便宜得多）；两人都退了或降档不带医保，就要自己扛 ACA 到 65 岁。演示简化：以年龄较长者（A）的年龄为时间轴，B 小 2 岁；储蓄按在岗人数/档位等比缩放（双全职 100%、一人全职 50%、双降档 50%、一人降档 25%、F 双降档 60%）。</p>
 <div class="fire-grid">
 <label>推荐优先级<select id="f-path-prio" onchange="pathCalc()"><option value="safest_fewest" selected>最稳前提下工作年最少（默认）</option><option value="earliest">最早全退</option><option value="fewest_work">工作年最少</option><option value="most_balance">期末余额最多</option></select></label>
-<label>雇主医保家庭年成本 ($)<input type="number" id="f-path-emp" value="6000" min="0" step="500" oninput="pathCalc()"></label>
+<label>雇主医保家庭年成本 ($)<input type="number" inputmode="numeric" id="f-path-emp" value="6000" min="0" step="500" oninput="pathCalc()"></label>
 <label>降档岗位带医保？<select id="f-path-downhealth" onchange="pathCalc()"><option value="off" selected>不带（默认，自己走 ACA）</option><option value="on">带雇主医保</option></select></label>
 </div>
 <p id="f-path-rec" style="color:#cfe3ff;font-size:.88em;line-height:1.8;margin:8px 0 0">—</p>
@@ -1704,7 +1704,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 </select>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fstar" onchange="bhRender()"> 只看 ⭐重点推荐</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fup" onchange="bhRender()"> 只看升级线</label>
-<input id="bh-q" type="search" aria-label="搜地址、社区或学校链" placeholder="🔍 搜地址 / 社区 / 学校链…" oninput="bhSearchInput()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
+<input id="bh-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜地址、社区或学校链" placeholder="🔍 搜地址 / 社区 / 学校链…" oninput="bhSearchInput()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-foh" onchange="bhRender()"> 🗓️ 只看有开放日</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fneg" onchange="bhRender()"> 🎯 只看谈判目标</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fbest" onchange="bhRender()"> 🏆 只看最佳链</label>
@@ -2652,7 +2652,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-13 23:02 UTC';
+var BUILD_TS='2026-12-14 00:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -4805,7 +4805,7 @@ function mfInput(path, label, unit, step){
   var v = mfGet(MF.state, path);
   var disp = "";
   if (v != null){ disp = unit === "cents" ? (v / 100) : unit === "bps" ? (v / 100) : v; }
-  return "<label style='display:block;margin:4px 0'>" + mfEsc(label) + " <input type='" + (unit === "text" ? "text" : "number") + "' data-mf='" + path + "' data-unit='" + unit + "' value='" + mfEsc(disp) + "'" + (step ? " step='" + step + "'" : "") + " style='width:130px'></label>";
+  return "<label style='display:block;margin:4px 0'>" + mfEsc(label) + " <input type='" + (unit === "text" ? "text" : "number") + "'" + (unit === "text" ? "" : " inputmode='decimal'") + " data-mf='" + path + "' data-unit='" + unit + "' value='" + mfEsc(disp) + "'" + (step ? " step='" + step + "'" : "") + " style='width:130px'></label>";
 }
 function mfNum(path, label, unit){ return mfInput(path, label, unit); }
 
@@ -5534,16 +5534,16 @@ function mfRenderAll(){
   /* MC */
   h += "<details open style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🎲 Monte Carlo 与压力测试</summary>"
     + "<div style='margin:8px 0;line-height:2'>分布 <select id='mf-mc-dist' aria-label='Monte Carlo 分布'><option value='lognormal'" + (A.mcDistribution === "lognormal" ? " selected" : "") + ">对数正态</option><option value='normal'" + (A.mcDistribution === "normal" ? " selected" : "") + ">正态</option></select>"
-    + " σ <input type='number' id='mf-mc-sigma' value='" + (A.mcSigmaBps / 100) + "' step='0.5' style='width:70px'> %"
-    + " 次数 <input type='number' id='mf-mc-runs' value='" + A.mcRuns + "' style='width:80px'>"
-    + " 种子 <input type='number' id='mf-mc-seed' value='" + A.mcSeed + "' style='width:110px'>"
+    + " σ <input type='number' inputmode='decimal' id='mf-mc-sigma' value='" + (A.mcSigmaBps / 100) + "' step='0.5' style='width:70px'> %"
+    + " 次数 <input type='number' inputmode='numeric' id='mf-mc-runs' value='" + A.mcRuns + "' style='width:80px'>"
+    + " 种子 <input type='number' inputmode='numeric' id='mf-mc-seed' value='" + A.mcSeed + "' style='width:110px'>"
     + " <label><input type='checkbox' id='mf-mc-guard'> 同时对比护栏开/关</label>"
     + " <button data-act='mc'>运行 Monte Carlo</button></div>"
     + "<div id='mf-mc-out'>" + (MF.mc ? "" : "<span style='color:#888'>尚未运行（默认参数来自「假设」：σ 12%、500 次、对数正态）。</span>") + "</div>"
     + "<div style='margin:10px 0'>压力预设："
     + "<button data-stress='ret'>回报 −1.5pp</button> <button data-stress='inf'>通胀 +0.7pp</button> <button data-stress='spend'>支出 +10%</button> <button data-stress='early'>提前退休 3 年</button></div>"
     + "<div id='mf-stress-out'></div>"
-    + "<div style='margin:10px 0'>反向求解：目标通过率 <input type='number' id='mf-solve-target' aria-label='反向求解目标通过率' value='90' style='width:60px'> % <button data-act='solve'>求可承受 σ 上限 / 所需延退年数</button></div>"
+    + "<div style='margin:10px 0'>反向求解：目标通过率 <input type='number' inputmode='numeric' id='mf-solve-target' aria-label='反向求解目标通过率' value='90' style='width:60px'> % <button data-act='solve'>求可承受 σ 上限 / 所需延退年数</button></div>"
     + "<div id='mf-solve-out'></div></details>";
   /* 资产配置 */
   h += "<details style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🧭 资产配置（glide path / 集中度 / 账户定位）</summary><div id='mf-alloc'></div></details>";
@@ -6434,9 +6434,9 @@ function mfRenderScenarios(){
   }).join("");
   h += "<div style='margin:10px 0'>一键预设：" + MF_PRESETS.map(function(p, i){ return "<button data-preset='" + i + "'>" + mfEsc(p.name) + "</button>"; }).join(" ") + "</div>";
   h += "<div style='border-top:1px dashed #345;padding-top:8px;line-height:2'>新建场景：名称 <input type='text' id='mf-sc-name' aria-label='新场景名称' style='width:130px'> "
-    + "年支出总额 $ <input type='number' id='mf-sc-spend' aria-label='新场景年支出总额' style='width:100px'> 支出比例 % <input type='number' id='mf-sc-scale' aria-label='新场景支出比例' style='width:70px'> "
-    + "年储蓄 $ <input type='number' id='mf-sc-save' aria-label='新场景年储蓄' style='width:100px'> 回报 % <input type='number' id='mf-sc-nom' aria-label='新场景回报率' step='0.1' style='width:70px'> 通胀 % <input type='number' id='mf-sc-inf' aria-label='新场景通胀率' step='0.1' style='width:70px'> "
-    + "计划退休年龄 <input type='number' id='mf-sc-ret' aria-label='新场景计划退休年龄' style='width:60px'> 卖出租房年份 <input type='number' id='mf-sc-sell' aria-label='新场景卖出租房年份' style='width:80px'> "
+    + "年支出总额 $ <input type='number' inputmode='numeric' id='mf-sc-spend' aria-label='新场景年支出总额' style='width:100px'> 支出比例 % <input type='number' inputmode='decimal' id='mf-sc-scale' aria-label='新场景支出比例' style='width:70px'> "
+    + "年储蓄 $ <input type='number' inputmode='numeric' id='mf-sc-save' aria-label='新场景年储蓄' style='width:100px'> 回报 % <input type='number' inputmode='decimal' id='mf-sc-nom' aria-label='新场景回报率' step='0.1' style='width:70px'> 通胀 % <input type='number' inputmode='decimal' id='mf-sc-inf' aria-label='新场景通胀率' step='0.1' style='width:70px'> "
+    + "计划退休年龄 <input type='number' inputmode='numeric' id='mf-sc-ret' aria-label='新场景计划退休年龄' style='width:60px'> 卖出租房年份 <input type='number' inputmode='numeric' id='mf-sc-sell' aria-label='新场景卖出租房年份' style='width:80px'> "
     + "<button data-act='sc-add'>添加场景</button> <span style='color:#888;font-size:.8em'>（留空 = 不覆盖该项）</span></div>";
   box.innerHTML = h;
 }
@@ -6454,7 +6454,7 @@ function mfCheck(path, label){
 }
 function mfNullNum(path, label){
   var v = mfGet(MF.state, path);
-  return "<label style='display:block;margin:4px 0'>" + mfEsc(label) + " <input type='number' data-mf='" + path + "' data-unit='int' data-nullable='1' value='" + (v == null ? "" : v) + "' style='width:130px' placeholder='（空=不用）'></label>";
+  return "<label style='display:block;margin:4px 0'>" + mfEsc(label) + " <input type='number' inputmode='numeric' data-mf='" + path + "' data-unit='int' data-nullable='1' value='" + (v == null ? "" : v) + "' style='width:130px' placeholder='（空=不用）'></label>";
 }
 function mfRenderForms(){
   var box = document.getElementById("mf-forms"); if (!box || !MF.state) return;
