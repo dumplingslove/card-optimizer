@@ -231,6 +231,14 @@
   img,canvas{forced-color-adjust:none}
 }
 </style>
+<style>
+/* numeric typography (2026-12-15): site had zero font-variant rules, so
+   proportional digits made amounts/dates in tables and lists wobble and
+   misalign column-wise. Tabular figures keep every digit the same width
+   (system fonts SF/Segoe/Roboto all support it); text is unaffected. */
+body{font-variant-numeric:tabular-nums}
+input,textarea{caret-color:#8f9bff}
+</style>
 </head>
 <body>
 <div class="container">
@@ -2682,7 +2690,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-14 21:01 UTC';
+var BUILD_TS='2026-12-14 22:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
