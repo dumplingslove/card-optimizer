@@ -1415,9 +1415,9 @@ function bhSoldDetail(idx){
   +(d.url?'<div style="margin:0 0 10px"><a href="'+d.url+'" target="_blank" rel="noopener" style="color:#7cc4ff;font-weight:700">'+soldLinkLabel(d.url)+'</a></div>':"")
   +(d.summary_line?'<div style="color:#ffd93d;font-size:.93em;margin:0 0 2px;line-height:1.6">'+d.summary_line+"</div>":"")
   +(d.oneliner?'<div class="bh-ol">🗣 小美点评：'+d.oneliner+"</div>":"")
-  +(d.photos&&d.photos.length?'<div class="bh-gal"><div class="bh-gal-wrap"><img class="bh-gal-main" id="bh-sold-gal-main" src="'+d.photos[0]+'" alt="'+String(d.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" onerror="this.parentNode.parentNode.style.display=\'none\'">'
+  +(d.photos&&d.photos.length?'<div class="bh-gal"><div class="bh-gal-wrap"><img class="bh-gal-main" id="bh-sold-gal-main" decoding="async" src="'+d.photos[0]+'" alt="'+String(d.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" onerror="this.parentNode.parentNode.style.display=\'none\'">'
    +(d.photos.length>1?'<button class="bh-gal-nav prev" onclick="bhSoldGalNav('+idx+',-1)" aria-label="上一张">‹</button><button class="bh-gal-nav next" onclick="bhSoldGalNav('+idx+',1)" aria-label="下一张">›</button><span class="bh-gal-pg" id="bh-sold-gal-pg">1 / '+d.photos.length+"</span>":"")
-   +'</div><div class="bh-gal-thumbs" id="bh-sold-gal-thumbs">'+d.photos.map(function(u,i){return '<img src="'+u+'" alt="第'+(i+1)+'张房源照片" loading="lazy" data-i="'+i+'" tabindex="0" role="button" aria-label="查看第'+(i+1)+'张房源照片" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}" onclick="bhSoldGal('+idx+','+i+')" onerror="this.remove()"'+(i===0?' class="bh-on"':"")+">"}).join("")+'</div><div class="bh-gal-cap">照片来自房源页外链，版权归原房源方；点缩略图或用 ‹ › 按钮翻页。</div></div>'
+   +'</div><div class="bh-gal-thumbs" id="bh-sold-gal-thumbs">'+d.photos.map(function(u,i){return '<img src="'+u+'" alt="第'+(i+1)+'张房源照片" loading="lazy" decoding="async" data-i="'+i+'" tabindex="0" role="button" aria-label="查看第'+(i+1)+'张房源照片" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}" onclick="bhSoldGal('+idx+','+i+')" onerror="this.remove()"'+(i===0?' class="bh-on"':"")+">"}).join("")+'</div><div class="bh-gal-cap">照片来自房源页外链，版权归原房源方；点缩略图或用 ‹ › 按钮翻页。</div></div>'
    :'<div style="font-size:.85em;color:#8fa3c8;margin:8px 0">照片未收录：台账 0 张（homes.com 23 张待回补，售出后未再补）。</div>')
   +'<div style="font-size:.9em;line-height:1.9">'
   +'<span class="bh-kv">户型</span> '+d.beds+" 卧 / "+d.baths+" 卫<br>"
@@ -1742,7 +1742,7 @@ function bhOffCard(h){
  var priceTxt=h.price?(bhMoney(h.price)+(h.starting?' <span style="color:#ffd93d;font-size:.8em">起价（非挂牌价）</span>':'')):"价格未公布";
  var badge='<span class="bh-badge" style="background:#7a5cff;color:#fff">'+(h.off||"off-market")+"</span>";
  return '<div class="bh-card" id="bh-ocard-'+h.oid+'"'+(h.lat&&h.lng?' tabindex="0" aria-label="在地图上定位 '+String(h.addr||"").replace(/"/g,"&quot;")+'" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();this.click()}" onclick="bhLocateOff(event,\''+h.oid+'\')"':"")+'>'
- +(h.photos&&h.photos.length?'<div class="bh-phwrap"><img class="bh-photo" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'+badge+(h.photos.length>1?'<span class="bh-pg">1 / '+h.photos.length+"</span>":"")+"</div>":'<div style="margin:2px 0 6px"><span class="bh-badge" style="position:static;background:#7a5cff;color:#fff">'+(h.off||"off-market")+"</span></div>")
+ +(h.photos&&h.photos.length?'<div class="bh-phwrap"><img class="bh-photo" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'">'+badge+(h.photos.length>1?'<span class="bh-pg">1 / '+h.photos.length+"</span>":"")+"</div>":'<div style="margin:2px 0 6px"><span class="bh-badge" style="position:static;background:#7a5cff;color:#fff">'+(h.off||"off-market")+"</span></div>")
  +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="bh-price">'+priceTxt+'</span><span style="color:#8fa3c8;font-size:.78em">'+(h.off||"")+"</span></div>"
  +'<div style="color:#fff;font-weight:600;margin:2px 0">📍 '+h.addr+'</div><div style="color:#9fb6d8;font-size:.8em">'+(h.city||"")+"</div>"
  +'<div style="font-size:.84em;color:#ccc;margin:6px 0">'+spec.join(" · ")+"</div>"
@@ -1974,7 +1974,7 @@ function bhCard(h){
  row("房龄",age);
  row("开放日",bhOhVal(h));
  return '<div class="bh-card" id="bh-card-'+h.n+'" tabindex="0" aria-label="在地图上定位 '+String(h.addr||"").replace(/"/g,"&quot;")+'" onkeydown="if(event.target===this&&(event.key===\'Enter\'||event.key===\' \')){event.preventDefault();this.click()}" onclick="bhLocate(event,'+h.n+')">'
- +(h.photos&&h.photos.length?'<div class="bh-phwrap" ontouchstart="bhCardTouchStart(event)" ontouchend="bhCardTouchEnd(event,'+h.n+')"><img class="bh-photo" id="bh-ph-'+h.n+'" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+ +(h.photos&&h.photos.length?'<div class="bh-phwrap" ontouchstart="bhCardTouchStart(event)" ontouchend="bhCardTouchEnd(event,'+h.n+')"><img class="bh-photo" id="bh-ph-'+h.n+'" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'">'
   +badge
   +(h.photos.length>1?'<button class="bh-nav prev" onclick="bhCardNav(event,'+h.n+',-1)" aria-label="上一张">‹</button><button class="bh-nav next" onclick="bhCardNav(event,'+h.n+',1)" aria-label="下一张">›</button><span class="bh-pg" id="bh-pg-'+h.n+'">1 / '+h.photos.length+"</span>":"")
   +"</div>":('<div class="bh-phwrap" style="height:190px;background:#1d2c4d;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;color:#8fa3c8;font-size:.9em">📷 暂无照片</div>'+(bd?'<div style="margin:2px 0 6px"><span class="bh-badge '+bd[1]+'" style="position:static">'+bd[0]+"</span></div>":"")))
@@ -2092,9 +2092,9 @@ function bhDetail(n){
  +'<div style="margin:0 0 10px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff;font-weight:700">'+bhRfLabel(h)+'</a></div>'
  +(h.summary_line?'<div style="color:#ffd93d;font-size:.93em;margin:0 0 2px;line-height:1.6">'+h.summary_line+"</div>":"")
  +(h.oneliner?'<div class="bh-ol">🗣 小美点评：'+h.oneliner+"</div>":"")
- +(h.photos&&h.photos.length?'<div class="bh-gal"><div class="bh-gal-wrap" ontouchstart="bhTouchStart(event)" ontouchend="bhTouchEnd(event)"><img class="bh-gal-main" id="bh-gal-main" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" onerror="this.parentNode.parentNode.style.display=\'none\'">'
+ +(h.photos&&h.photos.length?'<div class="bh-gal"><div class="bh-gal-wrap" ontouchstart="bhTouchStart(event)" ontouchend="bhTouchEnd(event)"><img class="bh-gal-main" id="bh-gal-main" decoding="async" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" onerror="this.parentNode.parentNode.style.display=\'none\'">'
   +(h.photos.length>1?'<button class="bh-gal-nav prev" onclick="bhGalNav(-1)" aria-label="上一张">‹</button><button class="bh-gal-nav next" onclick="bhGalNav(1)" aria-label="下一张">›</button><span class="bh-gal-pg" id="bh-gal-pg">1 / '+h.photos.length+"</span>":"")
-  +'</div><div class="bh-gal-thumbs">'+h.photos.map(function(u,i){return '<img src="'+u+'" alt="第'+(i+1)+'张房源照片" loading="lazy" data-i="'+i+'" tabindex="0" role="button" aria-label="查看第'+(i+1)+'张房源照片" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}" onclick="bhGal(this)" onerror="this.remove()"'+(i===0?' class="bh-on"':"")+">"}).join("")+'</div><div class="bh-gal-cap">照片来自房源页外链，版权归原房源方；点缩略图或用 ‹ › 按钮翻页，触摸可左右滑动。</div></div>': '<div style="background:#1d2c4d;border:1px solid #35507e;border-radius:10px;padding:12px 14px;margin:0 0 10px;color:#8fa3c8;font-size:.88em">📷 暂无照片——房源页未收录图链。</div>')
+  +'</div><div class="bh-gal-thumbs">'+h.photos.map(function(u,i){return '<img src="'+u+'" alt="第'+(i+1)+'张房源照片" loading="lazy" decoding="async" data-i="'+i+'" tabindex="0" role="button" aria-label="查看第'+(i+1)+'张房源照片" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}" onclick="bhGal(this)" onerror="this.remove()"'+(i===0?' class="bh-on"':"")+">"}).join("")+'</div><div class="bh-gal-cap">照片来自房源页外链，版权归原房源方；点缩略图或用 ‹ › 按钮翻页，触摸可左右滑动。</div></div>': '<div style="background:#1d2c4d;border:1px solid #35507e;border-radius:10px;padding:12px 14px;margin:0 0 10px;color:#8fa3c8;font-size:.88em">📷 暂无照片——房源页未收录图链。</div>')
  +'<div style="font-size:.9em;line-height:1.9">'
  +'<span class="bh-kv">户型</span> '+h.beds+" 卧 / "+h.baths+" 卫<br>"
  +'<span class="bh-kv">面积</span> '+(h.sqft?h.sqft.toLocaleString("en-US")+" sqft":"未标注")+(p?"（$"+p+"/sqft，本批中位 $760）":"")+"<br>"
@@ -2652,7 +2652,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-14 00:01 UTC';
+var BUILD_TS='2026-12-14 01:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
