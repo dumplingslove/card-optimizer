@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 19:06 UTC';
+var BUILD_TS='2026-12-15 20:08 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7428,6 +7428,57 @@ function mfOnClick(e){
     document.addEventListener('DOMContentLoaded', start);
   else start();
   window.__scrollRegionSync = sync;
+})();
+</script>
+<script>
+/* collapsible-keyboard (2026-12-16): group headers, card boxes and perks
+   rows toggle on click only -- keyboard users could not open them and
+   nothing announced expanded state. Make each toggle focusable with
+   role=button + aria-expanded synced to its open state; Enter/Space on
+   the toggle itself clicks it. Rescans for JS-rendered rows. */
+(function(){
+  function isToggle(el){
+    var oc = el.getAttribute('onclick') || '';
+    return oc.indexOf("classList.toggle('open')") >= 0 ||
+           oc.indexOf("querySelector('.pd')") >= 0;
+  }
+  function expanded(el){
+    if (el.classList.contains('open')) return true;
+    var pd = el.querySelector && el.querySelector('.pd');
+    return !!(pd && pd.style && pd.style.display === 'block');
+  }
+  function syncOne(el){
+    el.setAttribute('aria-expanded', expanded(el) ? 'true' : 'false');
+  }
+  function enhance(el){
+    if (el.dataset.kbToggle) { syncOne(el); return; }
+    el.dataset.kbToggle = '1';
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+    if (!el.getAttribute('role')) el.setAttribute('role','button');
+    syncOne(el);
+    el.addEventListener('keydown', function(ev){
+      if (ev.target !== el) return;
+      if (ev.key === 'Enter' || ev.key === ' '){
+        ev.preventDefault();
+        el.click();
+        syncOne(el);
+      }
+    });
+    el.addEventListener('click', function(){ syncOne(el); });
+  }
+  function scan(){
+    document.querySelectorAll('div[onclick]').forEach(function(el){
+      if (isToggle(el)) enhance(el);
+    });
+  }
+  var timer = null;
+  function queue(){ clearTimeout(timer); timer = setTimeout(scan, 120); }
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', scan);
+  else scan();
+  new MutationObserver(queue).observe(document.documentElement,
+    {childList:true, subtree:true, attributes:true,
+     attributeFilter:['class','style']});
 })();
 </script>
 </body></html>
