@@ -2710,7 +2710,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 05:00 UTC';
+var BUILD_TS='2026-12-15 06:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7358,6 +7358,44 @@ function mfOnClick(e){
     };
     window.__rmGuard = true;
   }
+})();
+</script>
+<script>
+/* kb-toggle-upgrade (2026-12-15): collapsible toggles (.group-header x4,
+   .card-box x13, .rec-row template, .pd detail toggles x11) were click-only
+   divs: no tabindex, no role, no aria-expanded, so keyboard and
+   screen-reader users could not open them at all. Upgrade in place:
+   focusable button semantics, Enter/Space activates (guarded to the toggle
+   itself so Enter on a nested link/button is untouched), aria-expanded
+   synced after every click. MutationObserver covers toggles rendered
+   later (rec-row). Mouse/touch behavior unchanged. */
+(function(){
+  var SEL='.group-header[onclick],.card-box[onclick],.rec-row[onclick],div[onclick*=".pd"]';
+  function expanded(el){
+    if(el.classList.contains('open'))return true;
+    var pd=el.querySelector('.pd');
+    return !!(pd&&pd.style.display==='block'&&!el.classList.contains('card-box')&&!el.classList.contains('group-header'));
+  }
+  function sync(el){el.setAttribute('aria-expanded',expanded(el)?'true':'false');}
+  function upgrade(el){
+    if(el.hasAttribute('data-kb-toggle'))return;
+    el.setAttribute('data-kb-toggle','1');
+    if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');
+    if(!el.hasAttribute('role'))el.setAttribute('role','button');
+    sync(el);
+    el.addEventListener('click',function(){setTimeout(function(){sync(el);},0);});
+    el.addEventListener('keydown',function(ev){
+      if(ev.target!==el)return;
+      if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();el.click();}
+    });
+  }
+  function scan(){document.querySelectorAll(SEL).forEach(upgrade);}
+  scan();
+  var queued=false;
+  new MutationObserver(function(){
+    if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;scan();});
+  }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
