@@ -2493,9 +2493,9 @@ bhRender();
 <div id="st-prices">
 <div id="st-cats" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>
 <div style="margin:8px 0">
-<button class="st-range" id="st-r-1d" style="padding:5px 10px;margin:2px;border-radius:14px;border:1px solid #444;background:#222;color:#ccc;cursor:pointer;font-size:.85em" onclick="stRange('1d')">1 日</button>
-<button class="st-range" id="st-r-1mo" style="padding:5px 10px;margin:2px;border-radius:14px;border:1px solid #ffd93d;background:#3a3208;color:#ffd93d;cursor:pointer;font-size:.85em" onclick="stRange('1mo')">1 月</button>
-<button class="st-range" id="st-r-1y" style="padding:5px 10px;margin:2px;border-radius:14px;border:1px solid #444;background:#222;color:#ccc;cursor:pointer;font-size:.85em" onclick="stRange('1y')">1 年</button>
+<button class="st-range" id="st-r-1d" aria-pressed="false" style="padding:5px 10px;margin:2px;border-radius:14px;border:1px solid #444;background:#222;color:#ccc;cursor:pointer;font-size:.85em" onclick="stRange('1d')">1 日</button>
+<button class="st-range" id="st-r-1mo" aria-pressed="true" style="padding:5px 10px;margin:2px;border-radius:14px;border:1px solid #ffd93d;background:#3a3208;color:#ffd93d;cursor:pointer;font-size:.85em" onclick="stRange('1mo')">1 月</button>
+<button class="st-range" id="st-r-1y" aria-pressed="false" style="padding:5px 10px;margin:2px;border-radius:14px;border:1px solid #444;background:#222;color:#ccc;cursor:pointer;font-size:.85em" onclick="stRange('1y')">1 年</button>
 </div>
 <div id="st-cards"></div>
 </div>
@@ -2712,7 +2712,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 13:03 UTC';
+var BUILD_TS='2026-12-15 16:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -6844,7 +6844,7 @@ function mfOnClick(e){
     function n(c){ return c === "all" ? S.holdings.length : S.holdings.filter(function(h){ return catOf(h) === c; }).length; }
     var h = "";
     ["all", "stock", "index"].forEach(function(c){
-      h += "<button style=\"" + catStyle(S.cat === c) + "\" onclick=\"stCat('" + c + "')\">" + catLabel(c) + "（" + n(c) + "）</button>";
+      h += "<button aria-pressed=\"" + (S.cat === c) + "\" style=\"" + catStyle(S.cat === c) + "\" onclick=\"stCat('" + c + "')\">" + catLabel(c) + "（" + n(c) + "）</button>";
     });
     el.innerHTML = h;
   }
@@ -7079,7 +7079,7 @@ function mfOnClick(e){
   window.stEvent = function(tk, id){ var ev = null; (S.data[tk] && S.data[tk].events || []).forEach(function(e){ if (e.id === id) ev = e; }); renderEventPanel(tk, ev); };
   window.stRange = function(r){
     S.range = r;
-    ["1d", "1mo", "1y"].forEach(function(k){ var b = document.getElementById("st-r-" + k); if (b) b.style.borderColor = (k === r) ? "#ffd93d" : "#444"; });
+    ["1d", "1mo", "1y"].forEach(function(k){ var b = document.getElementById("st-r-" + k); if (!b) return; var on = (k === r); b.style.borderColor = on ? "#ffd93d" : "#444"; b.style.background = on ? "#3a3208" : "#222"; b.style.color = on ? "#ffd93d" : "#ccc"; b.setAttribute("aria-pressed", on ? "true" : "false"); });
     visible().forEach(function(h){
       if (S.data[h.ticker]) { renderChartFor(h.ticker); if (r === "1d") refreshIntraday(h.ticker); }
       else loadTicker(h.ticker);
@@ -7088,8 +7088,7 @@ function mfOnClick(e){
   window.stShow = function(tab){
     document.getElementById("st-prices").style.display = tab === "prices" ? "" : "none";
     document.getElementById("st-advice").style.display = tab === "advice" ? "" : "none";
-    document.getElementById("st-tab-prices").style.borderColor = tab === "prices" ? "#ffd93d" : "#444";
-    document.getElementById("st-tab-advice").style.borderColor = tab === "advice" ? "#ffd93d" : "#444";
+    ["prices", "advice"].forEach(function(k){ var b = document.getElementById("st-tab-" + k); var on = (tab === k); b.style.borderColor = on ? "#ffd93d" : "#444"; b.style.background = on ? "#3a3208" : "#222"; b.style.color = on ? "#ffd93d" : "#ccc"; });
     document.getElementById("st-tab-prices").setAttribute("aria-pressed", tab === "prices" ? "true" : "false");
     document.getElementById("st-tab-advice").setAttribute("aria-pressed", tab === "advice" ? "true" : "false");
   };
