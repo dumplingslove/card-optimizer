@@ -1187,7 +1187,7 @@ renderRecs();
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🔀 场景对比演示（改什么最有用 · 均为虚构数字）</h3>
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0 0 8px">同一个家庭、同一笔现状，只改一个未来假设，看结论怎么变：退休年龄、支出、储蓄各拉一个杠杆，与基准并排比。达标年龄与期末余额的差值都写成文字，不只靠颜色。</p>
 <p id="f-scen-verdict" style="color:#cfe3ff;font-size:.85em;line-height:1.7;margin:0 0 8px">—</p>
-<div style="overflow-x:auto"><table class="fire-table"><thead><tr><th>指标</th><th>基准</th><th>提前 5 年退休</th><th>推迟 5 年退休</th><th>支出 −10%</th><th>支出 +10%</th><th>每年多存 20%</th></tr></thead><tbody id="f-scen-tbody"></tbody></table></div>
+<div style="overflow-x:auto"><table class="fire-table"><thead><tr><th scope=col>指标</th><th scope=col>基准</th><th scope=col>提前 5 年退休</th><th scope=col>推迟 5 年退休</th><th scope=col>支出 −10%</th><th scope=col>支出 +10%</th><th scope=col>每年多存 20%</th></tr></thead><tbody id="f-scen-tbody"></tbody></table></div>
 <p style="color:#888;font-size:.72em;margin:6px 0 0">口径与上方快速模式完全一致：全程实际美元、Fisher 精确式实际回报、FI 目标 = 年支出 ÷ 所选 SWR、模拟求解 FI = 退休时资产恰好撑到预期寿命；中途任一年断粮 = 失败。改上方任何输入，本表即时重算。私人版支持自定义场景（两人各自退休年龄、二孩开关、卖出租房等）并排对比；本页只做固定杠杆演示，不保存任何输入。</p>
 </div>
 <div style="background:#16213e;border-radius:10px;padding:12px;margin-top:12px">
@@ -1216,7 +1216,7 @@ renderRecs();
 <label>单一雇主股票上限 (%)<input type="number" inputmode="numeric" id="f-alloc-limit" value="10" min="1" max="50" step="1" oninput="allocCalc()"></label>
 </div>
 <p id="f-alloc-out" style="color:#cfe3ff;font-size:.85em;line-height:1.8;margin:8px 0 0">—</p>
-<div style="overflow-x:auto"><table class="fire-table"><thead><tr><th>方案</th><th>股 / 债 / 现金</th><th>预期名义回报</th><th>实际回报（Fisher）</th><th>波动率 σ</th><th>预计达标</th><th>期末余额</th><th>MC 通过率（200 次）</th></tr></thead><tbody id="f-alloc-tbody"></tbody></table></div>
+<div style="overflow-x:auto"><table class="fire-table"><thead><tr><th scope=col>方案</th><th scope=col>股 / 债 / 现金</th><th scope=col>预期名义回报</th><th scope=col>实际回报（Fisher）</th><th scope=col>波动率 σ</th><th scope=col>预计达标</th><th scope=col>期末余额</th><th scope=col>MC 通过率（200 次）</th></tr></thead><tbody id="f-alloc-tbody"></tbody></table></div>
 <p id="f-alloc-glide" style="color:#cfe3ff;font-size:.82em;line-height:1.7;margin:8px 0 0"></p>
 <p style="color:#aaa;font-size:.78em;line-height:1.7;margin:6px 0 0">账户定位（asset location）演示原则：债券优先放 Traditional（利息按普通收入计税，放免税增长账户里浪费空间）；预期增长最高的资产优先 Roth（终身免税，涨得越多越划算）；税效高的宽基指数放 Taxable（长期资本利得税率低、还能做税损收割）；未来 2–3 年要用的桥接资金留现金/短债，别放在股票里赌。再平衡：任一大类偏离目标超过 ±5 个百分点才动手，用新增储蓄优先补低配的那一类，少卖出、少触发税。</p>
 <p style="color:#888;font-size:.72em;margin:6px 0 0">预期回报 building blocks（名义，演示简化中点）：股票 6.4%（美股/国际混合）、债券 4.8%、现金 3.0%；波动率：股票 17%、债券 6%、现金 1%，股债相关性按 0.2 估组合波动。参考来源：J.P. Morgan 2026 Long-Term Capital Market Assumptions（美股大盘 6.7%、60/40 组合 6.4%，marketsmedia.com 发布稿）与 Vanguard Capital Markets Model 展望（美股 2.8%–4.8%、美国以外股票 6.9%–8.9%、美国债券 4.3%–5.3%，经 Morningstar 2026 专家预测汇总转述）——各家分歧很大，这里只取简化中点做规划演示，不是收益保证。本模块为教育与规划用途，非个性化投资建议，不连接券商、不下单。</p>
@@ -1232,13 +1232,13 @@ renderRecs();
 <p id="f-path-rec" style="color:#cfe3ff;font-size:.88em;line-height:1.8;margin:8px 0 0">—</p>
 <div id="f-path-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px"></div>
 <div id="f-path-timeline" style="margin-top:10px"></div>
-<div style="overflow-x:auto;margin-top:10px"><table class="fire-table"><thead><tr><th>指标</th><th>A 👥 双人同退</th><th>B 🚶 一人先退</th><th>C 🐢 双人降档</th><th>D 🌓 一人降档+一人全退</th><th>E 🏁 双人全职到底（基准）</th><th>F 🪜 分阶段</th></tr></thead><tbody id="f-path-tbody"></tbody></table></div>
+<div style="overflow-x:auto;margin-top:10px"><table class="fire-table"><thead><tr><th scope=col>指标</th><th scope=col>A 👥 双人同退</th><th scope=col>B 🚶 一人先退</th><th scope=col>C 🐢 双人降档</th><th scope=col>D 🌓 一人降档+一人全退</th><th scope=col>E 🏁 双人全职到底（基准）</th><th scope=col>F 🪜 分阶段</th></tr></thead><tbody id="f-path-tbody"></tbody></table></div>
 <p style="color:#888;font-size:.72em;margin:6px 0 0">口径：全程实际美元、Fisher 精确式；MC = 每选项 200 次固定种子 20261013、σ 沿用上方风险演示设置、中途断粮 = 失败；工作年成本 = 双人全职年合计 + 0.5×降档年合计（降档一年按半个全职年计价）；退休前医疗累计 = 从现在到两人全退前一年逐年累加（有全职在岗的年份按雇主医保输入值、无人全职的年份按 ACA 演示 $14,400/年 = ACA 全额保费输入 ×1.5 的两人补贴后简化值，降档带医保时该年改按雇主值）；桥接期 = 第一人全退到 67 岁（社保 FRA 演示领取龄）的年数。边际换算 = 相对 E 的通过率差 ÷ 全职年差。继续工作可能替换社保低收入年份、提高 PIA，仅作提示，不做 AIME 精算。私人版可调每人降档起止/比例/带医保并代入主推演；本页为固定结构演示，不保存任何输入。教育演示，非财务建议。</p>
 </div>
 <svg id="f-chart" viewBox="0 0 600 220" style="width:100%;background:#16213e;border-radius:10px;margin-top:10px" role="img" aria-label="资产轨迹与 Coast 门槛双线图"></svg>
 <p style="color:#888;font-size:.75em;margin-top:6px">图：三条资产轨迹是情景带——基准（青）/ 保守（橙）/ 乐观（绿）；黄线 = Coast 门槛（随年龄逼近 Full FI）。资产线越过 Full FI 虚线即达标。</p>
 <details style="margin-top:12px"><summary style="color:#4ecdc4;font-size:.85em;cursor:pointer">📅 逐年现金流表（积累期投入 / 退休期取款，全程实际美元）</summary>
-<div style="overflow-x:auto"><table class="fire-table"><thead><tr><th>年龄</th><th>阶段</th><th>年初资产</th><th>投入 / 取款</th><th>投资增长</th><th>年末资产</th></tr></thead><tbody id="f-tbody"></tbody></table></div>
+<div style="overflow-x:auto"><table class="fire-table"><thead><tr><th scope=col>年龄</th><th scope=col>阶段</th><th scope=col>年初资产</th><th scope=col>投入 / 取款</th><th scope=col>投资增长</th><th scope=col>年末资产</th></tr></thead><tbody id="f-tbody"></tbody></table></div>
 <p style="color:#888;font-size:.72em;margin-top:6px">退休期某年资产不够付全年支出会整行标红并记为断粮：整个退休期中途任一年断粮，模拟结论即为失败，不只看期末余额。</p>
 </details>
 <details style="margin-top:12px"><summary style="color:#4ecdc4;font-size:.85em;cursor:pointer">📐 口径速查与免责（每个指标怎么算）</summary>
@@ -1366,11 +1366,11 @@ if(lg){
 var mo=document.getElementById("bh-sold-months");
 if(mo){
  var h='<table style="width:100%;border-collapse:collapse;font-size:.82em"><thead><tr style="color:#9fb6d8;text-align:left">'
- +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a\">月份</th>"
- +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">成交量</th>"
- +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">其中 Tier A</th>"
- +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">中位成交价</th>"
- +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">Tier A 中位 $/sqft</th></tr></thead><tbody>";
+ +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a\">月份</th>"
+ +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">成交量</th>"
+ +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">其中 Tier A</th>"
+ +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">中位成交价</th>"
+ +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">Tier A 中位 $/sqft</th></tr></thead><tbody>";
  h+=BH_SOLD.months.map(function(m){
   return "<tr><td style=\"padding:5px 6px;border-bottom:1px solid #1d2c4d\">"+m[0]+"</td>"
   +"<td style=\"padding:5px 6px;border-bottom:1px solid #1d2c4d;text-align:right\">"+m[1]+"</td>"
@@ -1394,16 +1394,16 @@ window.bhSoldFilter=function(band){
  var t=document.getElementById("bh-sold-table");
  if(t){
   var h='<table style="width:100%;border-collapse:collapse;font-size:.82em;white-space:nowrap"><thead><tr style="color:#9fb6d8;text-align:left">'
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a\">成交日</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a\">地址</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">成交价</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">$/sqft</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">DOM</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">成交/挂牌比</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">卧·卫</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">面积</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">年份</th>"
-  +"<th style=\"padding:5px 6px;border-bottom:1px solid #26365a\">社区</th></tr></thead><tbody>";
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a\">成交日</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a\">地址</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">成交价</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">$/sqft</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">DOM</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">成交/挂牌比</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">卧·卫</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">面积</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a;text-align:right\">年份</th>"
+  +"<th scope=col style=\"padding:5px 6px;border-bottom:1px solid #26365a\">社区</th></tr></thead><tbody>";
   h+=rows.map(function(r){
    return "<tr><td style=\"padding:5px 6px;border-bottom:1px solid #1d2c4d\">"+r[0]+"</td>"
    +"<td style=\"padding:5px 6px;border-bottom:1px solid #1d2c4d\">"+r[1]+"</td>"
@@ -2373,7 +2373,7 @@ bhRender();
 <div class="fire-stat"><div class="num">$280–420 万</div><div class="label">实际竞争区（Somerset / Enatai / West Bellevue / Clyde Hill 入门段）</div></div>
 <div class="fire-stat"><div class="num">32 套</div><div class="label">$180–250 万档存量——以老房为主，10 套建于 1970 年前</div></div>
 </div>
-<div style="overflow-x:auto"><table class="mf-tb"><tr><th>价格档</th><th>套数</th><th>档内中位价</th><th>备注</th></tr>
+<div style="overflow-x:auto"><table class="mf-tb"><tr><th scope=col>价格档</th><th scope=col>套数</th><th scope=col>档内中位价</th><th scope=col>备注</th></tr>
 <tr><td>$180 万以下</td><td>5</td><td>$1,750,000</td><td style="text-align:left">低于 $180 万监测下限；含 1 套 2022 年建（Newport 片区，$179 万）</td></tr>
 <tr><td>$180–250 万</td><td>28</td><td>$2,256,250</td><td style="text-align:left">以老房为主（8 套建于 1970 年前）；另有 6 套 2020 年后建</td></tr>
 <tr><td>$250–350 万</td><td>62</td><td>$2,998,000</td><td style="text-align:left">全表最大一档（62 套，近半数）；最佳链 6 套中有 1 套在本档（#24）</td></tr>
@@ -2431,7 +2431,7 @@ bhRender();
 <p style="margin-top:10px">📐 <b style="color:#fff">口径更正（2026-10-25 按州测评定版）</b>：链一（Medina / Clyde Hill → Chinook → Bellevue HS）早前按「feeder 链完整性 + 高中出口」被称作第一梯队链；但按州测评排名，<b style="color:#fff">Chinook 全州第 64、BSD 区内对口初中第 4，进不了初中 Top 3</b>。链一胜在小学（Medina 全州第 4；Clyde Hill 为 PSR 区内第 7 的强校）与高中（Bellevue HS 全州第 10）两头，初中段并非测评顶级。同理链三的 Highland（全州第 443）是链上短板，链三的价值在 Interlake 的 IB / STEM 出口，不在初中段。逐套判定一律以详情「🎓 顶级学校通达」区的测评 Top 3 口径为准。</p>
 <p style="margin-top:10px">⚠️ <b style="color:#ffd93d">Cherry Crest 的坑</b>：Cherry Crest Elementary 本身全州前列，但对口高中 Sammamish 是 BSD 四所综合高中里最弱的一所——只看小学排名买房会踩坑。</p>
 <div style="font-weight:700;color:#fff;margin:12px 0 4px">📋 Open Transfer 逐校状态 · 2026-27 学年（BSD 官方）</div>
-<div style="overflow-x:auto"><table class="mf-tb"><tr><th>学校</th><th>状态</th><th>学校</th><th>状态</th></tr>
+<div style="overflow-x:auto"><table class="mf-tb"><tr><th scope=col>学校</th><th scope=col>状态</th><th scope=col>学校</th><th scope=col>状态</th></tr>
 <tr><td style="text-align:left">Medina Elementary</td><td><span class="bh-ot pos">Possible</span></td><td style="text-align:left">Somerset</td><td><span class="bh-ot lim">Limited</span></td></tr>
 <tr><td style="text-align:left">Cherry Crest Elementary</td><td><span class="bh-ot pos">Possible</span></td><td style="text-align:left">Clyde Hill</td><td><span class="bh-ot lim">Limited</span></td></tr>
 <tr><td style="text-align:left">Newport Heights</td><td><span class="bh-ot lim">Limited</span></td><td style="text-align:left">Bennett</td><td><span class="bh-ot lim">Limited</span></td></tr>
@@ -2701,7 +2701,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 03:00 UTC';
+var BUILD_TS='2026-12-15 04:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -5333,7 +5333,7 @@ function mfLegacyResultsHTML(){
   var pr = null; for (var i = 0; i < main.rows.length; i++){ if (main.rows[i].phase === "退休"){ pr = main.rows[i]; break; } }
   if (pr){
     h += "<details style='margin-top:10px'><summary style='cursor:pointer;color:#ffd93d'>💵 退休工资单（" + pr.year + " 年，双人皆退休第一年）</summary>"
-      + "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>项目</th><th>金额/年</th></tr>"
+      + "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>项目</th><th scope=col>金额/年</th></tr>"
       + "<tr><td>社保收入</td><td>" + mf$(pr.ss) + "</td></tr>"
       + "<tr><td>租金净收入</td><td>" + mf$(pr.rentNet) + "</td></tr>"
       + "<tr><td>兼职收入（桥接）</td><td>" + mf$(pr.partTime) + "</td></tr>"
@@ -5348,13 +5348,13 @@ function mfLegacyResultsHTML(){
   if (bridgeRows.length){
     var gapSum = 0; bridgeRows.forEach(function(r){ gapSum += r.wdTotal; });
     h += "<details style='margin-top:10px'><summary style='cursor:pointer;color:#ffd93d'>🌉 桥接期（" + bridgeRows.length + " 年，组合总输血 " + mf$(gapSum) + "）</summary>"
-      + "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>年份</th><th>社保</th><th>租金</th><th>兼职</th><th>组合取款（缺口）</th></tr>"
+      + "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>年份</th><th scope=col>社保</th><th scope=col>租金</th><th scope=col>兼职</th><th scope=col>组合取款（缺口）</th></tr>"
       + bridgeRows.map(function(r){ return "<tr><td>" + r.year + "</td><td>" + mf$(r.ss) + "</td><td>" + mf$(r.rentNet) + "</td><td>" + mf$(r.partTime) + "</td><td>" + mf$(r.wdTotal) + "</td></tr>"; }).join("")
       + "</table></div><p style='color:#888;font-size:.8em'>桥接期 = 有人已退休、双人尚未都领社保的年份；缺口由投资组合按取款顺序补。退休前医疗累计 " + mf$(healthPre) + "。</p></details>";
   }
   /* 逐年表 */
   h += "<details style='margin-top:10px'><summary style='cursor:pointer;color:#ffd93d'>📅 逐年现金流（" + main.rows.length + " 年，含分类取款与断粮标记）</summary>"
-    + "<div style='overflow-x:auto;max-height:70vh;max-height:70dvh;overflow-y:auto'><table class='mf-tb'><thead><tr><th>年</th><th>年龄</th><th>阶段</th><th>年初</th><th>增长</th><th>工资</th><th>社保</th><th>租金</th><th>兼职</th><th>支出</th><th>孩子</th><th>贷款</th><th>医疗</th><th>税</th><th>取:现金</th><th>取:应税</th><th>取:传统</th><th>取:Roth</th><th>取:HSA</th><th>存入</th><th>年末</th></tr></thead><tbody>"
+    + "<div style='overflow-x:auto;max-height:70vh;max-height:70dvh;overflow-y:auto'><table class='mf-tb'><thead><tr><th scope=col>年</th><th scope=col>年龄</th><th scope=col>阶段</th><th scope=col>年初</th><th scope=col>增长</th><th scope=col>工资</th><th scope=col>社保</th><th scope=col>租金</th><th scope=col>兼职</th><th scope=col>支出</th><th scope=col>孩子</th><th scope=col>贷款</th><th scope=col>医疗</th><th scope=col>税</th><th scope=col>取:现金</th><th scope=col>取:应税</th><th scope=col>取:传统</th><th scope=col>取:Roth</th><th scope=col>取:HSA</th><th scope=col>存入</th><th scope=col>年末</th></tr></thead><tbody>"
     + main.rows.map(function(r){
         return "<tr" + (r.failed ? " style='background:#4a1420'" : "") + "><td>" + r.year + (r.failed ? " 💀" : "") + "</td><td>" + r.ages.join("/") + "</td><td>" + r.phase + "</td><td>" + mf$(r.start) + "</td><td>" + mf$(r.growth) + "</td><td>" + mf$(r.income) + "</td><td>" + mf$(r.ss) + "</td><td>" + mf$(r.rentNet) + "</td><td>" + mf$(r.partTime) + "</td><td>" + mf$(r.spend) + "</td><td>" + mf$(r.child) + "</td><td>" + mf$(r.loanPay) + "</td><td>" + mf$(r.health) + "</td><td>" + mf$(r.tax) + "</td><td>" + mf$(r.wd.cash) + "</td><td>" + mf$(r.wd.taxable) + "</td><td>" + mf$(r.wd.traditional) + "</td><td>" + mf$(r.wd.roth) + "</td><td>" + mf$(r.wd.hsa) + "</td><td>" + mf$(r.deposit) + "</td><td>" + mf$(r.end) + "</td></tr>";
       }).join("")
@@ -5362,7 +5362,7 @@ function mfLegacyResultsHTML(){
 
   /* 场景对比 */
   if (st.scenarios.length > 1){
-    h += "<h3 style='color:#ffd93d;margin:16px 0 6px'>🗂️ 场景对比（确定性）</h3><div style='overflow-x:auto'><table class='mf-tb'><tr><th>场景</th><th>模拟 FI</th><th>达标年</th><th>期末余额</th></tr>"
+    h += "<h3 style='color:#ffd93d;margin:16px 0 6px'>🗂️ 场景对比（确定性）</h3><div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>场景</th><th scope=col>模拟 FI</th><th scope=col>达标年</th><th scope=col>期末余额</th></tr>"
       + st.scenarios.map(function(sc){
           var rr = null; try { rr = mfCompute(st, sc); } catch (e){}
           if (!rr) return "<tr><td>" + mfEsc(sc.name) + "</td><td colspan='3'>计算失败</td></tr>";
@@ -5393,7 +5393,7 @@ function mfRunMC(){
       var eff = effectiveInputs(MF.state, null); eff.flags = defaultFlags();
       var mc = mcRun(eff, { seed: p.seed, runs: p.runs, sigmaBps: p.sigmaBps, dist: p.dist, streamMode: "shared" });
       MF.mc = mc;
-      var h = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>通过率</th><th>P10 期末</th><th>P50 期末</th><th>P90 期末</th></tr><tr><td><b>" + (mc.passRate * 100).toFixed(1) + "%</b></td><td>" + mf$(mc.p10) + "</td><td>" + mf$(mc.p50) + "</td><td>" + mf$(mc.p90) + "</td></tr></table></div>";
+      var h = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>通过率</th><th scope=col>P10 期末</th><th scope=col>P50 期末</th><th scope=col>P90 期末</th></tr><tr><td><b>" + (mc.passRate * 100).toFixed(1) + "%</b></td><td>" + mf$(mc.p10) + "</td><td>" + mf$(mc.p50) + "</td><td>" + mf$(mc.p90) + "</td></tr></table></div>";
       if (p.guard){
         var mcg = mcRun(eff, { seed: p.seed, runs: p.runs, sigmaBps: p.sigmaBps, dist: p.dist, streamMode: "shared", guardrail: true });
         h += "<p style='line-height:1.7'>🛡️ 护栏开启（回撤超 " + mfPct(MF.state.assumptions.guardrailTriggerBps / 10000) + " 砍享受支出 " + mfPct(MF.state.assumptions.guardrailCutBps / 10000) + "）：通过率 <b>" + (mcg.passRate * 100).toFixed(1) + "%</b>（" + ((mcg.passRate - mc.passRate) * 100 >= 0 ? "+" : "") + ((mcg.passRate - mc.passRate) * 100).toFixed(1) + " pp），P50 " + mf$(mcg.p50) + "。</p>";
@@ -5425,7 +5425,7 @@ function mfRunStress(kind){
       var base = evalState(MF.state);
       var st2 = mfClone(MF.state); MF_STRESS[kind].apply(st2);
       var alt = evalState(st2);
-      out.innerHTML = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>情景</th><th>确定性期末</th><th>MC 通过率</th><th>MC P50</th></tr>"
+      out.innerHTML = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>情景</th><th scope=col>确定性期末</th><th scope=col>MC 通过率</th><th scope=col>MC P50</th></tr>"
         + "<tr><td>基准</td><td>" + (base.det.failed ? "❌ " + base.det.failYear + " 年断粮" : mf$(base.det.endBalance)) + "</td><td>" + (base.mc.passRate * 100).toFixed(1) + "%</td><td>" + mf$(base.mc.p50) + "</td></tr>"
         + "<tr><td>" + mfEsc(MF_STRESS[kind].label) + "</td><td>" + (alt.det.failed ? "❌ " + alt.det.failYear + " 年断粮" : mf$(alt.det.endBalance)) + "</td><td>" + (alt.mc.passRate * 100).toFixed(1) + "%</td><td>" + mf$(alt.mc.p50) + "</td></tr></table></div>";
     } catch (e){ out.innerHTML = "<span style='color:#f88'>压力测试出错：" + mfEsc(e.message) + "</span>"; }
@@ -5481,7 +5481,7 @@ function mfRenderAlloc(){
     return { stock: mix("allocStockBps", "allocRetStockBps"), bond: mix("allocBondBps", "allocRetBondBps"), cash: mix("allocCashBps", "allocRetCashBps") };
   }
   var years = [st.household.baseYear, st.household.baseYear + 5, retYear, retYear + 10];
-  var h = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>年份</th><th>股票</th><th>债券</th><th>现金</th><th>说明</th></tr>"
+  var h = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>年份</th><th scope=col>股票</th><th scope=col>债券</th><th scope=col>现金</th><th scope=col>说明</th></tr>"
     + years.map(function(y){ var g = glide(y); return "<tr><td>" + y + "</td><td>" + mfPct(g.stock) + "</td><td>" + mfPct(g.bond) + "</td><td>" + mfPct(g.cash) + "</td><td>" + (y === retYear ? "退休年目标配置" : y === st.household.baseYear ? "当前目标配置" : "") + "</td></tr>"; }).join("") + "</table></div>";
   h += "<p style='line-height:1.7'>当前分类余额：现金 " + mf$(bal.cash) + " · 应税 " + mf$(bal.taxable) + " · 传统 " + mf$(bal.traditional) + " · Roth " + mf$(bal.roth) + " · HSA " + mf$(bal.hsa) + "（可投资合计 " + mf$(inv) + "）。再平衡带 ±" + mfPct(A.allocRebalanceBandBps / 10000) + "：任一类资产偏离 glide path 目标超过带宽才需要再平衡。</p>";
   var conc = A.allocEmployerStockCents / 100, cap = A.allocConcentrationCapBps / 10000;
@@ -5550,7 +5550,7 @@ function mfRunPaths(){
       });
       var bestKey = sorted[0].key;
       MF.paths = rows;
-      out.innerHTML = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>路径</th><th>全退年龄（长者）</th><th>模拟 FI</th><th>MC 通过率（100 次）</th><th>期末余额</th><th>工作年成本</th><th>桥接期</th><th>退休前医疗</th><th>风险标签</th></tr>"
+      out.innerHTML = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>路径</th><th scope=col>全退年龄（长者）</th><th scope=col>模拟 FI</th><th scope=col>MC 通过率（100 次）</th><th scope=col>期末余额</th><th scope=col>工作年成本</th><th scope=col>桥接期</th><th scope=col>退休前医疗</th><th scope=col>风险标签</th></tr>"
         + rows.map(function(r){
             return "<tr" + (r.key === bestKey ? " style='background:#1d2b1d'" : "") + "><td><b>" + mfEsc(r.def.name) + "</b>" + (r.key === bestKey ? " ⭐推荐" : "") + "<br><span style='color:#888;font-size:.85em'>" + mfEsc(r.def.desc) + "</span></td><td>" + (r.fullRetAge != null ? r.fullRetAge + " 岁" : "—") + "</td><td>" + mf$(r.fi) + "</td><td>" + (r.mc.passRate * 100).toFixed(1) + "%</td><td>" + (r.failed ? "❌ " + r.failYear + " 年断粮" : mf$(r.end)) + "</td><td>" + r.cost.toFixed(1) + " 年</td><td>" + r.bridge + " 年</td><td>" + mf$(r.healthPre) + "</td><td>" + r.tag + "</td></tr>";
           }).join("") + "</table></div>"
@@ -5620,7 +5620,7 @@ function mfRenderAll(){
   try { mfSliderMount("real"); } catch (e){}
   try { mfhsMount("real"); } catch (e){}
   try { mfcsMount("real"); } catch (e){}
-  if (MF.mc){ var out = document.getElementById("mf-mc-out"); if (out) out.innerHTML = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>通过率</th><th>P10 期末</th><th>P50 期末</th><th>P90 期末</th></tr><tr><td><b>" + (MF.mc.passRate * 100).toFixed(1) + "%</b></td><td>" + mf$(MF.mc.p10) + "</td><td>" + mf$(MF.mc.p50) + "</td><td>" + mf$(MF.mc.p90) + "</td></tr></table></div>"; }
+  if (MF.mc){ var out = document.getElementById("mf-mc-out"); if (out) out.innerHTML = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>通过率</th><th scope=col>P10 期末</th><th scope=col>P50 期末</th><th scope=col>P90 期末</th></tr><tr><td><b>" + (MF.mc.passRate * 100).toFixed(1) + "%</b></td><td>" + mf$(MF.mc.p10) + "</td><td>" + mf$(MF.mc.p50) + "</td><td>" + mf$(MF.mc.p90) + "</td></tr></table></div>"; }
 }
 
 /* ================= 退休年龄滑轨 v2（FIRE > 退休测算 顶部；与总览同一引擎） =================
@@ -6093,8 +6093,8 @@ function mfhsPaintMatrix(inst){
   if (inst.matrixPath !== path){ inst.matrix = {}; inst.matrixPath = path; inst.matrixToken++; }
   var token = inst.matrixToken;
   var mRuns = (inst.base.assumptions && inst.base.assumptions.mcRuns) || 500;
-  var h = "<table style='border-collapse:collapse;min-width:560px;width:100%'><tr><th style='text-align:left;padding:7px 9px;color:#aaa;font-weight:normal'>档位 \\ 两人同龄退休</th>";
-  MFHS_AGES.forEach(function(a){ h += "<th style='padding:7px 9px;color:#aaa;font-weight:normal'>" + a + " 岁</th>"; });
+  var h = "<table style='border-collapse:collapse;min-width:560px;width:100%'><tr><th scope=col style='text-align:left;padding:7px 9px;color:#aaa;font-weight:normal'>档位 \\ 两人同龄退休</th>";
+  MFHS_AGES.forEach(function(a){ h += "<th scope=col style='padding:7px 9px;color:#aaa;font-weight:normal'>" + a + " 岁</th>"; });
   h += "</tr>";
   MFHS_TIERS.forEach(function(t){
     var sel = inst.tier === t;
@@ -6372,7 +6372,7 @@ function mfcsPaintMatrix(inst){
   var token = ++inst.matrixToken;
   var year = inst.year, hk = inst.hk;
   var mRuns = inst.base.assumptions.mcRuns;
-  var h = "<table class='mf-tb'><tr><th>两人同龄退休</th><th>不要二胎</th><th>要二胎（" + year + " 年生）</th></tr>";
+  var h = "<table class='mf-tb'><tr><th scope=col>两人同龄退休</th><th scope=col>不要二胎</th><th scope=col>要二胎（" + year + " 年生）</th></tr>";
   MFCS_AGES.forEach(function(a){
     h += "<tr><td style='padding:7px 9px;white-space:nowrap'><b>" + a + " 岁</b></td>";
     [false, true].forEach(function(on){
@@ -6430,7 +6430,7 @@ function mfcsPaintAssump(inst){
     ["13–17 岁（高中）", MFCS_FLOW[13], "估算 — 公立同上，量级沿用现档案口径"],
     ["18–21 岁（大学）", 0, "不另加 — 大学靠 529 付（见下），这里再加一笔学费流就是双算"]
   ];
-  var tbl = "<table class='mf-tb mf-tb-fit' style='margin:6px 0'><tr><th>年龄段</th><th>每年多花</th><th>依据</th></tr>"
+  var tbl = "<table class='mf-tb mf-tb-fit' style='margin:6px 0'><tr><th scope=col>年龄段</th><th scope=col>每年多花</th><th scope=col>依据</th></tr>"
     + rows.map(function(r){ return "<tr><td style='white-space:nowrap'>" + r[0] + "</td><td style='white-space:nowrap'>" + (r[1] ? mf$(r[1]) : "$0") + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</table>";
   aEl.innerHTML = "<b style='color:#aaa'>模拟假设（逐条明写，不藏）：</b><br>"
     + "· <b>只加增量</b>：你们现在的年支出基线里已经有 Dylan 此刻的花费，二胎只加多养一个娃多出来的部分，不重复算。<br>"
@@ -6742,7 +6742,7 @@ function mfOnClick(e){
     h += "<h3 style='color:#4ecdc4;margin:4px 0 6px'>① 我的口径</h3>";
     h += "<p style='font-size:.85em;line-height:1.7;color:#ccc'>预算上限 <b style='color:#fff'>" + $(hm.budget_cap_usd) + "</b>（" + esc(hm.budget_label || "") + "）<br>监控口径：" + esc(hm.watch_criteria || "") + "<br>测算数据日期：" + esc(hm.data_date || "") + (updatedAt ? " ｜ DB 更新于 " + esc(String(updatedAt).slice(0, 10)) : "") + "<br>现住房月总支出基准：<b style='color:#fff'>" + $2(cur.cash_basis_total) + "/月</b>（现金口径 P&amp;I + escrow；引擎口径 " + $2(cur.engine_basis_total) + "）</p>";
     h += "<h3 style='color:#4ecdc4;margin:14px 0 6px'>② FIRE 影响路径对比（引擎实算 · Monte Carlo 500 次）</h3>";
-    h += "<div style='overflow-x:auto'><table class='mf-tb'><tr><th>买入价</th><th>路径</th><th>新贷款</th><th>首付</th><th>月供 P&amp;I</th><th>月住房总成本</th><th>MC 成功率</th><th>期末资产</th><th>刚好够</th><th>够用</th><th>有厚垫子</th></tr>";
+    h += "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>买入价</th><th scope=col>路径</th><th scope=col>新贷款</th><th scope=col>首付</th><th scope=col>月供 P&amp;I</th><th scope=col>月住房总成本</th><th scope=col>MC 成功率</th><th scope=col>期末资产</th><th scope=col>刚好够</th><th scope=col>够用</th><th scope=col>有厚垫子</th></tr>";
     var defs = [ ["A_sell_primary", "A 卖自住房"], ["B_keep_primary_as_rental", "B 自住房转租"], ["C_sell_both", "C 卖两套（参照）"] ];
     var priceSet = {}; defs.forEach(function(d){ Object.keys(P[d[0]] || {}).forEach(function(k){ priceSet[k] = 1; }); });
     var prices = Object.keys(priceSet).sort(function(a, b){ return Number(a) - Number(b); });
