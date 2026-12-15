@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 20:08 UTC';
+var BUILD_TS='2026-12-15 21:04 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -5607,9 +5607,9 @@ function mfRenderAll(){
   /* MC */
   h += "<details open style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🎲 Monte Carlo 与压力测试</summary>"
     + "<div style='margin:8px 0;line-height:2'>分布 <select id='mf-mc-dist' aria-label='Monte Carlo 分布'><option value='lognormal'" + (A.mcDistribution === "lognormal" ? " selected" : "") + ">对数正态</option><option value='normal'" + (A.mcDistribution === "normal" ? " selected" : "") + ">正态</option></select>"
-    + " σ <input type='number' inputmode='decimal' id='mf-mc-sigma' value='" + (A.mcSigmaBps / 100) + "' step='0.5' style='width:70px'> %"
-    + " 次数 <input type='number' inputmode='numeric' id='mf-mc-runs' value='" + A.mcRuns + "' style='width:80px'>"
-    + " 种子 <input type='number' inputmode='numeric' id='mf-mc-seed' value='" + A.mcSeed + "' style='width:110px'>"
+    + " σ <input type='number' inputmode='decimal' id='mf-mc-sigma' aria-label='Monte Carlo 波动率 σ（百分比）' value='" + (A.mcSigmaBps / 100) + "' step='0.5' style='width:70px'> %"
+    + " 次数 <input type='number' inputmode='numeric' id='mf-mc-runs' aria-label='Monte Carlo 模拟次数' value='" + A.mcRuns + "' style='width:80px'>"
+    + " 种子 <input type='number' inputmode='numeric' id='mf-mc-seed' aria-label='Monte Carlo 随机种子' value='" + A.mcSeed + "' style='width:110px'>"
     + " <label><input type='checkbox' id='mf-mc-guard'> 同时对比护栏开/关</label>"
     + " <button data-act='mc'>运行 Monte Carlo</button></div>"
     + "<div id='mf-mc-out'>" + (MF.mc ? "" : "<span style='color:#888'>尚未运行（默认参数来自「假设」：σ 12%、500 次、对数正态）。</span>") + "</div>"
