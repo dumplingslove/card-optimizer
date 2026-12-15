@@ -202,6 +202,7 @@
 #alertBanner.orange{background:#3a2a10;border:1px solid #e8a13a;color:#ffe4b8}
 #alertBanner .ab-close{float:right;cursor:pointer;background:none;border:none;color:inherit;font-size:1.05em;line-height:1;padding:1px 3px}
 .acct-cover b{color:#fff}
+.skip-link{position:absolute;left:-9999px;top:0;background:#ffd93d;color:#111;padding:10px 16px;border-radius:0 0 10px 0;font-weight:bold;z-index:10001}.skip-link:focus{left:0}#main-content:focus{outline:none}
 </style>
 <style>/* print: dark theme otherwise prints as near-black pages / wastes ink and
    light-on-dark text turns unreadable when backgrounds are dropped.
@@ -261,7 +262,8 @@ p{text-wrap:pretty}
 </style>
 </head>
 <body>
-<div class="container" role="main">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<div class="container" role="main" id="main-content" tabindex="-1">
 <div id="alertBanner" role="status" aria-live="polite" style="display:none"></div>
 <h1>🏠 Daran 的家庭财务中枢</h1>
 <p class="subtitle">刷卡推荐 · 账户与净资产 · 订阅 · FIRE · 换房 —— 一站式家庭财务台 | 房租 $7,000/月</p>
@@ -2710,7 +2712,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 09:01 UTC';
+var BUILD_TS='2026-12-15 11:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
