@@ -250,7 +250,7 @@ p{text-wrap:pretty}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="container" role="main">
 <div id="alertBanner" role="status" aria-live="polite" style="display:none"></div>
 <h1>🏠 Daran 的家庭财务中枢</h1>
 <p class="subtitle">刷卡推荐 · 账户与净资产 · 订阅 · FIRE · 换房 —— 一站式家庭财务台 | 房租 $7,000/月</p>
@@ -261,7 +261,7 @@ p{text-wrap:pretty}
 <div class="share-toast" id="shareToast">✅ 链接已复制，快去分享吧！</div>
 <div class="share-toast" id="frToast" style="border-color:#667eea;color:#cfe3ff;white-space:nowrap"></div>
 <div class="navstick" id="navstick">
-<nav class="tabbar">
+<nav class="tabbar" aria-label="主导航">
 <button class="tab-btn active" data-group="cards" onclick="goGroup('cards')">💳 信用卡</button>
 <button class="tab-btn" data-tab="fire" data-group="fire" onclick="goTab('fire')">🔥 FIRE</button>
 <button class="tab-btn" data-tab="house" data-group="house" onclick="goTab('house')">🏡 换房</button>
@@ -2699,7 +2699,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 00:00 UTC';
+var BUILD_TS='2026-12-15 01:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
