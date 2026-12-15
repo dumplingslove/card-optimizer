@@ -2279,7 +2279,7 @@ bhRender();
   if(w.dataset.collapsed==="1")window.bhMapToggle();
   var fs=document.getElementById("bh-mapfs");
   if(!fs){
-   fs=document.createElement("div");fs.id="bh-mapfs";
+   fs=document.createElement("div");fs.id="bh-mapfs";fs.setAttribute("role","dialog");fs.setAttribute("aria-modal","true");fs.setAttribute("aria-label","全屏地图");
    fs.style.cssText="position:fixed;inset:0;z-index:9600;background:#0a1224;display:flex;flex-direction:column";
    var bar=document.createElement("div");
    bar.style.cssText="display:flex;gap:8px;align-items:center;padding:10px 12px;background:#0e1830;border-bottom:1px solid #2a4a7f;flex:none";
@@ -2295,6 +2295,7 @@ bhRender();
    var holder=document.createElement("div");holder.id="bh-mapfs-holder";holder.style.cssText="flex:1;min-height:0";
    fs.appendChild(bar);fs.appendChild(holder);document.body.appendChild(fs);
   }
+  window._bhFsPrevFocus=document.activeElement;
   window._bhFsScrollY=window.scrollY||0;
   window._bhFsHeight=m.style.height;
   fs.style.display="flex";
@@ -2304,6 +2305,7 @@ bhRender();
   m.style.height="100%";
   document.body.style.overflow="hidden";
   if(map)setTimeout(function(){map.invalidateSize()},60);
+  var cb2=fs.querySelector("button");if(cb2)cb2.focus();
  };
  window.bhMapFsClose=function(){
   var fs=document.getElementById("bh-mapfs"),m=document.getElementById("bh-map"),w=document.getElementById("bh-mapwrap"),ht=document.getElementById("bh-map-hint");
@@ -2315,7 +2317,18 @@ bhRender();
   document.body.style.overflow="";
   window.scrollTo(0,window._bhFsScrollY||0);
   if(map)setTimeout(function(){map.invalidateSize()},60);
+  var pf=window._bhFsPrevFocus;window._bhFsPrevFocus=null;
+  if(pf&&pf.focus&&document.contains(pf))pf.focus();
  };
+ /* bh-mapfs-esc: Esc closes fullscreen map (detail modal keeps priority) */
+ document.addEventListener("keydown",function(ev){
+  if(ev.key!=="Escape")return;
+  var fs=document.getElementById("bh-mapfs");
+  if(!fs||fs.style.display!=="flex")return;
+  var mb=document.getElementById("bh-modal-bg");
+  if(mb&&mb.style.display==="flex")return;
+  ev.preventDefault();window.bhMapFsClose();
+ });
  window.bhMapBig=function(){window.bhMapFsOpen()};
  window.bhMyLoc=function(){
   var ht=document.getElementById("bh-map-hint");
@@ -2712,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 16:03 UTC';
+var BUILD_TS='2026-12-15 18:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
