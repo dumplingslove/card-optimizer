@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 18:02 UTC';
+var BUILD_TS='2026-12-15 19:06 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7372,6 +7372,62 @@ function mfOnClick(e){
     };
     window.__rmGuard = true;
   }
+})();
+</script>
+<script>
+/* scrollable-region-focusable (2026-12-16): wide tables sit in inline
+   overflow-x:auto wrappers that keyboard users cannot scroll. While a
+   wrapper actually overflows, make it focusable and name it after the
+   nearest preceding heading; when it fits again, drop the tab stop. */
+(function(){
+  function labelFor(el){
+    var n = el;
+    while (n && n !== document.body){
+      var p = n.previousElementSibling;
+      while (p){
+        if (/^H[1-4]$/.test(p.tagName) && p.textContent.trim())
+          return p.textContent.trim().replace(/\s+/g,' ').slice(0,60);
+        var h = p.querySelector && p.querySelector('h2,h3,h4');
+        if (h && h.textContent.trim())
+          return h.textContent.trim().replace(/\s+/g,' ').slice(0,60);
+        p = p.previousElementSibling;
+      }
+      n = n.parentElement;
+    }
+    return '可横向滚动的表格';
+  }
+  function sync(){
+    document.querySelectorAll('div[style*="overflow-x"]').forEach(function(el){
+      var over = el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0;
+      if (over){
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0');
+        if (!el.getAttribute('role')) el.setAttribute('role','region');
+        if (!el.getAttribute('aria-label'))
+          el.setAttribute('aria-label', labelFor(el) + '（可横向滚动）');
+      } else if (el.getAttribute('tabindex') === '0' &&
+                 el.getAttribute('role') === 'region'){
+        el.removeAttribute('tabindex');
+      }
+    });
+  }
+  var queued = false;
+  function queue(){
+    if (queued) return;
+    queued = true;
+    setTimeout(function(){ queued = false; sync(); }, 120);
+  }
+  function start(){
+    sync();
+    window.addEventListener('resize', queue);
+    if (window.MutationObserver)
+      new MutationObserver(queue).observe(document.body,
+        {childList:true, subtree:true, attributes:true,
+         attributeFilter:['class','style','hidden']});
+  }
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', start);
+  else start();
+  window.__scrollRegionSync = sync;
 })();
 </script>
 </body></html>
