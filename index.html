@@ -165,6 +165,15 @@
 
 .cc-cardline{background:#2a2410;border:1px solid #ffd93d;color:#ffe9a8;border-radius:7px;padding:7px 9px;font-size:.92em;line-height:1.55;margin-bottom:8px}
 .cdash-sum{font-size:.95em;color:#fff;padding:2px 0 6px}
+.cc-filter{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.cc-filter button{background:#1d2f4d;border:1px solid #3a5a8a;color:#cfe3ff;border-radius:12px;padding:3px 12px;font-size:.82em;cursor:pointer}
+.cc-filter button.on{background:#ffd93d;border-color:#ffd93d;color:#222;font-weight:bold}
+.cc-row.due7{border-left-color:#ff2d2d;background:#33101a;box-shadow:inset 0 0 0 1px #ff2d2d55}
+.fee-ledger-head{font-size:.95em;color:#fff;line-height:1.7;margin-bottom:8px}
+.fee-tl-row{display:flex;gap:10px;align-items:baseline;padding:6px 10px;background:#16213e;border-radius:6px;margin-bottom:6px;font-size:0.84em;color:#ddd;line-height:1.55}
+.fee-tl-mon{color:#4ecdc4;font-weight:bold;white-space:nowrap}
+.decide-tag{background:#5a1620;color:#ff9d9d;border-radius:9px;padding:1px 8px;font-size:.78em;font-weight:bold;white-space:nowrap}
+.owner-tag{background:#2c2c34;color:#ffd93d;border-radius:9px;padding:1px 8px;font-size:.78em;white-space:nowrap}
 .cdash-cards{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
 .cdash-card-chip{background:#1d2f4d;border:1px solid #3a5a8a;color:#cfe3ff;border-radius:12px;padding:3px 10px;font-size:.82em}
 .cdash-card-chip b{color:#ffd93d}
@@ -833,7 +842,7 @@ renderRecs();
 <div id="extraCredits"></div>
 <div id="myAccounts" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">💳 我的账户</h3><div id="acctSummary"></div><div id="acctCover"></div><div class="acct-toggle" id="acctToggle" style="display:none">展开每张卡明细 ▾</div><div class="acct-grid" id="acctGrid" style="display:none"></div><p id="acctMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
 <div id="mySubs" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">📺 我的订阅（流水实测）</h3><div id="subSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="subList"></div><div id="subCand"></div><details id="subMore" style="margin-top:6px"><summary style="cursor:pointer;color:#8a8f98;font-size:0.85em">已停扣 / 待留意</summary><div id="subMoreList" style="margin-top:6px"></div></details><p id="subMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
-<div id="myFees" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">💸 年费回本账（登录实测）</h3><div id="feeSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="feeList"></div><p id="feeMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
+<div id="myFees" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">💸 年费回本账（登录实测）</h3><div id="feeLedger"></div><div id="feeTimeline"></div><h4 style="color:#4ecdc4;font-size:0.92em;margin:14px 0 4px">📍 本期 credit 进度（当前周期快照）</h4><div id="feeSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="feeList"></div><p id="feeMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
 <div id="myRotation" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">🎯 季度 5% 额度用量（登录实测）</h3><div id="rotSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="rotList"></div><p id="rotMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
 </div>
 
@@ -2725,7 +2734,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-16 13:06 UTC';
+var BUILD_TS='2026-12-16 14:41 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3176,6 +3185,74 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     $("feeList").innerHTML = html;
     $("feeMeta").textContent = "口径：credit 为当前周期快照（月度 / 季度项逐期刷新），已到手只算已记录周期，不等于全年累计；按面值计，酒店 / 入住类 credit 实际价值因人而异；已结清 / 已终止的 credit 只按实际兑现额计入已到手，作废部分不计面值" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
     box.style.display = "block";
+    renderFeeLedger(rows);
+    renderFeeTimeline();
+  }
+  function feeCardList(){
+    // 年费卡清单：优先库里 card_accounts（annual_fee/fee_month/owner/fee_note），未加载时退回静态 FEE_CARDS
+    if (ACCT && ACCT.length) {
+      var list = ACCT.filter(function(a){ return Number(a.annual_fee || 0) > 0; }).map(function(a){
+        return { name: a.card_name, creditName: a.card_name.replace("Marriott Bonvoy Brilliant", "Marriott Brilliant"),
+                 fee: Number(a.annual_fee), month: a.fee_month, owner: a.owner, note: a.fee_note || "" };
+      });
+      if (list.length) return list.sort(function(x, y){ return y.fee - x.fee; });
+    }
+    return FEE_CARDS.map(function(f){ return { name: f.name, creditName: f.name, fee: f.fee, month: null, owner: null, note: f.note }; });
+  }
+  function renderFeeLedger(rows){
+    var box = $("feeLedger"); if (!box) return;
+    var sums = {};
+    (rows || []).forEach(function(r){
+      if (!r.value_class) return;
+      var s = sums[r.card_name] = sums[r.card_name] || { fixed: 0, conditional: 0, onetime: 0 };
+      if (s[r.value_class] != null && r.annual_value != null) s[r.value_class] += Number(r.annual_value);
+    });
+    var cards = feeCardList();
+    var totFee = 0, totFixed = 0, totCond = 0, totOne = 0;
+    var html = "";
+    cards.forEach(function(c){
+      var s = sums[c.creditName] || { fixed: 0, conditional: 0, onetime: 0 };
+      var net = s.fixed - c.fee;
+      totFee += c.fee; totFixed += s.fixed; totCond += s.conditional; totOne += s.onetime;
+      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(c.name) + "</b>"
+        + (c.owner === "Linjun" ? " <span class='owner-tag'>Linjun 的卡</span>" : "")
+        + " <span style='color:#929292'>年费 " + money(c.fee) + "</span>"
+        + "<div class='sub-note'>条件型 " + money(s.conditional) + " 单列未计入"
+        + (s.onetime ? " · 一次性 " + money(s.onetime) + " 单列" : "")
+        + (c.note ? "<br>" + esc(c.note) : "") + "</div></div>"
+        + "<div class='fee-nums'>固定回血 <b style='color:#4ecdc4'>" + money(s.fixed) + "</b><br>净值 <b style='color:"
+        + (net >= 0 ? "#7fc97f" : "#ff8080") + "'>" + (net >= 0 ? "+" : "−") + money(Math.abs(net)) + "</b></div></div>";
+    });
+    var totNet = totFixed - totFee;
+    box.innerHTML = "<h4 style='color:#4ecdc4;font-size:0.92em;margin:6px 0 4px'>🧾 年费回本总账（去水口径 · 年度面值）</h4>"
+      + "<div class='fee-ledger-head'>" + cards.length + " 张年费卡：年费合计 <b style='color:#ffd93d'>" + money(totFee) + "/年</b>"
+      + " vs 无门槛固定回血 <b style='color:#4ecdc4'>" + money(totFixed) + "/年</b>"
+      + " → 净值 <b style='color:" + (totNet >= 0 ? "#7fc97f" : "#ff8080") + "'>" + (totNet >= 0 ? "+" : "−") + money(Math.abs(totNet)) + "/年</b></div>"
+      + html
+      + "<p style='font-size:0.75em;color:#929292;margin-top:6px'>口径（去水）：只算无门槛固定 credit 的年化面值；条件型（CLEAR/GE 会籍报销、订阅会籍面值、满额返现、按次报销）合计 "
+      + money(totCond) + " 单列不计入回本；开卡礼/一次性红利合计 " + money(totOne)
+      + " 单列；免房券/同行券/会籍/积分价值未折算。面值全用上才成立，实际到手看下方本期进度。</p>";
+  }
+  function renderFeeTimeline(){
+    var box = $("feeTimeline"); if (!box) return;
+    if (!ACCT || !ACCT.length) { box.innerHTML = ""; return; }
+    var cards = feeCardList().slice().sort(function(x, y){ return (x.month || 99) - (y.month || 99); });
+    var totFee = 0; cards.forEach(function(c){ totFee += c.fee; });
+    var noFee = ACCT.filter(function(a){ return !(Number(a.annual_fee || 0) > 0); }).length;
+    var curM = new Date().getMonth() + 1;
+    var html = "<h4 style='color:#4ecdc4;font-size:0.92em;margin:14px 0 4px'>🗓️ 年费时间线</h4>"
+      + "<div class='fee-ledger-head'>年费合计 <b style='color:#ffd93d'>" + money(totFee) + "/年</b> · 需留意 <b>" + cards.length
+      + " 张</b> · 无年费 " + noFee + " 张（已连接账户口径）</div>";
+    cards.forEach(function(c){
+      var until = c.month ? (c.month - curM + 12) % 12 : null;
+      html += "<div class='fee-tl-row'><span class='fee-tl-mon'>" + (c.month ? (c.month < 10 ? "0" : "") + c.month + "月" : "待确认") + "</span>"
+        + "<span style='flex:1'><b style='color:#fff'>" + esc(c.name) + "</b>"
+        + (c.owner === "Linjun" ? " <span class='owner-tag'>Linjun 的卡</span>" : "")
+        + (until !== null && until <= 1 ? " <span class='decide-tag'>做决定：留 / 降级 / 谈 retention</span>" : "")
+        + (c.note ? "<div class='sub-note'>" + esc(c.note) + "</div>" : "") + "</span>"
+        + "<b>" + money(c.fee) + "</b></div>";
+    });
+    box.innerHTML = html;
   }
   function renderHoldings(rows){
     if (!rows || !rows.length) return;
@@ -3327,7 +3404,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     }
   }
   function loadPersonal(){
-    sb.from("card_credit_status").select("card_name,credit_name,amount_text,status_text,updated_at,period_label,period_total,period_used,period_end,how_to_use,category,state").order("id")
+    sb.from("card_credit_status").select("card_name,credit_name,amount_text,status_text,updated_at,period_label,period_total,period_used,period_end,how_to_use,category,state,annual_value,value_class").order("id")
       .then(function(res){
         if (res.error) { console.warn("credit_status", res.error.message); return; }
         CREDIT_ROWS = res.data;
@@ -3375,13 +3452,14 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         renderCover();
         renderAlerts();
       });
-    sb.from("card_accounts").select("card_name,mask,balance,statement_balance,statement_status,statement_status_note,min_payment,due_date,apr,credit_limit,updated_at").order("id")
+    sb.from("card_accounts").select("card_name,mask,balance,statement_balance,statement_status,statement_status_note,min_payment,due_date,apr,credit_limit,updated_at,annual_fee,fee_month,fee_note,owner").order("id")
       .then(function(res){
         if (res.error) { console.warn("accounts", res.error.message); return; }
         if (!res.data.length) return;
         $("myAccounts").style.display = "block";
         var rows = res.data.slice();
         ACCT = rows;
+        if (CREDIT_ROWS) renderFees(CREDIT_ROWS);
         var latest = "";
         rows.forEach(function(a){ if (a.updated_at && a.updated_at > latest) latest = a.updated_at; });
         var num = function(v){ return v == null ? 0 : Number(v); };
@@ -3498,7 +3576,8 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         else if (it.state === "pending") amt = "待入账 / 待兑现 <b>" + fmtM(it.rem) + "</b>";
         else amt = "还没花 <b>" + fmtM(it.rem) + "</b>" + (it.total ? "<span style=\"color:#8fa3b8\"> / 本期 " + fmtM(it.total) + "</span>" : "");
         var pct = (it.total && it.used != null) ? Math.min(100, Math.round(it.used / it.total * 100)) : 0;
-        s += "<div class=\"cc-row st-" + it.state + (urgent ? " urgent" : "") + "\">"
+        var due7 = (it.state === "todo" || it.state === "pending") && it.days != null && it.days >= 0 && it.days <= 7;
+        s += "<div class=\"cc-row st-" + it.state + (urgent ? " urgent" : "") + (due7 ? " due7" : "") + "\">"
           + "<div class=\"cc-main\"><span class=\"cc-name\">" + esc(r.credit_name) + "</span><span class=\"cc-card\">" + esc(r.card_name) + (r.period_label ? " · " + esc(r.period_label) : "") + (r.amount_text ? " · " + esc(r.amount_text) : "") + "</span><span class=\"cc-chip " + chipCls + "\">" + esc(chip) + "</span></div>"
           + "<div class=\"cc-amt\">" + amt + "</div>"
           + (it.total ? "<div class=\"cc-bar\"><i style=\"width:" + pct + "%\"></i></div>" : "")
@@ -3507,11 +3586,33 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
           + "</div>";
         return s;
       }
+      function bucket(it){
+        if (it.state === "done") return "done";
+        if (it.state === "pending") return "partial";
+        if (it.state === "todo" && it.used != null && it.used > 0) return "partial";
+        return "todo";
+      }
+      var nDone = 0, nPartial = 0, nTodo = 0, due7n = 0, due7amt = 0;
+      items.forEach(function(it){
+        var b = bucket(it);
+        if (b === "done") nDone++; else if (b === "partial") nPartial++; else nTodo++;
+        if ((it.state === "todo" || it.state === "pending") && it.days != null && it.days >= 0 && it.days <= 7) {
+          due7n++; var rl7 = remL(it); if (rl7 != null) due7amt += rl7;
+        }
+      });
+      var ccFilter = window.__ccFilter || "all";
       var parts = [];
       parts.push("还没花 <b style=\"color:#ffd93d\">" + fmtM(todoRem) + "</b>");
       if (urgentRem > 0) parts.push("<b style=\"color:#ff8080\">" + fmtM(urgentRem) + " 在 30 天内到期</b>");
       if (pendRem > 0) parts.push("待入账/待兑现 " + fmtM(pendRem));
-      var html = "<div class=\"cdash-sum\">💰 我的待办：" + parts.join(" · ") + (latest ? "<span style=\"color:#929292;font-size:0.8em\">（数据更新于 " + fmtDateLocal(latest) + "）</span>" : "") + "</div>";
+      var html = "<div class=\"cdash-sum\">💰 我的待办：" + parts.join(" · ") + (latest ? "<span style=\"color:#929292;font-size:0.8em\">（数据更新于 " + fmtDateLocal(latest) + "）</span>" : "") + "</div>"
+        + "<div class=\"cdash-sum\" style=\"font-size:.9em\">🎁 福利完成度：<b style=\"color:#7fc97f\">" + nDone + " / " + items.length + " 项已用完</b>"
+        + " · 待用 " + nTodo + " · 部分 " + nPartial
+        + (due7n ? " · <b style=\"color:#ff8080\">🔴 " + due7n + " 项 7 天内到期（" + fmtM(due7amt) + "）</b>" : "") + "</div>"
+        + '<div class="cc-filter">'
+        + [["all", "全部 " + items.length], ["todo", "待用 " + nTodo], ["partial", "部分 " + nPartial], ["done", "已用完 " + nDone]].map(function(f){
+            return '<button type="button" data-cf="' + f[0] + '"' + (ccFilter === f[0] ? ' class="on"' : '') + '>' + f[1] + '</button>';
+          }).join("") + '</div>';
       var cardRem = {};
       items.forEach(function(it){
         if (it.state === "done") return;
@@ -3535,7 +3636,8 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       ];
       var groupLists = GROUPS.map(function(){ return []; });
       var otherItems = [];
-      items.forEach(function(it){
+      var shownItems = ccFilter === "all" ? items : items.filter(function(it){ return bucket(it) === ccFilter; });
+      shownItems.forEach(function(it){
         var placed = false;
         for (var gi = 0; gi < GROUPS.length; gi++) {
           if (GROUPS[gi].cats.indexOf(it.r.category) >= 0) { groupLists[gi].push(it); placed = true; break; }
@@ -3555,7 +3657,9 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         var s = '<div class="cc-group"><div class="cc-group-head"><span class="cc-group-name">' + label + '</span><span class="cc-group-rem">还剩 <b>' + fmtM(gRem) + '</b></span></div>'
           + '<div class="cc-bar cc-group-bar"><i style="width:' + gpct + '%"></i></div>';
         active.forEach(function(it){ s += itemHtml(it); });
-        if (dones.length) {
+        if (dones.length && ccFilter === "done") {
+          dones.forEach(function(it){ s += itemHtml(it); });
+        } else if (dones.length) {
           s += '<div class="cc-done-fold">✅ 本类已用完 ' + dones.length + ' 项 <span class="cc-done-arrow">▾</span></div><div class="cc-done-list" style="display:none">';
           dones.forEach(function(it){ s += itemHtml(it); });
           s += '</div>';
@@ -3564,7 +3668,14 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       }
       GROUPS.forEach(function(g, gi){ html += groupHtml(g.label, groupLists[gi]); });
       if (otherItems.length) html += groupHtml("🧩 其他", otherItems);
+      if (!shownItems.length) html += '<div style="color:#929292;font-size:.88em;padding:8px 2px">这个筛选下没有项目。</div>';
       dash.innerHTML = html;
+      dash.querySelectorAll(".cc-filter button").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          window.__ccFilter = btn.getAttribute("data-cf");
+          renderCreditSystems(rows);
+        });
+      });
       dash.style.display = "block";
       dash.querySelectorAll(".cc-done-fold").forEach(function(el){
         el.addEventListener("click", function(){
