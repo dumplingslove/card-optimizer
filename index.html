@@ -275,7 +275,7 @@ p{text-wrap:pretty}
 <div class="share-toast" id="frToast" role="status" aria-live="polite" style="border-color:#667eea;color:#cfe3ff;white-space:nowrap"></div>
 <div class="navstick" id="navstick">
 <nav class="tabbar" aria-label="主导航">
-<button class="tab-btn active" data-group="cards" onclick="goGroup('cards')">💳 信用卡</button>
+<button class="tab-btn active" data-group="cards" aria-current="page" onclick="goGroup('cards')">💳 信用卡</button>
 <button class="tab-btn" data-tab="fire" data-group="fire" onclick="goTab('fire')">🔥 FIRE</button>
 <button class="tab-btn" data-tab="house" data-group="house" onclick="goTab('house')">🏡 换房</button>
 <button class="tab-btn" data-tab="stocks" onclick="goTab('stocks')">📈 持仓</button>
@@ -2521,7 +2521,7 @@ bhRender();
 <script>
 var CC_PAGES=['spend','home','cards','redeem','new','updates'];
 function ccGroup(t){return CC_PAGES.indexOf(t)>=0?'cards':t}
-function setTab(t,scroll){document.querySelectorAll('.tab-page').forEach(function(p){p.classList.toggle('active',p.id==='tp-'+t)});document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',(b.dataset.group||b.dataset.tab)===ccGroup(t))});try{localStorage.setItem('co_tab',t)}catch(e){}if(history.replaceState)history.replaceState(null,'',window.__subHash?window.__subHash(t):'#'+t);var ab=document.querySelector('.tab-btn.active'),bar=document.querySelector('.tabbar');if(ab&&bar){bar.scrollLeft=ab.offsetLeft-bar.clientWidth/2+ab.clientWidth/2}if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
+function setTab(t,scroll){document.querySelectorAll('.tab-page').forEach(function(p){p.classList.toggle('active',p.id==='tp-'+t)});document.querySelectorAll('.tab-btn').forEach(function(b){var on=(b.dataset.group||b.dataset.tab)===ccGroup(t);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});try{localStorage.setItem('co_tab',t)}catch(e){}if(history.replaceState)history.replaceState(null,'',window.__subHash?window.__subHash(t):'#'+t);var ab=document.querySelector('.tab-btn.active'),bar=document.querySelector('.tabbar');if(ab&&bar){bar.scrollLeft=ab.offsetLeft-bar.clientWidth/2+ab.clientWidth/2}if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
 function goTab(t){setTab(t,true)}
 document.addEventListener('DOMContentLoaded',function(){var t=(location.hash||'').slice(1);if(!document.getElementById('tp-'+t)){try{t=localStorage.getItem('co_tab')||'spend'}catch(e){t='spend'}}if(!document.getElementById('tp-'+t))t='spend';setTab(t,false);if(window.__refreshDots)window.__refreshDots()
 var chu=document.getElementById('ch-updated'),sl=document.getElementById('st-last');if(chu&&sl)sl.textContent=chu.textContent;
@@ -2545,7 +2545,7 @@ var snx=document.getElementById('st-next');if(snx){var nwd=new Date(),df=(8-nwd.
   var c=SUBS[tab];if(!c)return;if(c.list.indexOf(sub)<0)sub=c.def;
   var tp=document.getElementById("tp-"+tab);if(!tp)return;
   tp.setAttribute("data-sub",sub);
-  document.querySelectorAll('.subbar[data-bartab="'+tab+'"] .sub-btn').forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sub")===sub)});
+  document.querySelectorAll('.subbar[data-bartab="'+tab+'"] .sub-btn').forEach(function(b){var on=b.getAttribute("data-sub")===sub;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   try{localStorage.setItem("co_sub_"+tab,sub)}catch(e){}
   if(!(opts&&opts.noHash)&&history.replaceState)history.replaceState(null,"",window.__subHash(tab));
   if(tab==="house"&&sub==="view"){var kick=function(){try{window.dispatchEvent(new Event("resize"))}catch(e){}};setTimeout(kick,80);setTimeout(kick,450)}
@@ -2605,7 +2605,7 @@ var snx=document.getElementById('st-next');if(snx){var nwd=new Date(),df=(8-nwd.
   SUBS[tab].list.forEach(function(s){var b=document.createElement("button");b.className="sub-btn";b.setAttribute("data-sub",s);b.textContent=LABELS[tab][s];b.onclick=function(){window.goSub(tab,s)};bar.appendChild(b)});
   slot.appendChild(bar);
  }
- function syncSlots(t){["house","fire"].forEach(function(k){var s=document.getElementById("subslot-"+k);if(s)s.classList.toggle("on",t===k)});var cs=document.getElementById("subslot-cards");if(cs)cs.classList.toggle("on",CC_PAGES.indexOf(t)>=0);if(CC_PAGES.indexOf(t)>=0){try{localStorage.setItem("co_sub_cards",t)}catch(e){}}document.querySelectorAll('.subbar[data-bartab="cards"] .sub-btn').forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sub")===t)});refreshDots()}
+ function syncSlots(t){["house","fire"].forEach(function(k){var s=document.getElementById("subslot-"+k);if(s)s.classList.toggle("on",t===k)});var cs=document.getElementById("subslot-cards");if(cs)cs.classList.toggle("on",CC_PAGES.indexOf(t)>=0);if(CC_PAGES.indexOf(t)>=0){try{localStorage.setItem("co_sub_cards",t)}catch(e){}}document.querySelectorAll('.subbar[data-bartab="cards"] .sub-btn').forEach(function(b){var on=b.getAttribute("data-sub")===t;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});refreshDots()}
  if(window.setTab&&!window.__navWrapped){window.__navWrapped=true;var _origSetTab=window.setTab;window.setTab=function(t,scroll){_origSetTab(t,scroll);syncSlots(t)}}
  function activatePage(p){
   var active=document.querySelector(".tab-page.active");
@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-16 00:02 UTC';
+var BUILD_TS='2026-12-16 01:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
