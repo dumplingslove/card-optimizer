@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-16 03:01 UTC';
+var BUILD_TS='2026-12-16 05:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -6514,8 +6514,8 @@ function mfRenderScenarios(){
   var st = MF.state;
   var h = st.scenarios.map(function(sc, i){
     return "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0;line-height:1.7'><b>" + mfEsc(sc.name) + "</b>" + (sc.isActive ? " <span style='color:#9fd69f'>（当前生效）</span>" : "") + "<br><span style='color:#aaa;font-size:.85em'>" + mfEsc(mfScenarioSummary(sc)) + "</span><br>"
-      + (sc.isActive ? "" : "<button data-sc-apply='" + i + "'>应用此场景</button> ")
-      + (st.scenarios.length > 1 ? "<button data-sc-del='" + i + "'>删除</button>" : "") + "</div>";
+      + (sc.isActive ? "" : "<button data-sc-apply='" + i + "' aria-label=\"应用场景：" + mfEsc(sc.name) + "\">应用此场景</button> ")
+      + (st.scenarios.length > 1 ? "<button data-sc-del='" + i + "' aria-label=\"删除场景：" + mfEsc(sc.name) + "\">删除</button>" : "") + "</div>";
   }).join("");
   h += "<div style='margin:10px 0'>一键预设：" + MF_PRESETS.map(function(p, i){ return "<button data-preset='" + i + "'>" + mfEsc(p.name) + "</button>"; }).join(" ") + "</div>";
   h += "<div style='border-top:1px dashed #345;padding-top:8px;line-height:2'>新建场景：名称 <input type='text' id='mf-sc-name' aria-label='新场景名称' style='width:130px'> "
@@ -6585,7 +6585,7 @@ function mfRenderForms(){
   h += "<h4 style='color:#ffd93d'>账户 <button data-add='accounts'>＋ 加账户</button></h4>";
   st.accounts.forEach(function(a, i){
     var P = "accounts." + i + ".";
-    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(a.name) + "</b> <button data-del-accounts='" + i + "'>删除</button>"
+    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(a.name) + "</b> <button data-del-accounts='" + i + "' aria-label=\"删除账户：" + mfEsc(a.name) + "\">删除</button>"
       + mfInput(P + "name", "名称", "text")
       + "<label style='display:block;margin:4px 0'>类型 " + mfSel(P + "type", [["cash", "现金"], ["taxable", "应税"], ["traditional", "传统（401k/IRA）"], ["roth", "Roth"], ["hsa", "HSA"], ["529", "529"]]) + "</label>"
       + "<label style='display:block;margin:4px 0'>归属 " + mfSel(P + "ownerClientKey", personOpts) + "</label>"
@@ -6597,7 +6597,7 @@ function mfRenderForms(){
   h += "<h4 style='color:#ffd93d'>贷款 <button data-add='loans'>＋ 加贷款</button></h4>";
   st.loans.forEach(function(L, i){
     var P = "loans." + i + ".";
-    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(L.name) + "</b> <button data-del-loans='" + i + "'>删除</button>"
+    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(L.name) + "</b> <button data-del-loans='" + i + "' aria-label=\"删除贷款：" + mfEsc(L.name) + "\">删除</button>"
       + mfInput(P + "name", "名称", "text")
       + mfInput(P + "balanceCents", "余额 ($)", "cents")
       + mfInput(P + "annualRateBps", "年利率 (%)", "bps")
@@ -6608,7 +6608,7 @@ function mfRenderForms(){
   h += "<h4 style='color:#ffd93d'>房产 <button data-add='properties'>＋ 加房产</button></h4>";
   st.properties.forEach(function(pr, i){
     var P = "properties." + i + ".";
-    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(pr.name) + "</b> <button data-del-properties='" + i + "'>删除</button>"
+    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(pr.name) + "</b> <button data-del-properties='" + i + "' aria-label=\"删除房产：" + mfEsc(pr.name) + "\">删除</button>"
       + mfInput(P + "name", "名称", "text")
       + "<label style='display:block;margin:4px 0'>类型 " + mfSel(P + "kind", [["primary", "自住"], ["rental", "出租"]]) + "</label>"
       + mfInput(P + "valueCents", "估值 ($)", "cents")
@@ -6643,7 +6643,7 @@ function mfRenderForms(){
   h += "<h4 style='color:#ffd93d'>一次性事件 <button data-add='events'>＋ 加事件</button></h4><p style='color:#888;font-size:.85em'>事件目前仅记录、未计入引擎推演（与私人版 Phase 0 口径一致）。</p>";
   (st.events || []).forEach(function(ev, i){
     var P = "events." + i + ".";
-    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(ev.name) + "</b> <button data-del-events='" + i + "'>删除</button>"
+    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(ev.name) + "</b> <button data-del-events='" + i + "' aria-label=\"删除事件：" + mfEsc(ev.name) + "\">删除</button>"
       + mfInput(P + "name", "名称", "text") + mfInput(P + "year", "年份", "int") + mfInput(P + "amountCents", "金额 ($)", "cents") + "</div>";
   });
   box.innerHTML = h;
