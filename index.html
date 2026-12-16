@@ -25,11 +25,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f0f23'/><text x='50' y='65' font-size='50' text-anchor='middle'>💳</text></svg>">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:88px;overscroll-behavior-y:contain}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f23;color:#e0e0e0;min-height:100vh;min-height:100dvh}.container{max-width:1000px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}h1{text-align:center;font-size:1.8em;margin:8px 0 6px;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.subtitle{text-align:center;color:#888;margin-bottom:12px;font-size:0.85em}.share-wrap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9000}.share-btn{width:52px;height:52px;border-radius:50%;background:#16213e;border:1px solid #667eea;color:#8f9bff;font-size:1.35em;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;padding:0}.share-btn:hover{background:#667eea;color:#fff}.share-btn.copied{background:#1a3a2a;border-color:#4ecdc4;color:#4ecdc4}.share-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.9);background:#16213e;border:1px solid #4ecdc4;color:#4ecdc4;padding:12px 24px;border-radius:12px;font-size:0.9em;opacity:0;pointer-events:none;transition:all 0.25s;z-index:9999;box-shadow:0 4px 24px rgba(0,0,0,0.5)}.share-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.section{background:#1a1a2e;border-radius:14px;padding:18px;margin-bottom:16px;border:1px solid #333}.section h2{margin-bottom:12px;font-size:1.15em}
+*{margin:0;padding:0;box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:88px;overscroll-behavior-y:contain}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f23;color:#e0e0e0;min-height:100vh;min-height:100dvh}.container{max-width:1000px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}h1{text-align:center;font-size:1.8em;margin:8px 0 6px;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.subtitle{text-align:center;color:#929292;margin-bottom:12px;font-size:0.85em}.share-wrap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9000}.share-btn{width:52px;height:52px;border-radius:50%;background:#16213e;border:1px solid #667eea;color:#8f9bff;font-size:1.35em;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;padding:0}.share-btn:hover{background:#667eea;color:#fff}.share-btn.copied{background:#1a3a2a;border-color:#4ecdc4;color:#4ecdc4}.share-toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.9);background:#16213e;border:1px solid #4ecdc4;color:#4ecdc4;padding:12px 24px;border-radius:12px;font-size:0.9em;opacity:0;pointer-events:none;transition:all 0.25s;z-index:9999;box-shadow:0 4px 24px rgba(0,0,0,0.5)}.share-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.section{background:#1a1a2e;border-radius:14px;padding:18px;margin-bottom:16px;border:1px solid #333}.section h2{margin-bottom:12px;font-size:1.15em}
 .warn-banner{background:linear-gradient(135deg,#5c1a1a,#1a1a2e);border:1px solid #ff6b6b;border-radius:14px;padding:14px;margin-bottom:16px}.warn-banner h2{color:#ff6b6b;font-size:1em;margin-bottom:8px}.warn-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #333;font-size:0.85em}.warn-item:last-child{border:none}.warn-item .wn{color:#fff;font-weight:bold}.warn-item .wa{color:#ffd93d}.warn-item .wd{color:#ff6b6b;font-weight:bold}
 .rec-section h2{color:#667eea}
 .group-header{padding:10px 12px;background:#16213e;border-radius:8px;margin:10px 0 4px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border:1px solid #333}.group-header:hover{border-color:#667eea}.group-header h3{color:#667eea;font-size:0.9em}.group-header .garrow{color:#667eea;transition:transform 0.2s}.group-header.open .garrow{transform:rotate(90deg)}.group-body{display:none}.group-header.open+.group-body{display:block}
-.rec-row{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid #1a1a2e;cursor:pointer;transition:background 0.2s;border-radius:6px}.rec-row:hover{background:#16213e}.rec-row .cat-icon{font-size:1.1em;width:28px;flex-shrink:0}.rec-row .cat-name{width:68px;font-size:0.78em;color:#aaa;flex-shrink:0;overflow-wrap:anywhere;line-height:1.25}.rec-row .best-name{flex:1;min-width:0;font-weight:bold;color:#4ecdc4;font-size:0.88em;overflow-wrap:break-word}.rec-row .best-rate{color:#ffd93d;font-weight:bold;font-size:0.82em;text-align:right;min-width:75px;flex-shrink:0;white-space:nowrap}.rec-row .arrow{color:#555;margin-left:6px;transition:transform 0.2s}.rec-row.open .arrow{transform:rotate(90deg);color:#4ecdc4}.rec-detail{display:none;padding:6px 12px 10px 40px;font-size:0.8em;color:#aaa;line-height:1.5}.rec-row.open+.rec-detail{display:block}.rec-detail .why{color:#ccc;margin-bottom:4px}.rec-detail .alts{border-top:1px solid #222;padding-top:4px;margin-top:4px}.rec-detail .alt-item{padding:2px 0;color:#888}
+.rec-row{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid #1a1a2e;cursor:pointer;transition:background 0.2s;border-radius:6px}.rec-row:hover{background:#16213e}.rec-row .cat-icon{font-size:1.1em;width:28px;flex-shrink:0}.rec-row .cat-name{width:68px;font-size:0.78em;color:#aaa;flex-shrink:0;overflow-wrap:anywhere;line-height:1.25}.rec-row .best-name{flex:1;min-width:0;font-weight:bold;color:#4ecdc4;font-size:0.88em;overflow-wrap:break-word}.rec-row .best-rate{color:#ffd93d;font-weight:bold;font-size:0.82em;text-align:right;min-width:75px;flex-shrink:0;white-space:nowrap}.rec-row .arrow{color:#8c8c8c;margin-left:6px;transition:transform 0.2s}.rec-row.open .arrow{transform:rotate(90deg);color:#4ecdc4}.rec-detail{display:none;padding:6px 12px 10px 40px;font-size:0.8em;color:#aaa;line-height:1.5}.rec-row.open+.rec-detail{display:block}.rec-detail .why{color:#ccc;margin-bottom:4px}.rec-detail .alts{border-top:1px solid #222;padding-top:4px;margin-top:4px}.rec-detail .alt-item{padding:2px 0;color:#929292}
 .rec-detail .comp-block{margin-top:8px;border-top:1px solid #222;padding-top:6px}
 .rec-detail .comp-title{color:#cfe3ff;font-weight:bold;margin-bottom:2px}
 .rec-detail .comp-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#222;margin:4px 0}
@@ -67,16 +67,16 @@
 .rec-detail .cb-nums{display:block;text-align:left;margin-top:2px}
 }
 .quarter-banner{background:linear-gradient(135deg,#2d1b69,#11998e);border:1px solid #4ecdc4}.quarter-banner h2{color:#4ecdc4}.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.q-card{background:rgba(0,0,0,0.3);border-radius:10px;padding:10px}.q-card h3{color:#ffd93d;font-size:0.85em;margin-bottom:4px}.q-card li{color:#ddd;font-size:0.78em;padding:2px 0;list-style:none}.q-card li::before{content:"• ";color:#4ecdc4}
-.enroll-section{border-color:#ffd93d;background:linear-gradient(135deg,#2a2a10,#1a1a2e)}.enroll-section h2{color:#ffd93d}.enroll-item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#16213e;border-radius:7px;border-left:3px solid #4ecdc4;margin-bottom:6px;font-size:0.82em}.enroll-item .en-name{font-weight:bold;color:#fff}.enroll-item .en-how{font-size:0.85em;color:#888}.enroll-item .en-freq{color:#4ecdc4;font-size:0.8em;white-space:nowrap}
+.enroll-section{border-color:#ffd93d;background:linear-gradient(135deg,#2a2a10,#1a1a2e)}.enroll-section h2{color:#ffd93d}.enroll-item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#16213e;border-radius:7px;border-left:3px solid #4ecdc4;margin-bottom:6px;font-size:0.82em}.enroll-item .en-name{font-weight:bold;color:#fff}.enroll-item .en-how{font-size:0.85em;color:#929292}.enroll-item .en-freq{color:#4ecdc4;font-size:0.8em;white-space:nowrap}
 .cards-section h2{color:#ffd93d}.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.card-box{background:#16213e;border-radius:10px;border:1px solid #333;overflow:hidden;cursor:pointer;transition:all 0.2s}.card-box:hover{border-color:#667eea}.card-box .ct{padding:12px;display:flex;justify-content:space-between;align-items:center}.card-box .cn{font-weight:bold;color:#fff;font-size:0.9em}.card-box .cf{color:#ffd93d;font-size:0.75em}.card-box .cb{padding:0 12px 8px;font-size:0.78em;color:#aaa}.card-box .cd{display:none;padding:12px;border-top:1px solid #333;background:#12122a;font-size:0.78em;line-height:1.6;color:#ccc}.card-box.open .cd{display:block}.card-box .cd h4{color:#4ecdc4;margin:6px 0 3px;font-size:0.85em}.card-box .cd li{padding:1px 0}.card-box .cd .tip{background:#1a2a1a;border:1px solid #4ecdc4;border-radius:6px;padding:6px;margin-top:6px;font-size:0.85em;color:#4ecdc4}.card-box .cd .protip{background:#2a1a2a;border:1px solid #764ba2;border-radius:6px;padding:6px;margin-top:6px;font-size:0.85em;color:#c49bff}.ftf{display:inline-block;padding:1px 7px;border-radius:8px;font-size:0.88em;font-weight:bold;margin-left:6px;white-space:nowrap}.ftf-ok{background:#0d3325;color:#4ade80;border:1px solid #22c55e}.ftf-bad{background:#3a1420;color:#ff8080;border:1px solid #e5484d}.credit-item{flex-wrap:wrap}.cstat{flex-basis:100%;color:#9fd8ff;font-size:0.85em;padding:1px 0 3px}.auth-bar{background:#16213e;border:1px solid #667eea;border-radius:9px;padding:5px 10px;font-size:0.78em;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px}#authStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.auth-btn{background:#667eea;color:#fff;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:0.85em;white-space:nowrap}.auth-btn:hover{background:#764ba2}.auth-btn.ghost{background:transparent;border:1px solid #667eea;color:#8f9bff}.auth-input{background:#0f0f23;border:1px solid #444;border-radius:8px;padding:6px 10px;color:#e0e0e0;font-size:0.9em;min-width:230px}.acct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:8px}.acct-box{background:#16213e;border:1px solid #333;border-radius:10px;padding:12px;font-size:0.8em;line-height:1.75;color:#ccc;text-align:left}.acct-box .an{color:#fff;font-weight:bold;font-size:1.05em}.acct-box b{color:#4ecdc4}.acct-box .due-soon{color:#ff6b6b;font-weight:bold}
 #myAccounts .due-soon{color:#ff6b6b;font-weight:bold}.acct-sum-main{font-size:0.95em;color:#fff}.acct-sum-main .big{color:#ffd93d;font-size:1.5em}.acct-sum-sub{color:#aaa;font-size:0.82em;margin-left:10px}.acct-sum-sub b{color:#4ecdc4}.acct-sum-line{font-size:0.85em;color:#ccc;margin-top:6px;line-height:1.7}.acct-sum-line b{color:#fff}.acct-toggle{margin-top:10px;color:#4ecdc4;font-size:0.85em;cursor:pointer;user-select:none}.acct-box.warn{border-color:#ff9f43;box-shadow:inset 3px 0 0 #ff9f43}.acct-box.dim{opacity:0.55}.acct-chip{display:inline-block;font-size:0.72em;padding:1px 7px;border-radius:8px;margin-left:8px;vertical-align:middle}.warn-chip{background:#5a3a1a;color:#ffb26b}.due-chip{background:#5a1a1a;color:#ff8a8a}.paid-chip{background:#0d3325;color:#4ade80}
-.sub-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#16213e;border-radius:6px;margin-bottom:6px;font-size:0.84em}.sub-row .sub-main{flex:1;min-width:0;color:#ddd;line-height:1.55}.sub-row .sub-main b{color:#fff}.sub-row .sub-note{color:#999;font-size:0.88em;margin-top:2px}.sub-row .sub-amt{color:#ffd93d;font-weight:bold;white-space:nowrap;text-align:right}.sub-row .sub-amt .sub-cycle{color:#888;font-weight:normal;font-size:0.8em;display:block}.sub-save{color:#7fc97f;font-weight:bold;white-space:nowrap}
+.sub-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#16213e;border-radius:6px;margin-bottom:6px;font-size:0.84em}.sub-row .sub-main{flex:1;min-width:0;color:#ddd;line-height:1.55}.sub-row .sub-main b{color:#fff}.sub-row .sub-note{color:#999;font-size:0.88em;margin-top:2px}.sub-row .sub-amt{color:#ffd93d;font-weight:bold;white-space:nowrap;text-align:right}.sub-row .sub-amt .sub-cycle{color:#929292;font-weight:normal;font-size:0.8em;display:block}.sub-save{color:#7fc97f;font-weight:bold;white-space:nowrap}
 .fee-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#16213e;border-radius:6px;margin-bottom:6px;font-size:0.84em}.fee-main{flex:1;color:#ddd;line-height:1.55;min-width:0}.fee-main b{color:#fff}.fee-bar{display:flex;height:8px;background:#222;border-radius:4px;overflow:hidden;margin:6px 0 4px;max-width:520px}.fee-bar i{display:block;height:100%}.fee-nums{color:#ccc;white-space:nowrap;text-align:right;line-height:1.6;font-size:0.92em}
 .hold-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#16213e;border-radius:6px;margin-bottom:6px;font-size:0.84em}.hold-main{flex:1;color:#ddd;line-height:1.55;min-width:0}.hold-main b{color:#fff}.hold-bar{display:flex;height:8px;background:#222;border-radius:4px;overflow:hidden;margin:6px 0 4px;max-width:520px}.hold-bar i{display:block;height:100%;background:#ff9f43}.hold-nums{color:#ccc;white-space:nowrap;text-align:right;line-height:1.6;font-size:0.92em}.hold-nums b{color:#ffd93d}
 .rot-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#16213e;border-radius:6px;margin-bottom:6px;font-size:0.84em}.rot-main{flex:1;color:#ddd;line-height:1.55;min-width:0}.rot-main b{color:#fff}.rot-bar{display:flex;height:8px;background:#222;border-radius:4px;overflow:hidden;margin:6px 0 4px;max-width:520px}.rot-bar i{display:block;height:100%;background:#4ecdc4}.rot-nums{color:#ccc;white-space:nowrap;text-align:right;line-height:1.6;font-size:0.92em}.rot-nums b{color:#ffd93d}.rot-block{margin-top:8px;padding-top:8px;border-top:1px solid #2a2a2a}.rot-block-title{color:#4ecdc4;font-size:0.85em;margin-bottom:4px}.rot-mini{display:flex;align-items:center;gap:8px;font-size:0.85em;color:#ccc;margin:3px 0}.rot-mini-name{color:#fff;white-space:nowrap}.rot-mini-bar{flex:1;min-width:0;height:6px;background:#222;border-radius:3px;overflow:hidden;max-width:280px}.rot-mini-bar i{display:block;height:100%;background:#4ecdc4}.rot-mini-nums{white-space:nowrap}
 .nw-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:#16213e;border-radius:6px;margin-bottom:6px;font-size:0.84em}.nw-main{flex:1;color:#ddd;line-height:1.55;min-width:0}.nw-main b{color:#fff}.nw-bar{display:flex;height:8px;background:#222;border-radius:4px;overflow:hidden;margin:6px 0 4px;max-width:520px}.nw-bar i{display:block;height:100%}.nw-nums{color:#ccc;white-space:nowrap;text-align:right;line-height:1.6;font-size:0.92em}.nw-nums b{color:#ffd93d}
 @media(max-width:640px){.sub-row,.fee-row,.hold-row,.rot-row,.nw-row{flex-direction:column;gap:4px}.sub-row .sub-amt,.fee-nums,.hold-nums,.rot-nums,.nw-nums{text-align:left;white-space:normal}}
-.bilt-section{border-color:#ffd93d}.bilt-section h2{color:#ffd93d}.bilt-slider{width:100%;margin:8px 0;accent-color:#667eea}.bilt-result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.bilt-stat{text-align:center;padding:8px;background:#16213e;border-radius:6px}.bilt-stat .num{font-size:1.2em;font-weight:bold;color:#4ecdc4}.bilt-stat .label{font-size:0.7em;color:#888;margin-top:2px}
+.bilt-section{border-color:#ffd93d}.bilt-section h2{color:#ffd93d}.bilt-slider{width:100%;margin:8px 0;accent-color:#667eea}.bilt-result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.bilt-stat{text-align:center;padding:8px;background:#16213e;border-radius:6px}.bilt-stat .num{font-size:1.2em;font-weight:bold;color:#4ecdc4}.bilt-stat .label{font-size:0.7em;color:#929292;margin-top:2px}
 .credits-section h2{color:#ff6b6b}.credit-item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #222;font-size:0.82em}.credit-item:last-child{border:none}
 .reco-section{border-color:#667eea;background:linear-gradient(135deg,#1a1a3e,#1a1a2e)}
 .reco-section h2{color:#8f9bff}
@@ -91,7 +91,7 @@
 .rc-badge{font-size:0.75em;padding:2px 8px;border-radius:10px;font-weight:bold}
 .rc-badge.hot{background:#5c1a1a;color:#ff6b6b;border:1px solid #ff6b6b}
 .rc-badge.ok{background:#1a3a2a;color:#4ecdc4;border:1px solid #4ecdc4}
-.rc-badge.no{background:#2a2a2a;color:#888;border:1px solid #555}
+.rc-badge.no{background:#2a2a2a;color:#929292;border:1px solid #555}
 .rc-urgent{font-size:0.75em;color:#ff6b6b;font-weight:bold}
 .rc-fee{color:#ffd93d;font-size:0.85em;margin-bottom:6px}
 .rc-earn{margin-bottom:8px;color:#aaa}
@@ -106,7 +106,7 @@
 .changelog-section h2{color:#ff6b6b}
 .change-item{padding:7px 9px;background:#16213e;border-radius:8px;margin-bottom:6px;font-size:0.84em;border-left:3px solid #4ecdc4}
 .change-item.urgent{border-left-color:#ff6b6b}
-.change-item .ch-date{color:#888;font-size:0.78em;margin-right:6px;white-space:nowrap}.change-item .ch-text{margin-top:2px;line-height:1.55}
+.change-item .ch-date{color:#929292;font-size:0.78em;margin-right:6px;white-space:nowrap}.change-item .ch-text{margin-top:2px;line-height:1.55}
 .ch-tag{font-size:0.62em;padding:1px 5px;border-radius:7px;font-weight:bold;white-space:nowrap;vertical-align:1px}
 .ch-tag.new{background:#5c1a1a;color:#ff6b6b;border:1px solid #ff6b6b;animation:chblink 1.6s infinite}
 .ch-tag.urgent{background:#5c1a1a;color:#ffd93d;border:1px solid #ffd93d}
@@ -117,7 +117,7 @@
 .status-card{background:#16213e;border:1px solid #4ecdc4;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:.82em}
 .st-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #222}
 .st-tags-row{padding:4px 0}
-.st-label{color:#888;white-space:nowrap}
+.st-label{color:#929292;white-space:nowrap}
 .st-row b{color:#4ecdc4}
 #st-last,#st-next{color:#ffd93d;font-weight:bold}
 .st-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -132,7 +132,7 @@
 .fire-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
 .fire-stat{text-align:center;padding:10px;background:#16213e;border-radius:8px}
 .fire-stat .num{font-size:1.05em;font-weight:bold;color:#4ecdc4;word-break:break-word}
-.fire-stat .label{font-size:.7em;color:#888;margin-top:2px}
+.fire-stat .label{font-size:.7em;color:#929292;margin-top:2px}
 .fire-demo{background:#2a1a10;border:1px solid #ffd93d;color:#ffd93d;border-radius:8px;padding:8px 10px;font-size:.8em;margin-bottom:12px}
 .fire-table{width:100%;border-collapse:collapse;font-size:.78em;margin-top:8px}
 .fire-table th,.fire-table td{padding:5px 6px;border-bottom:1px solid #26314f;text-align:right;color:#ddd;white-space:nowrap}
@@ -181,7 +181,7 @@
 .cc-row.st-todo.urgent{border-left-color:#ff4d4d;background:#2a1620}
 .cc-row.st-pending{border-left-color:#4ea8ff}
 .cc-row.st-pending.urgent{border-left-color:#ff4d4d;background:#2a1620}
-.cc-row.st-unknown{border-left-color:#888}
+.cc-row.st-unknown{border-left-color:#929292}
 .cc-row.st-done{border-left-color:#2fbf71;opacity:.62}
 .cc-main{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .cc-name{font-weight:bold;color:#fff}
@@ -298,7 +298,7 @@ p{text-wrap:pretty}
 <div class="section quarter-banner">
 <h2>🔄 本季5%轮转 (Q4: Oct-Dec 2026<span id="q4days"></span>)</h2>
 <div class="q-grid">
-<div class="q-card"><h3>Chase Freedom/Flex</h3><ul><li>超市（不含Walmart/Target）</li><li>餐饮（Flex叠加到7%!）</li><li>美国红十字会捐款</li></ul><p style="color:#888;font-size:0.7em;margin-top:4px">$1,500/卡 · 家庭三份 Chase 额度共 $4,500（Linjun 的老 Freedom 独立一份）· Q4激活已于12/14截止</p></div>
+<div class="q-card"><h3>Chase Freedom/Flex</h3><ul><li>超市（不含Walmart/Target）</li><li>餐饮（Flex叠加到7%!）</li><li>美国红十字会捐款</li></ul><p style="color:#929292;font-size:0.7em;margin-top:4px">$1,500/卡 · 家庭三份 Chase 额度共 $4,500（Linjun 的老 Freedom 独立一份）· Q4激活已于12/14截止</p></div>
 <div class="q-card"><h3>Discover it®</h3><ul><li>餐饮</li><li>娱乐（史上首次!）</li><li>水电/网费/话费</li></ul><p style="color:#ffd93d;font-size:0.7em;margin-top:4px">⚡先激活再消费，无追溯</p></div>
 </div></div>
 <script>(function(){var el=document.getElementById("q4days");if(!el)return;var end=new Date(2026,11,31,23,59,59),now=new Date();var d=Math.max(0,Math.ceil((end-now)/86400000));el.textContent=" · 剩"+d+"天";})();</script>
@@ -327,7 +327,7 @@ p{text-wrap:pretty}
 <input type="range" class="bilt-slider" id="bs" aria-label="每月Bilt非房租消费" aria-valuetext="每月 $5,250，房租倍率 1x，每月 7,000 分" min="0" max="10000" value="5250" step="100" oninput="cb()">
 <p style="text-align:center;color:#fff;font-size:0.9em" id="bS">$5,250/月</p>
 <div class="bilt-result"><div class="bilt-stat"><div class="num" id="bR">75%</div><div class="label">消费/房租比</div></div><div class="bilt-stat"><div class="num" id="bM">1.0x</div><div class="label">房租倍率</div></div><div class="bilt-stat"><div class="num" id="bP">7,000</div><div class="label">积分/月</div></div></div>
-<p style="color:#888;margin-top:8px;text-align:center;font-size:0.75em" id="bV">≈$126/月(1.8cpp) | $175/月(Hyatt 2.5cpp)</p>
+<p style="color:#929292;margin-top:8px;text-align:center;font-size:0.75em" id="bV">≈$126/月(1.8cpp) | $175/月(Hyatt 2.5cpp)</p>
 </div>
 
 </div>
@@ -336,7 +336,7 @@ p{text-wrap:pretty}
 <!-- RECOMMENDATIONS - Grouped -->
 <div class="section rec-section">
 <h2>🎯 消费推荐速查 <span class="xlink" tabindex="0" role="link" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}" onclick="goTab('cards')">→ 💳 卡片看单卡详情</span></h2>
-<p style="color:#888;font-size:0.72em;margin:-4px 0 12px">💱 等效返现按 TPG 2026-12 估值：MR 2.0¢｜UR 2.1¢｜Bilt 2.2¢（转Hyatt按2.5¢）｜Atmos 1.55¢｜Marriott 0.7¢ —— 实际价值看你换什么</p>
+<p style="color:#929292;font-size:0.72em;margin:-4px 0 12px">💱 等效返现按 TPG 2026-12 估值：MR 2.0¢｜UR 2.1¢｜Bilt 2.2¢（转Hyatt按2.5¢）｜Atmos 1.55¢｜Marriott 0.7¢ —— 实际价值看你换什么</p>
 
 <!-- Group: Daily -->
 <div class="group-header open" onclick="this.classList.toggle('open')"><h3>🛒 日常消费</h3><span class="garrow">›</span></div>
@@ -771,7 +771,7 @@ renderRecs();
 <div class="tab-page" id="tp-cards">
 <!-- Cards with Pro Tips -->
 <div class="section cards-section">
-<h2>📋 所有卡片一览 <span style="font-size:0.55em;color:#888">(点击展开)</span></h2>
+<h2>📋 所有卡片一览 <span style="font-size:0.55em;color:#929292">(点击展开)</span></h2>
 <p style="font-size:0.8em;color:#aaa;margin:2px 0 8px">🌍 境外手续费标签：<span class="ftf ftf-ok">🌍 免境外手续费</span> 出国放心刷；<span class="ftf ftf-bad">⚠️ 境外手续费 3%</span> 出国别带——境外商户（哪怕美元结账、或人在美国刷境外网站）也照收 3%。</p>
 <div class="card-grid">
 
@@ -807,34 +807,34 @@ renderRecs();
 <h2>📅 Credits追踪</h2>
 <p id="creditIntro" style="font-size:0.78em;color:#9fd8ff;margin:2px 0 6px">以下为各卡 credit 规则（公开版）。蓝字实测状态属个人信息，存放在 Supabase，登录后按卡显示。</p><div id="creditLockNote" style="font-size:0.82em;color:#ffd93d;padding:2px 0 8px">🔒 实测状态已锁定 — 点右下角 🔒 图标，用邮箱魔法链接登录后即可看到。</div>
 <div id="creditDash" style="display:none"></div>
-<div class="credit-item"><div><b>Uber Cash</b><br><span style="color:#888;font-size:0.8em">Gold+Plat</span></div><span style="color:#4ecdc4;font-weight:bold">$10+$15</span><span style="color:#ffd93d">每月</span></div>
-<div class="credit-item" data-card="Amex Gold" data-credit="Dining Credit"><div><b>Dining Credit</b><br><span style="color:#888;font-size:0.8em">Amex Gold</span></div><span style="color:#4ecdc4;font-weight:bold">$10</span><span style="color:#ffd93d">每月</span></div>
-<div class="credit-item" data-card="Amex Platinum" data-credit="Digital Entertainment"><div><b>Digital Entertainment</b><br><span style="color:#888;font-size:0.8em">Plat(关前!)</span></div><span style="color:#4ecdc4;font-weight:bold">$25</span><span style="color:#ffd93d">每月</span></div>
-<div class="credit-item"><div><b>Marriott Dining</b><br><span style="color:#888;font-size:0.8em">Brilliant</span></div><span style="color:#4ecdc4;font-weight:bold">$25</span><span style="color:#ffd93d">每月</span></div>
-<div class="credit-item" data-card="Amex Platinum" data-credit="Saks"><div><b>Saks</b><br><span style="color:#888;font-size:0.8em">Plat(关前!)</span></div><span style="color:#4ecdc4;font-weight:bold">$50</span><span style="color:#ffd93d">每半年</span></div>
-<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="旅行Credit"><div><b>旅行Credit</b><br><span style="color:#888;font-size:0.8em">CSR</span></div><span style="color:#4ecdc4;font-weight:bold">$300</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="The Edit Credit"><div><b>The Edit Credit</b><br><span style="color:#888;font-size:0.8em">CSR · $250×2 笔</span></div><span style="color:#4ecdc4;font-weight:bold">$500</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="Select Hotels Credit"><div><b>Select Hotels Credit</b><br><span style="color:#888;font-size:0.8em">CSR · 仅 2026 年</span></div><span style="color:#4ecdc4;font-weight:bold">$250</span><span style="color:#ffd93d">一次性</span></div>
-<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="Exclusive Tables"><div><b>Exclusive Tables</b><br><span style="color:#888;font-size:0.8em">CSR · 12-31 到期</span></div><span style="color:#4ecdc4;font-weight:bold">$150</span><span style="color:#ffd93d">每半年</span></div>
-<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="StubHub"><div><b>StubHub</b><br><span style="color:#888;font-size:0.8em">CSR · Chase App 先激活 · 12-31 到期</span></div><span style="color:#4ecdc4;font-weight:bold">$150</span><span style="color:#ffd93d">每半年</span></div>
-<div class="credit-item" data-card="Amex Platinum" data-credit="酒店Credit (FHR/THC)"><div><b>酒店Credit (FHR/THC)</b><br><span style="color:#888;font-size:0.8em">Plat(关前!) · $300/半年</span></div><span style="color:#4ecdc4;font-weight:bold">$600</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item" data-card="Amex Platinum" data-credit="FHR 入住福利"><div><b>FHR 入住福利</b><br><span style="color:#888;font-size:0.8em">Plat · 12 月东南亚行程</span></div><span style="color:#4ecdc4;font-weight:bold">$575</span><span style="color:#ffd93d">待兑现</span></div>
-<div class="credit-item" data-card="Amex Platinum" data-credit="航司 Fee Credit"><div><b>航司 Fee Credit</b><br><span style="color:#888;font-size:0.8em">Plat(关前!)</span></div><span style="color:#4ecdc4;font-weight:bold">$200</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item" data-card="Amex Gold" data-credit="Resy"><div><b>Resy</b><br><span style="color:#888;font-size:0.8em">Amex Gold</span></div><span style="color:#4ecdc4;font-weight:bold">$100</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item" data-card="Amex Platinum" data-credit="Resy"><div><b>Resy</b><br><span style="color:#888;font-size:0.8em">Amex Plat(关前!) · $100/季</span></div><span style="color:#4ecdc4;font-weight:bold">$400</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item"><div><b>Hotel Collection</b><br><span style="color:#888;font-size:0.8em">Amex Gold(新!)</span></div><span style="color:#4ecdc4;font-weight:bold">$100</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item" data-card="Amex Gold" data-credit="Dunkin'"><div><b>Dunkin'</b><br><span style="color:#888;font-size:0.8em">Amex Gold(新!)</span></div><span style="color:#4ecdc4;font-weight:bold">$7</span><span style="color:#ffd93d">每月</span></div>
-<div class="credit-item" data-card="Bilt Palladium" data-credit="Hotel Credit"><div><b>Hotel Credit</b><br><span style="color:#888;font-size:0.8em">Bilt</span></div><span style="color:#4ecdc4;font-weight:bold">$400</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item" data-card="Bilt Palladium" data-credit="Bilt Cash"><div><b>Bilt Cash</b><br><span style="color:#888;font-size:0.8em">Bilt</span></div><span style="color:#4ecdc4;font-weight:bold">$200</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item"><div><b>Global Companion</b><br><span style="color:#888;font-size:0.8em">Atmos</span></div><span style="color:#4ecdc4;font-weight:bold">25K pts</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item"><div><b>Lounge Pass</b><br><span style="color:#888;font-size:0.8em">Atmos</span></div><span style="color:#4ecdc4;font-weight:bold">8张</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item"><div><b>Free Night</b><br><span style="color:#888;font-size:0.8em">Marriott</span></div><span style="color:#4ecdc4;font-weight:bold">85K pts</span><span style="color:#ffd93d">每年</span></div>
-<div class="credit-item"><div><b>Property Credit</b><br><span style="color:#888;font-size:0.8em">Marriott</span></div><span style="color:#4ecdc4;font-weight:bold">$100</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item"><div><b>Uber Cash</b><br><span style="color:#929292;font-size:0.8em">Gold+Plat</span></div><span style="color:#4ecdc4;font-weight:bold">$10+$15</span><span style="color:#ffd93d">每月</span></div>
+<div class="credit-item" data-card="Amex Gold" data-credit="Dining Credit"><div><b>Dining Credit</b><br><span style="color:#929292;font-size:0.8em">Amex Gold</span></div><span style="color:#4ecdc4;font-weight:bold">$10</span><span style="color:#ffd93d">每月</span></div>
+<div class="credit-item" data-card="Amex Platinum" data-credit="Digital Entertainment"><div><b>Digital Entertainment</b><br><span style="color:#929292;font-size:0.8em">Plat(关前!)</span></div><span style="color:#4ecdc4;font-weight:bold">$25</span><span style="color:#ffd93d">每月</span></div>
+<div class="credit-item"><div><b>Marriott Dining</b><br><span style="color:#929292;font-size:0.8em">Brilliant</span></div><span style="color:#4ecdc4;font-weight:bold">$25</span><span style="color:#ffd93d">每月</span></div>
+<div class="credit-item" data-card="Amex Platinum" data-credit="Saks"><div><b>Saks</b><br><span style="color:#929292;font-size:0.8em">Plat(关前!)</span></div><span style="color:#4ecdc4;font-weight:bold">$50</span><span style="color:#ffd93d">每半年</span></div>
+<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="旅行Credit"><div><b>旅行Credit</b><br><span style="color:#929292;font-size:0.8em">CSR</span></div><span style="color:#4ecdc4;font-weight:bold">$300</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="The Edit Credit"><div><b>The Edit Credit</b><br><span style="color:#929292;font-size:0.8em">CSR · $250×2 笔</span></div><span style="color:#4ecdc4;font-weight:bold">$500</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="Select Hotels Credit"><div><b>Select Hotels Credit</b><br><span style="color:#929292;font-size:0.8em">CSR · 仅 2026 年</span></div><span style="color:#4ecdc4;font-weight:bold">$250</span><span style="color:#ffd93d">一次性</span></div>
+<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="Exclusive Tables"><div><b>Exclusive Tables</b><br><span style="color:#929292;font-size:0.8em">CSR · 12-31 到期</span></div><span style="color:#4ecdc4;font-weight:bold">$150</span><span style="color:#ffd93d">每半年</span></div>
+<div class="credit-item" data-card="Chase Sapphire Reserve" data-credit="StubHub"><div><b>StubHub</b><br><span style="color:#929292;font-size:0.8em">CSR · Chase App 先激活 · 12-31 到期</span></div><span style="color:#4ecdc4;font-weight:bold">$150</span><span style="color:#ffd93d">每半年</span></div>
+<div class="credit-item" data-card="Amex Platinum" data-credit="酒店Credit (FHR/THC)"><div><b>酒店Credit (FHR/THC)</b><br><span style="color:#929292;font-size:0.8em">Plat(关前!) · $300/半年</span></div><span style="color:#4ecdc4;font-weight:bold">$600</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item" data-card="Amex Platinum" data-credit="FHR 入住福利"><div><b>FHR 入住福利</b><br><span style="color:#929292;font-size:0.8em">Plat · 12 月东南亚行程</span></div><span style="color:#4ecdc4;font-weight:bold">$575</span><span style="color:#ffd93d">待兑现</span></div>
+<div class="credit-item" data-card="Amex Platinum" data-credit="航司 Fee Credit"><div><b>航司 Fee Credit</b><br><span style="color:#929292;font-size:0.8em">Plat(关前!)</span></div><span style="color:#4ecdc4;font-weight:bold">$200</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item" data-card="Amex Gold" data-credit="Resy"><div><b>Resy</b><br><span style="color:#929292;font-size:0.8em">Amex Gold</span></div><span style="color:#4ecdc4;font-weight:bold">$100</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item" data-card="Amex Platinum" data-credit="Resy"><div><b>Resy</b><br><span style="color:#929292;font-size:0.8em">Amex Plat(关前!) · $100/季</span></div><span style="color:#4ecdc4;font-weight:bold">$400</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item"><div><b>Hotel Collection</b><br><span style="color:#929292;font-size:0.8em">Amex Gold(新!)</span></div><span style="color:#4ecdc4;font-weight:bold">$100</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item" data-card="Amex Gold" data-credit="Dunkin'"><div><b>Dunkin'</b><br><span style="color:#929292;font-size:0.8em">Amex Gold(新!)</span></div><span style="color:#4ecdc4;font-weight:bold">$7</span><span style="color:#ffd93d">每月</span></div>
+<div class="credit-item" data-card="Bilt Palladium" data-credit="Hotel Credit"><div><b>Hotel Credit</b><br><span style="color:#929292;font-size:0.8em">Bilt</span></div><span style="color:#4ecdc4;font-weight:bold">$400</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item" data-card="Bilt Palladium" data-credit="Bilt Cash"><div><b>Bilt Cash</b><br><span style="color:#929292;font-size:0.8em">Bilt</span></div><span style="color:#4ecdc4;font-weight:bold">$200</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item"><div><b>Global Companion</b><br><span style="color:#929292;font-size:0.8em">Atmos</span></div><span style="color:#4ecdc4;font-weight:bold">25K pts</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item"><div><b>Lounge Pass</b><br><span style="color:#929292;font-size:0.8em">Atmos</span></div><span style="color:#4ecdc4;font-weight:bold">8张</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item"><div><b>Free Night</b><br><span style="color:#929292;font-size:0.8em">Marriott</span></div><span style="color:#4ecdc4;font-weight:bold">85K pts</span><span style="color:#ffd93d">每年</span></div>
+<div class="credit-item"><div><b>Property Credit</b><br><span style="color:#929292;font-size:0.8em">Marriott</span></div><span style="color:#4ecdc4;font-weight:bold">$100</span><span style="color:#ffd93d">每年</span></div>
 <div id="extraCredits"></div>
-<div id="myAccounts" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">💳 我的账户</h3><div id="acctSummary"></div><div id="acctCover"></div><div class="acct-toggle" id="acctToggle" style="display:none">展开每张卡明细 ▾</div><div class="acct-grid" id="acctGrid" style="display:none"></div><p id="acctMeta" style="font-size:0.75em;color:#888;margin-top:6px"></p></div>
-<div id="mySubs" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">📺 我的订阅（流水实测）</h3><div id="subSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="subList"></div><div id="subCand"></div><details id="subMore" style="margin-top:6px"><summary style="cursor:pointer;color:#8a8f98;font-size:0.85em">已停扣 / 待留意</summary><div id="subMoreList" style="margin-top:6px"></div></details><p id="subMeta" style="font-size:0.75em;color:#888;margin-top:6px"></p></div>
-<div id="myFees" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">💸 年费回本账（登录实测）</h3><div id="feeSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="feeList"></div><p id="feeMeta" style="font-size:0.75em;color:#888;margin-top:6px"></p></div>
-<div id="myRotation" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">🎯 季度 5% 额度用量（登录实测）</h3><div id="rotSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="rotList"></div><p id="rotMeta" style="font-size:0.75em;color:#888;margin-top:6px"></p></div>
+<div id="myAccounts" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">💳 我的账户</h3><div id="acctSummary"></div><div id="acctCover"></div><div class="acct-toggle" id="acctToggle" style="display:none">展开每张卡明细 ▾</div><div class="acct-grid" id="acctGrid" style="display:none"></div><p id="acctMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
+<div id="mySubs" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">📺 我的订阅（流水实测）</h3><div id="subSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="subList"></div><div id="subCand"></div><details id="subMore" style="margin-top:6px"><summary style="cursor:pointer;color:#8a8f98;font-size:0.85em">已停扣 / 待留意</summary><div id="subMoreList" style="margin-top:6px"></div></details><p id="subMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
+<div id="myFees" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">💸 年费回本账（登录实测）</h3><div id="feeSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="feeList"></div><p id="feeMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
+<div id="myRotation" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">🎯 季度 5% 额度用量（登录实测）</h3><div id="rotSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="rotList"></div><p id="rotMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
 </div>
 
 <!-- Perks & Status Map -->
@@ -849,7 +849,7 @@ renderRecs();
 <div onclick="this.querySelector('.pd').style.display=this.querySelector('.pd').style.display==='block'?'none':'block'" style="padding:8px 10px;background:#16213e;border-radius:6px;font-size:0.82em;cursor:pointer"><div style="display:flex;justify-content:space-between"><span><b style="color:#fff">Alaska Lounge</b> (SEA等)</span><span style="color:#ffd93d">Atmos Summit (8张/年)</span></div><div class="pd" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid #333;color:#aaa;font-size:0.9em">激活：每季度自动发2张day pass到Atmos账户。可带2名儿童。位于SEA/ANC/LAX/JFK/SFO等。不需要飞Alaska，任何航班都能进</div></div>
 </div>
 
-<h4 style="color:#4ecdc4;margin:12px 0 8px">🛡️ 保险 <span style="font-size:0.7em;color:#888">(点击看激活条件)</span></h4>
+<h4 style="color:#4ecdc4;margin:12px 0 8px">🛡️ 保险 <span style="font-size:0.7em;color:#929292">(点击看激活条件)</span></h4>
 <div style="display:grid;gap:6px">
 <div onclick="this.querySelector('.pd').style.display=this.querySelector('.pd').style.display==='block'?'none':'block'" style="padding:8px 10px;background:#16213e;border-radius:6px;font-size:0.82em;cursor:pointer"><div style="display:flex;justify-content:space-between"><span><b style="color:#fff">旅行延误/取消保险</b></span><span style="color:#ffd93d">CSR + Bilt</span></div><div class="pd" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid #333;color:#aaa;font-size:0.9em">条件：用该卡支付机票/旅行费用。CSR: 延误6hr+报销$500(餐饮/住宿)；取消报销$10K。Bilt: 延误6hr+报销$500。须保留收据claim</div></div>
 <div onclick="this.querySelector('.pd').style.display=this.querySelector('.pd').style.display==='block'?'none':'block'" style="padding:8px 10px;background:#16213e;border-radius:6px;font-size:0.82em;cursor:pointer"><div style="display:flex;justify-content:space-between"><span><b style="color:#fff">行李延误/丢失保险</b></span><span style="color:#ffd93d">CSR + Amex Plat</span></div><div class="pd" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid #333;color:#aaa;font-size:0.9em">条件：用该卡买机票。行李延误6hr+可claim必需品(衣物/洗漱)最高$100/天。丢失最高$3,000(CSR)</div></div>
@@ -890,16 +890,16 @@ renderRecs();
 
 <div class="tab-page" id="tp-redeem">
 <div class="section reco-section">
-<h2>🎁 积分兑换指南 <span style="font-size:0.55em;color:#888">(数字全部有来源)</span></h2>
-<p style="color:#888;font-size:0.78em;margin-bottom:10px">每个体系怎么换最值、最高返现比例怎么达成。基准估值：TPG 2026-12（MR 2.0¢｜UR 2.1¢｜Bilt 2.2¢｜Atmos 1.55¢｜Marriott 0.7¢）——下面是<span style="color:#ffd93d">真实兑换案例</span>能达到的价值上限。</p>
+<h2>🎁 积分兑换指南 <span style="font-size:0.55em;color:#929292">(数字全部有来源)</span></h2>
+<p style="color:#929292;font-size:0.78em;margin-bottom:10px">每个体系怎么换最值、最高返现比例怎么达成。基准估值：TPG 2026-12（MR 2.0¢｜UR 2.1¢｜Bilt 2.2¢｜Atmos 1.55¢｜Marriott 0.7¢）——下面是<span style="color:#ffd93d">真实兑换案例</span>能达到的价值上限。</p>
 <!-- REDEEM-CONTENT-START -->
 <div class="reco-tier">📐 先看懂公式</div>
 <div class="reco-card">
 <div class="rc-sec"><b>等效返现 = 刷卡倍率 × 你实际换出的 cpp</b>。比如 Gold 餐饮 4x，TPG 给 MR 估值 2.0¢ → 4 × 2.0% = <b>8%</b>（这是保守基准）。但如果你把积分换成下面的 sweet spot 商务舱，实际能到 4–9¢，等效返现就翻几倍——<b>每个体系都列"基准"和"天花板（实测案例）"</b>，以及天花板怎么达成。</div>
-<div class="rc-sec" style="color:#888;font-size:0.9em">⚠️ cpp 是估值不是保证：能换出多少看你有没有行程、有没有放位。转分<b>不可逆</b>，先查到票再转。</div>
+<div class="rc-sec" style="color:#929292;font-size:0.9em">⚠️ cpp 是估值不是保证：能换出多少看你有没有行程、有没有放位。转分<b>不可逆</b>，先查到票再转。</div>
 </div>
 
-<div class="reco-tier">💳 Amex Membership Rewards <span style="font-size:0.7em;color:#888">基准 2.0¢</span></div>
+<div class="reco-tier">💳 Amex Membership Rewards <span style="font-size:0.7em;color:#929292">基准 2.0¢</span></div>
 <div class="reco-card">
 <div class="rc-head"><span class="rc-name">转分伙伴（均为 1:1）</span></div>
 <div class="rc-sec">Virgin Atlantic｜Aeroplan｜Flying Blue｜ANA｜British Airways 等</div>
@@ -916,7 +916,7 @@ renderRecs();
 </ul></div>
 </div>
 
-<div class="reco-tier">💳 Chase Ultimate Rewards <span style="font-size:0.7em;color:#888">基准 2.1¢</span></div>
+<div class="reco-tier">💳 Chase Ultimate Rewards <span style="font-size:0.7em;color:#929292">基准 2.1¢</span></div>
 <div class="reco-card">
 <div class="rc-head"><span class="rc-name">转分伙伴</span></div>
 <div class="rc-sec">Hyatt（<b>CSR 1:1 永久</b>；CSP/Ink Preferred 2026-10-01 起 <b>4:3</b>）｜United 1:1｜Southwest 1:1</div>
@@ -931,7 +931,7 @@ renderRecs();
 </ul></div>
 </div>
 
-<div class="reco-tier">💳 Bilt Rewards <span style="font-size:0.7em;color:#888">基准 2.2¢</span></div>
+<div class="reco-tier">💳 Bilt Rewards <span style="font-size:0.7em;color:#929292">基准 2.2¢</span></div>
 <div class="reco-card">
 <div class="rc-head"><span class="rc-name">转分伙伴（1:1，Accor 3:2 除外）</span></div>
 <div class="rc-sec">Hyatt（⚠️ <b>2027-01-01 起变 4:3</b>）｜United｜Atmos｜Cathay Asia Miles｜JAL —— <b>不转 AA</b></div>
@@ -946,7 +946,7 @@ renderRecs();
 </ul></div>
 </div>
 
-<div class="reco-tier">💳 Alaska Atmos Rewards <span style="font-size:0.7em;color:#888">基准 1.55¢</span></div>
+<div class="reco-tier">💳 Alaska Atmos Rewards <span style="font-size:0.7em;color:#929292">基准 1.55¢</span></div>
 <div class="reco-card">
 <div class="rc-head"><span class="rc-name">固定伙伴表（Alaska 自家是动态价，只有伙伴有固定表）</span></div>
 <div class="rc-sec"><b>🎯 最高价值兑换（有来源）：</b><ul>
@@ -963,7 +963,7 @@ renderRecs();
 </ul></div>
 </div>
 
-<div class="reco-tier">💳 Marriott Bonvoy <span style="font-size:0.7em;color:#888">基准 0.7¢</span></div>
+<div class="reco-tier">💳 Marriott Bonvoy <span style="font-size:0.7em;color:#929292">基准 0.7¢</span></div>
 <div class="reco-card">
 <div class="rc-sec"><b>🎯 最高价值用法（有来源）：</b><ul>
 <li><b>住 5 付 4</b>：连住 5 晚积分房，第 5 晚免费（按最便宜那晚免）→ 相当于 8 折，有效约 0.875¢（Upgraded Points 2026）</li>
@@ -975,7 +975,7 @@ renderRecs();
 <li>步骤：① 5 晚连住触发免第 5 晚 ② 房券可 top-up 加点数升级到更贵酒店 ③ Marriott 积分贬值快，有就早点烧</li>
 </ul></div>
 </div>
-<p style="color:#666;font-size:0.72em;margin-top:8px">📚 数据口径：TPG 2026-12 估值／AwardWallet／10xtravel 现行 Atmos 表／Thrifty Traveler／onpointswithkids（Hyatt 新表）／creditpoints.cash（2026-08 实战）／liveandletsfly／OMAAT。cpp =（现金价−税费）÷ 里程数，均为实测口径、不是承诺。兑换表会贬值，出行前请以官网实时为准。</p>
+<p style="color:#8c8c8c;font-size:0.72em;margin-top:8px">📚 数据口径：TPG 2026-12 估值／AwardWallet／10xtravel 现行 Atmos 表／Thrifty Traveler／onpointswithkids（Hyatt 新表）／creditpoints.cash（2026-08 实战）／liveandletsfly／OMAAT。cpp =（现金价−税费）÷ 里程数，均为实测口径、不是承诺。兑换表会贬值，出行前请以官网实时为准。</p>
 <!-- REDEEM-CONTENT-END -->
 </div>
 </div>
@@ -983,8 +983,8 @@ renderRecs();
 <div class="tab-page" id="tp-new">
 <!-- Recommended Cards -->
 <div class="section reco-section">
-<h2>💡 新卡推荐 <span style="font-size:0.55em;color:#888">(基于你现有卡组)</span></h2>
-<p style="color:#888;font-size:0.78em;margin-bottom:10px">流行卡里真正适合你的 + 哪些可以跳过 + 能替换掉哪张。开卡奖励为 2026-11-09 核实。</p>
+<h2>💡 新卡推荐 <span style="font-size:0.55em;color:#929292">(基于你现有卡组)</span></h2>
+<p style="color:#929292;font-size:0.78em;margin-bottom:10px">流行卡里真正适合你的 + 哪些可以跳过 + 能替换掉哪张。开卡奖励为 2026-11-09 核实。</p>
 
 <div class="reco-tier">🔥 强烈推荐</div>
 
@@ -1090,7 +1090,7 @@ renderRecs();
 <div class="tab-page" id="tp-updates">
 <!-- CHANGELOG -->
 <div class="section changelog-section">
-<h2>📢 卡片动态追踪 <span style="font-size:0.55em;color:#888">最近更新 <span id="ch-updated">2026-12-14</span> · 每周一自动检查</span></h2>
+<h2>📢 卡片动态追踪 <span style="font-size:0.55em;color:#929292">最近更新 <span id="ch-updated">2026-12-14</span> · 每周一自动检查</span></h2>
 <div class="status-card">
 <div class="st-row"><span class="st-label">🔄 检查频率</span><span>每周一 ~09:13（太平洋时间）自动检查</span></div>
 <div class="st-row"><span class="st-label">✅ 上次更新</span><span id="st-last">—</span></div>
@@ -1155,7 +1155,7 @@ renderRecs();
 </div>
 <div class="fire-range" id="f-range">—</div>
 <p id="f-mile" style="color:#cfe3ff;font-size:.82em;line-height:1.7;margin-top:10px"></p>
-<p id="f-assump" style="color:#888;font-size:.78em;line-height:1.6;margin-top:12px"></p>
+<p id="f-assump" style="color:#929292;font-size:.78em;line-height:1.6;margin-top:12px"></p>
 </div>
 <div data-subpage="plan">
 <div id="mf-slider-demo"></div>
@@ -1171,7 +1171,7 @@ renderRecs();
 <label>期限 (年)<input type="number" inputmode="numeric" id="f-loan-years" value="30" min="1" max="40" oninput="loanCalc()"></label>
 </div>
 <p id="f-loan-out" style="color:#cfe3ff;font-size:.85em;line-height:1.7;margin:8px 0 0">—</p>
-<p style="color:#888;font-size:.72em;margin:6px 0 0">默认数字即校验基线：$800,000、6%、30 年 → 月供 $4,796.40、第 12 期后余额约 $790,176、逐年余额单调下降、30 年还清。</p>
+<p style="color:#929292;font-size:.72em;margin:6px 0 0">默认数字即校验基线：$800,000、6%、30 年 → 月供 $4,796.40、第 12 期后余额约 $790,176、逐年余额单调下降、30 年还清。</p>
 </div>
 
 <div style="background:#16213e;border-radius:10px;padding:12px;margin-top:12px">
@@ -1192,14 +1192,14 @@ renderRecs();
 <label>这一年总支出 ($，默认同上年支出)<input type="number" inputmode="numeric" id="f-pay-spend" value="60000" min="0" step="1000" oninput="paycheckCalc()"></label>
 </div>
 <p id="f-pay-out" style="color:#cfe3ff;font-size:.85em;line-height:1.8;margin:8px 0 0">—</p>
-<p style="color:#888;font-size:.72em;margin:6px 0 0">社保系数（FRA 67）：62 岁 70.0% · 63 岁 75.0% · 64 岁 80.0% · 65 岁 86.7% · 66 岁 93.3% · 67 岁 100% · 68 岁 108% · 69 岁 116% · 70 岁 124%。规则：提前领按月扣（前 36 个月每月 5/9%、其后每月 5/12%），延迟领每月 +2/3%、封顶 70 岁。Medicare 按 2026 年 Part B 标准保费 $202.90/月（$2,434.80/年）+ 补充险演示 $2,400/年计。ACA 为规划级简化三档（MAGI 代理 ≤$85k 付 30%、≤$150k 付 65%、否则全额），非补贴精确计算。税务为平均税率 gross-up 简化估算，非报税级；WA 无州所得税。</p>
+<p style="color:#929292;font-size:.72em;margin:6px 0 0">社保系数（FRA 67）：62 岁 70.0% · 63 岁 75.0% · 64 岁 80.0% · 65 岁 86.7% · 66 岁 93.3% · 67 岁 100% · 68 岁 108% · 69 岁 116% · 70 岁 124%。规则：提前领按月扣（前 36 个月每月 5/9%、其后每月 5/12%），延迟领每月 +2/3%、封顶 70 岁。Medicare 按 2026 年 Part B 标准保费 $202.90/月（$2,434.80/年）+ 补充险演示 $2,400/年计。ACA 为规划级简化三档（MAGI 代理 ≤$85k 付 30%、≤$150k 付 65%、否则全额），非补贴精确计算。税务为平均税率 gross-up 简化估算，非报税级；WA 无州所得税。</p>
 </div>
 <div style="background:#16213e;border-radius:10px;padding:12px;margin-top:12px">
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🔀 场景对比演示（改什么最有用 · 均为虚构数字）</h3>
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0 0 8px">同一个家庭、同一笔现状，只改一个未来假设，看结论怎么变：退休年龄、支出、储蓄各拉一个杠杆，与基准并排比。达标年龄与期末余额的差值都写成文字，不只靠颜色。</p>
 <p id="f-scen-verdict" style="color:#cfe3ff;font-size:.85em;line-height:1.7;margin:0 0 8px">—</p>
 <div style="overflow-x:auto"><table class="fire-table"><thead><tr><th scope=col>指标</th><th scope=col>基准</th><th scope=col>提前 5 年退休</th><th scope=col>推迟 5 年退休</th><th scope=col>支出 −10%</th><th scope=col>支出 +10%</th><th scope=col>每年多存 20%</th></tr></thead><tbody id="f-scen-tbody"></tbody></table></div>
-<p style="color:#888;font-size:.72em;margin:6px 0 0">口径与上方快速模式完全一致：全程实际美元、Fisher 精确式实际回报、FI 目标 = 年支出 ÷ 所选 SWR、模拟求解 FI = 退休时资产恰好撑到预期寿命；中途任一年断粮 = 失败。改上方任何输入，本表即时重算。私人版支持自定义场景（两人各自退休年龄、二孩开关、卖出租房等）并排对比；本页只做固定杠杆演示，不保存任何输入。</p>
+<p style="color:#929292;font-size:.72em;margin:6px 0 0">口径与上方快速模式完全一致：全程实际美元、Fisher 精确式实际回报、FI 目标 = 年支出 ÷ 所选 SWR、模拟求解 FI = 退休时资产恰好撑到预期寿命；中途任一年断粮 = 失败。改上方任何输入，本表即时重算。私人版支持自定义场景（两人各自退休年龄、二孩开关、卖出租房等）并排对比；本页只做固定杠杆演示，不保存任何输入。</p>
 </div>
 <div style="background:#16213e;border-radius:10px;padding:12px;margin-top:12px">
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🎲 风险演示（Monte Carlo + 压力测试 · 均为虚构数字）</h3>
@@ -1215,7 +1215,7 @@ renderRecs();
 <button type="button" onclick="riskStress('long')" style="background:#24365e;color:#cfe3ff;border:1px solid #4ecdc4;border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;cursor:pointer">压力：长寿到 100 岁</button>
 </div>
 <p id="f-stress-out" style="color:#cfe3ff;font-size:.85em;line-height:1.8;margin:4px 0 0">点一个压力按钮，看这个计划在坏运气下还撑不撑得住。</p>
-<p style="color:#888;font-size:.72em;margin:6px 0 0">口径：Monte Carlo 回报逐年独立抽取（正态，均值 = Fisher 实际回报，σ 如上），每次试验与上方快速模式同一套逐年现金流；护栏规则 = 退休期某年年末余额较该年年初下跌超 20% 时，次年支出下调 10%（演示简化，私人版可调 Must/Like 与阈值），未触发年份恢复原支出。压力测试为确定性重演：大跌 = 退休头 5 年每年回报额外乘 (0.70)^(1/5)；高通胀 = 头 3 年实际回报改按 Fisher(名义回报, 6%)；长寿 = 模拟终点改 100 岁。简化模型，未建模回报自相关与税制变化；教育演示，非投资建议。</p>
+<p style="color:#929292;font-size:.72em;margin:6px 0 0">口径：Monte Carlo 回报逐年独立抽取（正态，均值 = Fisher 实际回报，σ 如上），每次试验与上方快速模式同一套逐年现金流；护栏规则 = 退休期某年年末余额较该年年初下跌超 20% 时，次年支出下调 10%（演示简化，私人版可调 Must/Like 与阈值），未触发年份恢复原支出。压力测试为确定性重演：大跌 = 退休头 5 年每年回报额外乘 (0.70)^(1/5)；高通胀 = 头 3 年实际回报改按 Fisher(名义回报, 6%)；长寿 = 模拟终点改 100 岁。简化模型，未建模回报自相关与税制变化；教育演示，非投资建议。</p>
 </div>
 <div style="background:#16213e;border-radius:10px;padding:12px;margin-top:12px">
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🧭 资产配置演示（推荐 + 备选并排 · 均为虚构数字）</h3>
@@ -1230,7 +1230,7 @@ renderRecs();
 <div style="overflow-x:auto"><table class="fire-table"><thead><tr><th scope=col>方案</th><th scope=col>股 / 债 / 现金</th><th scope=col>预期名义回报</th><th scope=col>实际回报（Fisher）</th><th scope=col>波动率 σ</th><th scope=col>预计达标</th><th scope=col>期末余额</th><th scope=col>MC 通过率（200 次）</th></tr></thead><tbody id="f-alloc-tbody"></tbody></table></div>
 <p id="f-alloc-glide" style="color:#cfe3ff;font-size:.82em;line-height:1.7;margin:8px 0 0"></p>
 <p style="color:#aaa;font-size:.78em;line-height:1.7;margin:6px 0 0">账户定位（asset location）演示原则：债券优先放 Traditional（利息按普通收入计税，放免税增长账户里浪费空间）；预期增长最高的资产优先 Roth（终身免税，涨得越多越划算）；税效高的宽基指数放 Taxable（长期资本利得税率低、还能做税损收割）；未来 2–3 年要用的桥接资金留现金/短债，别放在股票里赌。再平衡：任一大类偏离目标超过 ±5 个百分点才动手，用新增储蓄优先补低配的那一类，少卖出、少触发税。</p>
-<p style="color:#888;font-size:.72em;margin:6px 0 0">预期回报 building blocks（名义，演示简化中点）：股票 6.4%（美股/国际混合）、债券 4.8%、现金 3.0%；波动率：股票 17%、债券 6%、现金 1%，股债相关性按 0.2 估组合波动。参考来源：J.P. Morgan 2026 Long-Term Capital Market Assumptions（美股大盘 6.7%、60/40 组合 6.4%，marketsmedia.com 发布稿）与 Vanguard Capital Markets Model 展望（美股 2.8%–4.8%、美国以外股票 6.9%–8.9%、美国债券 4.3%–5.3%，经 Morningstar 2026 专家预测汇总转述）——各家分歧很大，这里只取简化中点做规划演示，不是收益保证。本模块为教育与规划用途，非个性化投资建议，不连接券商、不下单。</p>
+<p style="color:#929292;font-size:.72em;margin:6px 0 0">预期回报 building blocks（名义，演示简化中点）：股票 6.4%（美股/国际混合）、债券 4.8%、现金 3.0%；波动率：股票 17%、债券 6%、现金 1%，股债相关性按 0.2 估组合波动。参考来源：J.P. Morgan 2026 Long-Term Capital Market Assumptions（美股大盘 6.7%、60/40 组合 6.4%，marketsmedia.com 发布稿）与 Vanguard Capital Markets Model 展望（美股 2.8%–4.8%、美国以外股票 6.9%–8.9%、美国债券 4.3%–5.3%，经 Morningstar 2026 专家预测汇总转述）——各家分歧很大，这里只取简化中点做规划演示，不是收益保证。本模块为教育与规划用途，非个性化投资建议，不连接券商、不下单。</p>
 </div>
 <div style="background:#16213e;border-radius:10px;padding:12px;margin-top:12px">
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🛤️ 退休路径演示（怎么退 · 均为虚构数字）</h3>
@@ -1244,13 +1244,13 @@ renderRecs();
 <div id="f-path-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px"></div>
 <div id="f-path-timeline" style="margin-top:10px"></div>
 <div style="overflow-x:auto;margin-top:10px"><table class="fire-table"><thead><tr><th scope=col>指标</th><th scope=col>A 👥 双人同退</th><th scope=col>B 🚶 一人先退</th><th scope=col>C 🐢 双人降档</th><th scope=col>D 🌓 一人降档+一人全退</th><th scope=col>E 🏁 双人全职到底（基准）</th><th scope=col>F 🪜 分阶段</th></tr></thead><tbody id="f-path-tbody"></tbody></table></div>
-<p style="color:#888;font-size:.72em;margin:6px 0 0">口径：全程实际美元、Fisher 精确式；MC = 每选项 200 次固定种子 20261013、σ 沿用上方风险演示设置、中途断粮 = 失败；工作年成本 = 双人全职年合计 + 0.5×降档年合计（降档一年按半个全职年计价）；退休前医疗累计 = 从现在到两人全退前一年逐年累加（有全职在岗的年份按雇主医保输入值、无人全职的年份按 ACA 演示 $14,400/年 = ACA 全额保费输入 ×1.5 的两人补贴后简化值，降档带医保时该年改按雇主值）；桥接期 = 第一人全退到 67 岁（社保 FRA 演示领取龄）的年数。边际换算 = 相对 E 的通过率差 ÷ 全职年差。继续工作可能替换社保低收入年份、提高 PIA，仅作提示，不做 AIME 精算。私人版可调每人降档起止/比例/带医保并代入主推演；本页为固定结构演示，不保存任何输入。教育演示，非财务建议。</p>
+<p style="color:#929292;font-size:.72em;margin:6px 0 0">口径：全程实际美元、Fisher 精确式；MC = 每选项 200 次固定种子 20261013、σ 沿用上方风险演示设置、中途断粮 = 失败；工作年成本 = 双人全职年合计 + 0.5×降档年合计（降档一年按半个全职年计价）；退休前医疗累计 = 从现在到两人全退前一年逐年累加（有全职在岗的年份按雇主医保输入值、无人全职的年份按 ACA 演示 $14,400/年 = ACA 全额保费输入 ×1.5 的两人补贴后简化值，降档带医保时该年改按雇主值）；桥接期 = 第一人全退到 67 岁（社保 FRA 演示领取龄）的年数。边际换算 = 相对 E 的通过率差 ÷ 全职年差。继续工作可能替换社保低收入年份、提高 PIA，仅作提示，不做 AIME 精算。私人版可调每人降档起止/比例/带医保并代入主推演；本页为固定结构演示，不保存任何输入。教育演示，非财务建议。</p>
 </div>
 <svg id="f-chart" viewBox="0 0 600 220" style="width:100%;background:#16213e;border-radius:10px;margin-top:10px" role="img" aria-label="资产轨迹与 Coast 门槛双线图"></svg>
-<p style="color:#888;font-size:.75em;margin-top:6px">图：三条资产轨迹是情景带——基准（青）/ 保守（橙）/ 乐观（绿）；黄线 = Coast 门槛（随年龄逼近 Full FI）。资产线越过 Full FI 虚线即达标。</p>
+<p style="color:#929292;font-size:.75em;margin-top:6px">图：三条资产轨迹是情景带——基准（青）/ 保守（橙）/ 乐观（绿）；黄线 = Coast 门槛（随年龄逼近 Full FI）。资产线越过 Full FI 虚线即达标。</p>
 <details style="margin-top:12px"><summary style="color:#4ecdc4;font-size:.85em;cursor:pointer">📅 逐年现金流表（积累期投入 / 退休期取款，全程实际美元）</summary>
 <div style="overflow-x:auto"><table class="fire-table"><thead><tr><th scope=col>年龄</th><th scope=col>阶段</th><th scope=col>年初资产</th><th scope=col>投入 / 取款</th><th scope=col>投资增长</th><th scope=col>年末资产</th></tr></thead><tbody id="f-tbody"></tbody></table></div>
-<p style="color:#888;font-size:.72em;margin-top:6px">退休期某年资产不够付全年支出会整行标红并记为断粮：整个退休期中途任一年断粮，模拟结论即为失败，不只看期末余额。</p>
+<p style="color:#929292;font-size:.72em;margin-top:6px">退休期某年资产不够付全年支出会整行标红并记为断粮：整个退休期中途任一年断粮，模拟结论即为失败，不只看期末余额。</p>
 </details>
 <details style="margin-top:12px"><summary style="color:#4ecdc4;font-size:.85em;cursor:pointer">📐 口径速查与免责（每个指标怎么算）</summary>
 <div style="color:#9fb4d8;font-size:.78em;line-height:1.7;margin-top:6px">
@@ -1261,16 +1261,16 @@ renderRecs();
 <div>🧾 社保系数（FRA 67）：62 岁 0.70 / 65 岁 0.867 / 67 岁 1.00 / 70 岁 1.24（SSA 月扣减/延迟规则）</div>
 <div>🏥 医疗：65 岁前 ACA 分档估算、65 岁后 Medicare Part B + 补充险简化档；税 = 平均税率 gross-up 估算，非报税级</div>
 <div>🎲 Monte Carlo：固定种子可复现，成功 = 全程不断粮，不只看期末余额</div>
-<div style="color:#888;margin-top:4px">免责：本页全部为演示 persona 数据、浏览器本地计算、不保存不上传；本工具为教育演示用途，不是税务建议、不是投资建议，数字均为简化估算，请以专业意见与官方规则为准。</div>
+<div style="color:#929292;margin-top:4px">免责：本页全部为演示 persona 数据、浏览器本地计算、不保存不上传；本工具为教育演示用途，不是税务建议、不是投资建议，数字均为简化估算，请以专业意见与官方规则为准。</div>
 </div></details>
-<p style="color:#666;font-size:.72em;margin-top:10px;line-height:1.6">口径：实际回报 = (1+名义回报) ÷ (1+通胀) − 1（Fisher 精确式，不用减法近似）；Coast = FI 目标 ÷ (1+实际回报)^(退休年龄−当前年龄)；模拟求解 FI = 逐年取款模拟二分/年金等价求解：退休时资产按实际回报增长、每年末取走年支出，恰好撑到预期寿命不耗尽。图中三条资产线是情景带（保守=名义回报−1.5pp 且通胀+0.5pp / 基准 / 乐观=名义回报+1pp），不是 Monte Carlo 百分位带。本工具为教育演示，估算非报税级，不是税务或投资建议。</p>
+<p style="color:#8c8c8c;font-size:.72em;margin-top:10px;line-height:1.6">口径：实际回报 = (1+名义回报) ÷ (1+通胀) − 1（Fisher 精确式，不用减法近似）；Coast = FI 目标 ÷ (1+实际回报)^(退休年龄−当前年龄)；模拟求解 FI = 逐年取款模拟二分/年金等价求解：退休时资产按实际回报增长、每年末取走年支出，恰好撑到预期寿命不耗尽。图中三条资产线是情景带（保守=名义回报−1.5pp 且通胀+0.5pp / 基准 / 乐观=名义回报+1pp），不是 Monte Carlo 百分位带。本工具为教育演示，估算非报税级，不是税务或投资建议。</p>
 </div>
 </div>
 <div data-subpage="balance" class="subbx" style="background:#1a1a2e;border-radius:14px;padding:18px;margin-bottom:16px;border:1px solid #333">
 <h2 style="margin-bottom:12px;font-size:1.15em">📋 我的资产负债表（登录实测）</h2>
 <p id="fire-balance-lock" style="color:#aaa;font-size:.85em;line-height:1.6">🔒 登录后查看你的净资产构成完整报表与持仓集中度（数据存 Supabase 白名单，仅白名单邮箱可见）。未登录时本页不显示任何个人数字。</p>
-<div id="myHoldings" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">📊 持仓集中度（登录实测）</h3><div id="holdSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="holdList"></div><div id="holdAgg"></div><p id="holdMeta" style="font-size:0.75em;color:#888;margin-top:6px"></p></div>
-<div id="myNetWorth" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">🏠 净资产构成（登录实测）</h3><div id="nwSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="nwAssets"></div><div id="nwLiabs"></div><p id="nwMeta" style="font-size:0.75em;color:#888;margin-top:6px"></p></div>
+<div id="myHoldings" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">📊 持仓集中度（登录实测）</h3><div id="holdSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="holdList"></div><div id="holdAgg"></div><p id="holdMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
+<div id="myNetWorth" style="display:none;margin-top:16px;border-top:1px solid #333;padding-top:12px"><h3 style="color:#4ecdc4;font-size:1em;margin-bottom:2px">🏠 净资产构成（登录实测）</h3><div id="nwSummary" style="font-size:0.9em;color:#ccc;line-height:1.7;margin-bottom:8px"></div><div id="nwAssets"></div><div id="nwLiabs"></div><p id="nwMeta" style="font-size:0.75em;color:#929292;margin-top:6px"></p></div>
 </div>
 </div>
 <div class="tab-page" id="tp-house">
@@ -1492,7 +1492,7 @@ function bhSoldDetail(idx){
   +(d.school_note?'<div style="font-size:.85em;color:#9fb6d8;line-height:1.6;margin-top:4px">'+d.school_note+"</div>":"")
   +(d.take?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#ffd93d;font-weight:700;margin-bottom:4px">🧭 小美点评</div><div style="font-size:.9em;line-height:1.8">'+d.take+"</div></div>":"")
   +(d.rf?'<div style="background:#241418;border:1px solid #6e2f3a;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#ff9d9d;font-weight:700;margin-bottom:6px">⚠ 避雷尽调 · '+d.rf.lv+'（'+(d.rf.dt||"2026-10-25 查核")+'）</div>'+soldCauseChip(d)+(d.rf.items&&d.rf.items.length?d.rf.items.map(function(it){return '<div class="bh-rf-item"><span class="bh-rf-dot" style="background:'+(d.rf.lv==="实锤"?"#ff6b6b":d.rf.lv==="传闻"?"#ffd93d":"#4ecdc4")+'"></span><span><b style="font-size:.86em">'+it.f+'</b></span><div class="bh-rf-ev">'+it.e+(it.u?' <a href="'+it.u+'" target="_blank" rel="noopener" style="color:#7cc4ff">来源 ↗</a>':"")+"</div></div>"}).join(""):'<div style="font-size:.85em;color:#bbb">本轮未发现红旗条目。</div>')+"</div>":"")
-  +(d.bd?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:4px">🏗️ 建商与口碑</div><div style="font-size:.9em;line-height:1.8">'+(d.bd.n?("<b>"+d.bd.n+"</b>（"+d.bd.t+"）"):("建商未知（"+d.bd.t+"）"))+"</div>"+(typeof bhBdScale==="function"?bhBdScale(d.bd):"")+'<div style="font-size:.85em;color:#bbb;line-height:1.7;margin-top:4px">'+d.bd.note+"</div>"+(d.bd.src&&d.bd.src.length?'<div style="font-size:.75em;margin-top:5px;color:#777">来源：'+d.bd.src.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#7cc4ff">['+(i+1)+"]</a>"}).join(" ")+"</div>":"")+"</div>":"")
+  +(d.bd?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:4px">🏗️ 建商与口碑</div><div style="font-size:.9em;line-height:1.8">'+(d.bd.n?("<b>"+d.bd.n+"</b>（"+d.bd.t+"）"):("建商未知（"+d.bd.t+"）"))+"</div>"+(typeof bhBdScale==="function"?bhBdScale(d.bd):"")+'<div style="font-size:.85em;color:#bbb;line-height:1.7;margin-top:4px">'+d.bd.note+"</div>"+(d.bd.src&&d.bd.src.length?'<div style="font-size:.75em;margin-top:5px;color:#8c8c8c">来源：'+d.bd.src.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#7cc4ff">['+(i+1)+"]</a>"}).join(" ")+"</div>":"")+"</div>":"")
   +(d.note?'<div style="font-size:.86em;color:#bbb;line-height:1.7;margin-top:8px"><span class="bh-kv">备注</span> '+d.note+"</div>":"")
   +'<div style="margin-top:14px;text-align:right"><button onclick="bhClose()" style="background:#2b6cb0;color:#fff;border:1px solid #4a90d9;border-radius:8px;padding:7px 18px;cursor:pointer;font-family:inherit">关闭</button></div>';
  document.getElementById("bh-modal").innerHTML=html;
@@ -1646,7 +1646,7 @@ function bhSpark(h){
 .bh-gal-thumbs{display:flex;gap:6px;margin-top:6px;overflow-x:auto;padding-bottom:2px}
 .bh-gal-thumbs img{width:74px;height:52px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.75;flex:0 0 auto}
 .bh-gal-thumbs img:hover{opacity:1}
-.bh-gal-cap{color:#777;font-size:.72em;margin-top:5px}
+.bh-gal-cap{color:#8c8c8c;font-size:.72em;margin-top:5px}
 .bh-tag.rf-ok{background:#14351c;color:#8fd48f}
 .bh-tag.rf-mid{background:#5b3a08;color:#ffd93d}
 .bh-price{font-size:1.25em;font-weight:800;color:#fff}
@@ -1774,7 +1774,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 <span id="bh-count" role="status" aria-live="polite" style="color:#9fb6d8;font-size:.82em"></span>
 </div>
 <div id="bh-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px"></div>
-<p style="color:#888;font-size:.78em;line-height:1.6;margin-top:10px">房源数据截至 <span id="bh-list-asof">2026-11-26</span>，来自公开挂牌页（Redfin / Compass / RE/MAX / Homes.com 等）；编号与地图针一一对应。约看前请复核价格与在售状态。off-market 卡片（勾选 🏗️ 只看 off-market 可见）来自建商官网、MyBuildingPermit 公开许可记录与 Zillow / Redfin 房源页，部分条目学区与价格待核。</p>
+<p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:10px">房源数据截至 <span id="bh-list-asof">2026-11-26</span>，来自公开挂牌页（Redfin / Compass / RE/MAX / Homes.com 等）；编号与地图针一一对应。约看前请复核价格与在售状态。off-market 卡片（勾选 🏗️ 只看 off-market 可见）来自建商官网、MyBuildingPermit 公开许可记录与 Zillow / Redfin 房源页，部分条目学区与价格待核。</p>
 </div>
 </div>
 <div class="bh-modal-bg" id="bh-modal-bg" onclick="if(event.target===this)bhClose()">
@@ -2170,10 +2170,10 @@ function bhDetail(n){
  +(h.note?'<div style="font-size:.86em;color:#bbb;line-height:1.7;margin-top:8px"><span class="bh-kv">备注</span> '+h.note+"</div>":"")
  +'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#ffd93d;font-weight:700;margin-bottom:4px">🧭 小美点评</div><div style="font-size:.9em;line-height:1.8">'+h.take+'</div></div>'
  +(h.rf?'<div style="background:#241418;border:1px solid #6e2f3a;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#ff9d9d;font-weight:700;margin-bottom:6px">⚠ 避雷尽调 · '+h.rf.lv+'（'+(h.rf.dt||'2026-10-25 查核')+'）</div>'+bhCauseChip(h)+(h.rf.vd?'<div style="font-size:.88em;margin-bottom:2px;line-height:1.6"><b>裁决：</b>'+h.rf.vd+"</div>":"")+(h.rf.items.length?h.rf.items.map(function(it){return '<div class="bh-rf-item"><span class="bh-rf-dot" style="background:'+(h.rf.lv==="实锤"?"#ff6b6b":h.rf.lv==="传闻"?"#ffd93d":"#4ecdc4")+'"></span><span><b style="font-size:.86em">'+it.f+'</b></span><div class="bh-rf-ev">'+it.e+(it.u?' <a href="'+it.u+'" target="_blank" rel="noopener" style="color:#7cc4ff" onclick="event.stopPropagation()">来源 ↗</a>':"")+"</div></div>"}).join(""):'<div style="font-size:.85em;color:#bbb">'+(h.rf.lv==="未查"?'避雷尚未查核，无红旗条目可列。':'本轮未发现红旗条目。')+'</div>')+"</div>":"")
-+(h.bd?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:4px">🏗️ 建商与口碑</div><div style="font-size:.9em;line-height:1.8">'+(h.bd.n?("<b>"+h.bd.n+"</b>（"+h.bd.t+"）"):("建商未知（"+h.bd.t+"）"))+"</div>"+bhBdScale(h.bd)+'<div style="font-size:.85em;color:#bbb;line-height:1.7;margin-top:4px">'+h.bd.note+'</div>'+(h.bd.src&&h.bd.src.length?'<div style="font-size:.75em;margin-top:5px;color:#777">来源：'+h.bd.src.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#7cc4ff">['+(i+1)+"]</a>"}).join(" ")+"</div>":"")+"</div>":"")
++(h.bd?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:4px">🏗️ 建商与口碑</div><div style="font-size:.9em;line-height:1.8">'+(h.bd.n?("<b>"+h.bd.n+"</b>（"+h.bd.t+"）"):("建商未知（"+h.bd.t+"）"))+"</div>"+bhBdScale(h.bd)+'<div style="font-size:.85em;color:#bbb;line-height:1.7;margin-top:4px">'+h.bd.note+'</div>'+(h.bd.src&&h.bd.src.length?'<div style="font-size:.75em;margin-top:5px;color:#8c8c8c">来源：'+h.bd.src.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#7cc4ff">['+(i+1)+"]</a>"}).join(" ")+"</div>":"")+"</div>":"")
 +(h.approx?'<p style="color:#f0b35e;font-size:.8em;margin-top:8px">📍 地图位置为社区示意点，非精确门牌位置。</p>':"")
  +'<div style="margin-top:14px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff">'+bhRfLabel(h)+'</a></div>'
- +'<p style="color:#777;font-size:.75em;margin-top:10px">数据截至 '+(typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf?BH_TRACK.asOf:"2026-10-27")+'，约看前请复核价格与在售状态。</p>';
+ +'<p style="color:#8c8c8c;font-size:.75em;margin-top:10px">数据截至 '+(typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf?BH_TRACK.asOf:"2026-10-27")+'，约看前请复核价格与在售状态。</p>';
  document.getElementById("bh-modal").innerHTML=html;
  document.getElementById("bh-modal-bg").style.display="flex";window._bhModalScrollY=window.scrollY||0;document.body.style.overflow="hidden";
 }
@@ -2403,11 +2403,11 @@ bhRender();
 <tr><td>$250–350 万</td><td>62</td><td>$2,998,000</td><td style="text-align:left">全表最大一档（62 套，近半数）；最佳链 6 套中有 1 套在本档（#24）</td></tr>
 <tr><td>$350 万以上</td><td>39</td><td>$4,450,000</td><td style="text-align:left">98004 邮编区 30 套居多；含 Medina 高价段 3 套</td></tr>
 </table></div>
-<p style="color:#888;font-size:.78em;line-height:1.6;margin-top:8px">每日持续监控中：只报过筛的新房源、已见房源降价 ≥3% 或 ≥$5 万与状态变化；对口 Somerset 的新房源置顶单独报。</p>
+<p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:8px">每日持续监控中：只报过筛的新房源、已见房源降价 ≥3% 或 ≥$5 万与状态变化；对口 Somerset 的新房源置顶单独报。</p>
 </div>
 <div class="section" data-subpage="school">
 <h2>⭐ 重点房源（公开挂牌信息）</h2>
-<p style="color:#888;font-size:.78em;line-height:1.6;margin-bottom:10px">按台账最新裁决选出（2026-12-10）：本批暂无 ⭐、最佳链 6 套全列；完整 134 套见看房页，逐套避雷与建商在详情里。</p>
+<p style="color:#929292;font-size:.78em;line-height:1.6;margin-bottom:10px">按台账最新裁决选出（2026-12-10）：本批暂无 ⭐、最佳链 6 套全列；完整 134 套见看房页，逐套避雷与建商在详情里。</p>
 <div class="acct-grid">
 <div class="acct-box"><span class="an">4825 134th Pl SE, Bellevue</span> <b>$2,690,000</b> <span style="color:#ffd93d">最佳链 · 通达 97</span><br>5 卧 / 3.5 卫 ｜ 4,010 sqft ｜ 地块 13,504 sqft ｜ 1981 年建<br><div class="bh-chain"><div class="bh-node"><div class="st">小学</div><div class="nm">Somerset Elementary</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">中学</div><div class="nm">Tyee</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">高中</div><div class="nm">Newport High</div></div></div><div style="font-size:.85em;color:#9fb6d8">全表仅 6 套小学→初中→高中三级全直升 Top 3 之一（另五套 #32、#33、#122、#136、#141）；单价比同档低约两成</div>裁决：可关注·待查因——$30 万翻新在市许可系统查无记录、FEMA/滑坡逐址未核实；下 offer 前验房（边坡/排水）+ 调许可档案。<br><a href="https://www.redfin.com/WA/Bellevue/4825-134th-Pl-SE-98006/home/238747" target="_blank" rel="noopener">Redfin 挂牌页 ↗</a></div>
 <div class="acct-box"><span class="an">4331 136th Pl SE, Bellevue</span> <b>$2,300,000</b> <span style="color:#ffd93d">最佳链 · 通达 97</span><br>4 卧 / 3.5 卫 ｜ 3,200 sqft ｜ 地块 9,900 sqft ｜ 1960 年建<br><div class="bh-chain"><div class="bh-node"><div class="st">小学</div><div class="nm">Somerset Elementary</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">中学</div><div class="nm">Tyee</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">高中</div><div class="nm">Newport High</div></div></div><div style="font-size:.85em;color:#9fb6d8">全表第二套三级全直升 Top 3 最佳链；累计降价 $50 万（$280 万 → $230 万），湖景+城景+山景</div>裁决：可关注·待查因——1960 年老房的下水道/油罐/边坡等关键项未核实（cause=unknown）；下 offer 前四件套：验房 + sewer scope + 油罐除役证明 + 边坡/排水评估。<br><a href="https://moderntrendsrealty.com/property/2537118/" target="_blank" rel="noopener">房源原页 ↗</a></div>
@@ -2417,7 +2417,7 @@ bhRender();
 <div class="acct-box"><span class="an">14115 SE 45th St, Bellevue</span> <b>$1,790,000</b> <span style="color:#ffd93d">最佳链 · 通达 97</span><br>4 卧 / 3 卫 ｜ 2,260 sqft ｜ 地块 9,448 sqft ｜ 1967 年建<br><div class="bh-chain"><div class="bh-node"><div class="st">小学</div><div class="nm">Somerset Elementary</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">中学</div><div class="nm">Tyee</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">高中</div><div class="nm">Newport High</div></div></div><div style="font-size:.85em;color:#9fb6d8">全表第七套三级全直升 Top 3 最佳链；2026-11-24 新入账，入场券价 $1,790,000</div>裁决：可关注·待查因——卫数口径冲突待核（Zillow 表头 3 卫 vs 挂牌描述 2.5-bath）、无制冷、1967 年 tri-level 仅 2,260 尺；刚降 $7 万，适合当学区入场券、不适合当升级房。<br><a href="https://www.zillow.com/homedetails/14115-SE-45th-St-Bellevue-WA-98006/49062887_zpid/" target="_blank" rel="noopener">Zillow 挂牌页 ↗</a></div> 
 
 </div>
-<p style="color:#888;font-size:.78em;line-height:1.6;margin-top:8px">此前本区展示的 11030 SE 60th Ln、10710 SE 16th St、2042 77th Ave NE 三套台账裁决均为「可关注·待查因」（分别卡在未成交原因未披露、客房许可未核、累计挂牌 241 天原因未查清），已移回看房页完整列表，不再在本区作重点展示。12156 SE 15th St 于 2026-11-25 以 $1,800,000 售出，已从本区撤下（见已售档案）。11030 SE 60th Ln 于 2026-12-02 转 Pending（仍在看房页完整列表中标 Pending）。2325 88th Ave NE 于 2026-12-09 转 Pending（原本批唯一 ⭐，已从本区撤下，仍在看房页完整列表中标 Pending）。5753 152nd Ave SE 已确认下架（Off market），不再是谈判目标，已从本区撤下。</p>
+<p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:8px">此前本区展示的 11030 SE 60th Ln、10710 SE 16th St、2042 77th Ave NE 三套台账裁决均为「可关注·待查因」（分别卡在未成交原因未披露、客房许可未核、累计挂牌 241 天原因未查清），已移回看房页完整列表，不再在本区作重点展示。12156 SE 15th St 于 2026-11-25 以 $1,800,000 售出，已从本区撤下（见已售档案）。11030 SE 60th Ln 于 2026-12-02 转 Pending（仍在看房页完整列表中标 Pending）。2325 88th Ave NE 于 2026-12-09 转 Pending（原本批唯一 ⭐，已从本区撤下，仍在看房页完整列表中标 Pending）。5753 152nd Ave SE 已确认下架（Off market），不再是谈判目标，已从本区撤下。</p>
 </div>
 <div class="section" data-subpage="school">
 <h2>🏆 顶级学校 Top 3（对口入学口径 · 2026-10-25 定版）</h2>
@@ -2513,7 +2513,7 @@ bhRender();
 <div id="st-cards"></div>
 </div>
 <div id="st-advice" style="display:none"></div>
-<p id="st-status" style="color:#888;font-size:.78em;line-height:1.6"></p>
+<p id="st-status" style="color:#929292;font-size:.78em;line-height:1.6"></p>
 </div>
 </div>
 </div>
@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-16 05:03 UTC';
+var BUILD_TS='2026-12-16 06:04 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3166,7 +3166,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       else if (face >= f.fee) { verdict = "本期面值全用上可覆盖年费，缺口在还没花 / 待入账的部分"; vColor = "#ffd93d"; }
       else { verdict = "仅按本期 credit 面值还差 " + money(f.fee - face) + "，其余价值在积分 / 免房券 / 会籍（见备注）"; vColor = "#ffb26b"; }
       function seg(v, color){ return v > 0 ? "<i style=\"width:" + Math.round(v / scale * 100) + "%;background:" + color + "\"></i>" : ""; }
-      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(f.name) + "</b> <span style='color:#888'>年费 " + money(f.fee) + "</span>"
+      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(f.name) + "</b> <span style='color:#929292'>年费 " + money(f.fee) + "</span>"
         + "<div class='fee-bar'>" + seg(got, "#4ecdc4") + seg(pend, "#5b8def") + seg(todo, "#ffd93d") + seg(unk, "#666") + "</div>"
         + "<div class='sub-note' style='color:" + vColor + "'>" + verdict + "</div>"
         + (f.note ? "<div class='sub-note'>" + esc(f.note) + "</div>" : "")
@@ -3200,7 +3200,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       return "<div class='hold-row'><div class='hold-main'><b>" + esc(r.ticker) + "</b> <span style='color:#aaa'>" + esc(r.name) + "</span>"
         + "<div class='hold-bar'><i style=\"width:" + w + "%\"></i></div>"
         + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "")
-        + "</div><div class='hold-nums'><b>" + money(v) + "</b><br>" + p.toFixed(2) + "%" + (r.shares ? "<br><span style='color:#888'>" + esc(r.shares) + "</span>" : "") + "</div></div>";
+        + "</div><div class='hold-nums'><b>" + money(v) + "</b><br>" + p.toFixed(2) + "%" + (r.shares ? "<br><span style='color:#929292'>" + esc(r.shares) + "</span>" : "") + "</div></div>";
     }).join("");
     $("holdAgg").innerHTML = aggs.length ? "<div style='color:#4ecdc4;font-weight:bold;font-size:0.9em;margin:10px 0 6px'>关键聚合（与上表重叠计，不另加总）</div>" + aggs.map(function(r){
       var v = Number(r.value), p = total ? v / total * 100 : 0;
@@ -3232,10 +3232,10 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     $("rotList").innerHTML = cards.map(function(r){
       var cap = Number(r.cap || 1500);
       if (!r.connected) {
-        return "<div class='rot-row'><div class='rot-main'><b>" + esc(r.card_name) + "</b> <span style='color:#888'>··" + esc(r.mask || "") + "</span><div class='sub-note'>额度 " + money(cap) + "/季 · 类别：" + esc(r.cats_text || "") + "</div>" + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "") + "</div><div class='rot-nums'><span style='color:#ffb26b'>未连接</span><br>用量未知</div></div>";
+        return "<div class='rot-row'><div class='rot-main'><b>" + esc(r.card_name) + "</b> <span style='color:#929292'>··" + esc(r.mask || "") + "</span><div class='sub-note'>额度 " + money(cap) + "/季 · 类别：" + esc(r.cats_text || "") + "</div>" + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "") + "</div><div class='rot-nums'><span style='color:#ffb26b'>未连接</span><br>用量未知</div></div>";
       }
       var used = Number(r.used || 0), pct = cap ? Math.min(100, used / cap * 100) : 0;
-      return "<div class='rot-row'><div class='rot-main'><b>" + esc(r.card_name) + "</b> <span style='color:#888'>··" + esc(r.mask || "") + "</span>"
+      return "<div class='rot-row'><div class='rot-main'><b>" + esc(r.card_name) + "</b> <span style='color:#929292'>··" + esc(r.mask || "") + "</span>"
         + "<div class='rot-bar'><i style=\"width:" + Math.max(used > 0 ? 1 : 0, Math.round(pct)) + "%\"></i></div>"
         + "<div class='sub-note'>类别：" + esc(r.cats_text || "") + "</div>"
         + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "")
@@ -3296,7 +3296,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     if (subMoreSummary) subMoreSummary.textContent = "已停扣 " + nStopped + " 项 / 待留意 " + nWatch + " 项" + (watchAnnual > 0 ? "（待留意年化毛额 " + money(watchAnnual / 100) + "）" : "");
     $("subList").innerHTML = act.map(function(r){
       return "<div class='sub-row'><div class='sub-main'><b>" + esc(r.name) + "</b>"
-        + (r.account_text ? " <span style='color:#888'>· " + esc(r.account_text) + "</span>" : "")
+        + (r.account_text ? " <span style='color:#929292'>· " + esc(r.account_text) + "</span>" : "")
         + (r.next_charge ? "<div class='sub-note'>⏰ " + esc(r.next_charge) + "</div>" : "")
         + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "")
         + "</div><div class='sub-amt'>" + esc(r.amount_text || "") + (r.cycle ? "<span class='sub-cycle'>" + esc(r.cycle) + "</span>" : "") + "</div></div>";
@@ -3306,7 +3306,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     }).join("") : "";
     $("subMoreList").innerHTML = rest.map(function(r){
       var tag = r.category === "stopped" ? "<span style='color:#8a8f98'>已停扣</span>" : "<span style='color:#ffb26b'>待留意</span>";
-      return "<div class='sub-row'><div class='sub-main'>" + tag + " <b>" + esc(r.name) + "</b>" + (r.amount_text ? " <span style='color:#888'>· " + esc(r.amount_text) + "</span>" : "") + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "") + "</div>"
+      return "<div class='sub-row'><div class='sub-main'>" + tag + " <b>" + esc(r.name) + "</b>" + (r.amount_text ? " <span style='color:#929292'>· " + esc(r.amount_text) + "</span>" : "") + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "") + "</div>"
         + (r.category === "watch" && Number(r.annual_cents || 0) > 0 ? "<div class='sub-amt'>年化毛额 " + money(Number(r.annual_cents) / 100) + "</div>" : "")
         + "</div>";
     }).join("");
@@ -3511,7 +3511,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       parts.push("还没花 <b style=\"color:#ffd93d\">" + fmtM(todoRem) + "</b>");
       if (urgentRem > 0) parts.push("<b style=\"color:#ff8080\">" + fmtM(urgentRem) + " 在 30 天内到期</b>");
       if (pendRem > 0) parts.push("待入账/待兑现 " + fmtM(pendRem));
-      var html = "<div class=\"cdash-sum\">💰 我的待办：" + parts.join(" · ") + (latest ? "<span style=\"color:#888;font-size:0.8em\">（数据更新于 " + fmtDateLocal(latest) + "）</span>" : "") + "</div>";
+      var html = "<div class=\"cdash-sum\">💰 我的待办：" + parts.join(" · ") + (latest ? "<span style=\"color:#929292;font-size:0.8em\">（数据更新于 " + fmtDateLocal(latest) + "）</span>" : "") + "</div>";
       var cardRem = {};
       items.forEach(function(it){
         if (it.state === "done") return;
@@ -4965,7 +4965,7 @@ function mfvProgBar(name, plain, target, inv, crossYear, baseYear){
   var h = "<div style='margin:10px 0'><div style='display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px'><span><b>" + mfEsc(name) + "</b> <span style='color:#aaa;font-size:.85em'>" + mfEsc(plain) + "</span></span>"
     + "<span style='color:#cfe3ff'>" + (done ? "✅ 已达标" : "还差 <b>" + mf$(gap) + "</b>") + " · " + (crossYear == null ? "推演期内未达" : crossYear <= baseYear ? "现在已达标" : "预计 <b>" + crossYear + " 年</b>达标") + "</span></div>"
     + "<div style='height:14px;background:#26314f;border-radius:7px;overflow:hidden;margin-top:4px'><div style='height:100%;width:" + w.toFixed(1) + "%;background:" + (done ? "#43d17c" : "#4ecdc4") + "'></div></div>"
-    + "<div style='font-size:.8em;color:#888;margin-top:2px'>现在 " + mf$(inv) + " / 目标 " + mf$(target) + "（" + pct.toFixed(0) + "%）</div></div>";
+    + "<div style='font-size:.8em;color:#929292;margin-top:2px'>现在 " + mf$(inv) + " / 目标 " + mf$(target) + "（" + pct.toFixed(0) + "%）</div></div>";
   return h;
 }
 
@@ -5020,7 +5020,7 @@ function mfRenderResults(){
   h += mfvProgBar("有厚垫子 · 本页主推", "本金基本不动、只花增值：碰上大跌、活到 100 岁、想给孩子留钱，都还有余地（取钱规矩：每年最多取 3.5%）", t35, inv, x35, baseYear);
   if (x40 != null && x35 != null && x35 > x40)
     h += "<p style='color:#cfe3ff;line-height:1.65;margin:10px 0 2px'>从「够用」升到「有厚垫子」，差的是 <b>" + mf$(Math.max(0, t35 - t40)) + "</b>、约多工作 <b>" + (x35 - x40) + " 年</b>——买的是退休后 50 多年的抗风险余量。</p>";
-  h += "<p style='color:#888;font-size:.82em;line-height:1.6'>达标年怎么来的：按现在的攒钱轨迹逐年推演（工资结余存入账户、投资按实际回报 " + mfPct(eff.real, 2) + " 增长——实际回报 = 扣掉通胀后真正多出来的购买力），账户余额第一次达到该目标的年份。缺口（保守口径）= " + mf$(Math.max(0, t35 - inv)) + "；按现在的速度不用额外多存，" + (x35 ? x35 + " 年" : "推演期内") + "自动补齐。</p>";
+  h += "<p style='color:#929292;font-size:.82em;line-height:1.6'>达标年怎么来的：按现在的攒钱轨迹逐年推演（工资结余存入账户、投资按实际回报 " + mfPct(eff.real, 2) + " 增长——实际回报 = 扣掉通胀后真正多出来的购买力），账户余额第一次达到该目标的年份。缺口（保守口径）= " + mf$(Math.max(0, t35 - inv)) + "；按现在的速度不用额外多存，" + (x35 ? x35 + " 年" : "推演期内") + "自动补齐。</p>";
 
   /* ---------- ②.5 你们的钱现在花在哪（支出构成，实测分类，数据在 state 里） ---------- */
   if (st.household.spendingBreakdown && st.household.spendingBreakdown.length){
@@ -5030,7 +5030,7 @@ function mfRenderResults(){
     h += "<p style='color:#aaa;font-size:.88em;line-height:1.65;margin:2px 0 6px'>上面达标线用的年支出 " + mf$(spend) + "（必要 " + mf$(eff.spendMust) + " + 享受 " + mf$(eff.spendLike) + "）不是拍脑袋估的——它就是按你们最近 12 个月的真实银行流水拆出来的，大头长这样：</p>";
     h += mfvSpendRows(st);
     h += "<p style='color:#cfe3ff;line-height:1.7;margin:8px 0 2px'>划重点：<b>FIRE 的目标额就是按这套真实花法算的</b>——旅行、大额购物都在里面。孩子和房贷没混在这张图里，引擎给它们单独记账（孩子按年龄曲线一年一年算，两笔房贷按月供扣到 " + (loanLastA || "还清") + " 年还清），算『够不够』时一样都没落下。所以『攒够』指的是退休后<b>照样能维持现在这个花法</b>，不是让你过苦日子。</p>";
-    if (st.household.spendingBreakdownSource) h += "<p style='color:#888;font-size:.8em;line-height:1.6'>口径：" + mfEsc(st.household.spendingBreakdownSource) + "</p>";
+    if (st.household.spendingBreakdownSource) h += "<p style='color:#929292;font-size:.8em;line-height:1.6'>口径：" + mfEsc(st.household.spendingBreakdownSource) + "</p>";
   }
 
   /* ---------- ③ 被动收入从哪来（学 ProjectionLab：来源构成随阶段变化） ---------- */
@@ -5136,7 +5136,7 @@ function mfRenderResults(){
         + "<div style='position:relative;height:120px'><div style='position:absolute;left:1px;right:1px;bottom:0;display:flex;flex-direction:column-reverse'>";
       segs.forEach(function(sg){ if (sg.v > 0) col += "<div style='height:" + Math.max(1, sg.v / maxV * 118).toFixed(1) + "px;background:" + sg.c + "'></div>"; });
       col += "</div><div style='position:absolute;left:50%;transform:translate(-50%,50%);bottom:" + (out / maxV * 100).toFixed(1) + "%;width:7px;height:7px;border-radius:50%;background:#ff8a80;border:1px solid #0e1526'></div></div>"
-        + "<div style='font-size:.6em;color:#888;text-align:center;margin-top:3px'>" + String(y.year).slice(2) + "</div></div>";
+        + "<div style='font-size:.6em;color:#929292;text-align:center;margin-top:3px'>" + String(y.year).slice(2) + "</div></div>";
       h += col;
     });
     h += "</div></div>";
@@ -5378,7 +5378,7 @@ function mfLegacyResultsHTML(){
       + "<tr><td>退休税（gross-up 迭代）</td><td>-" + mf$(pr.tax) + "</td></tr>"
       + "<tr><td>贷款还款</td><td>-" + mf$(pr.loanPay) + "</td></tr>"
       + "<tr><td><b>投资组合取款</b>（现金 " + mf$(pr.wd.cash) + " / 应税 " + mf$(pr.wd.taxable) + " / 传统 " + mf$(pr.wd.traditional) + " / Roth " + mf$(pr.wd.roth) + " / HSA " + mf$(pr.wd.hsa) + "）</td><td><b>" + mf$(pr.wdTotal) + "</b></td></tr>"
-      + "</table></div><p style='color:#888;font-size:.8em'>取款严格按 现金→应税→传统→Roth→HSA 顺序；传统账户取款按退休平均税率 gross-up，社保按 85% 计入应税代理。</p></details>";
+      + "</table></div><p style='color:#929292;font-size:.8em'>取款严格按 现金→应税→传统→Roth→HSA 顺序；传统账户取款按退休平均税率 gross-up，社保按 85% 计入应税代理。</p></details>";
   }
   /* 桥接期 */
   if (bridgeRows.length){
@@ -5386,7 +5386,7 @@ function mfLegacyResultsHTML(){
     h += "<details style='margin-top:10px'><summary style='cursor:pointer;color:#ffd93d'>🌉 桥接期（" + bridgeRows.length + " 年，组合总输血 " + mf$(gapSum) + "）</summary>"
       + "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>年份</th><th scope=col>社保</th><th scope=col>租金</th><th scope=col>兼职</th><th scope=col>组合取款（缺口）</th></tr>"
       + bridgeRows.map(function(r){ return "<tr><td>" + r.year + "</td><td>" + mf$(r.ss) + "</td><td>" + mf$(r.rentNet) + "</td><td>" + mf$(r.partTime) + "</td><td>" + mf$(r.wdTotal) + "</td></tr>"; }).join("")
-      + "</table></div><p style='color:#888;font-size:.8em'>桥接期 = 有人已退休、双人尚未都领社保的年份；缺口由投资组合按取款顺序补。退休前医疗累计 " + mf$(healthPre) + "。</p></details>";
+      + "</table></div><p style='color:#929292;font-size:.8em'>桥接期 = 有人已退休、双人尚未都领社保的年份；缺口由投资组合按取款顺序补。退休前医疗累计 " + mf$(healthPre) + "。</p></details>";
   }
   /* 逐年表 */
   h += "<details style='margin-top:10px'><summary style='cursor:pointer;color:#ffd93d'>📅 逐年现金流（" + main.rows.length + " 年，含分类取款与断粮标记）</summary>"
@@ -5394,7 +5394,7 @@ function mfLegacyResultsHTML(){
     + main.rows.map(function(r){
         return "<tr" + (r.failed ? " style='background:#4a1420'" : "") + "><td>" + r.year + (r.failed ? " 💀" : "") + "</td><td>" + r.ages.join("/") + "</td><td>" + r.phase + "</td><td>" + mf$(r.start) + "</td><td>" + mf$(r.growth) + "</td><td>" + mf$(r.income) + "</td><td>" + mf$(r.ss) + "</td><td>" + mf$(r.rentNet) + "</td><td>" + mf$(r.partTime) + "</td><td>" + mf$(r.spend) + "</td><td>" + mf$(r.child) + "</td><td>" + mf$(r.loanPay) + "</td><td>" + mf$(r.health) + "</td><td>" + mf$(r.tax) + "</td><td>" + mf$(r.wd.cash) + "</td><td>" + mf$(r.wd.taxable) + "</td><td>" + mf$(r.wd.traditional) + "</td><td>" + mf$(r.wd.roth) + "</td><td>" + mf$(r.wd.hsa) + "</td><td>" + mf$(r.deposit) + "</td><td>" + mf$(r.end) + "</td></tr>";
       }).join("")
-    + "</tbody></table></div><p style='color:#888;font-size:.8em'>💀 = 该年取款需求超过组合余额（断粮），推演在此终止。金额均为今天美元（实际购买力）。</p></details>";
+    + "</tbody></table></div><p style='color:#929292;font-size:.8em'>💀 = 该年取款需求超过组合余额（断粮），推演在此终止。金额均为今天美元（实际购买力）。</p></details>";
 
   /* 场景对比 */
   if (st.scenarios.length > 1){
@@ -5434,7 +5434,7 @@ function mfRunMC(){
         var mcg = mcRun(eff, { seed: p.seed, runs: p.runs, sigmaBps: p.sigmaBps, dist: p.dist, streamMode: "shared", guardrail: true });
         h += "<p style='line-height:1.7'>🛡️ 护栏开启（回撤超 " + mfPct(MF.state.assumptions.guardrailTriggerBps / 10000) + " 砍享受支出 " + mfPct(MF.state.assumptions.guardrailCutBps / 10000) + "）：通过率 <b>" + (mcg.passRate * 100).toFixed(1) + "%</b>（" + ((mcg.passRate - mc.passRate) * 100 >= 0 ? "+" : "") + ((mcg.passRate - mc.passRate) * 100).toFixed(1) + " pp），P50 " + mf$(mcg.p50) + "。</p>";
       }
-      h += "<p style='color:#888;font-size:.8em'>分布：" + (p.dist === "lognormal" ? "对数正态" : "正态") + "，σ=" + (p.sigmaBps / 100).toFixed(1) + "%，种子 " + p.seed + "（同种子可复现）。断粮 = 失败，不看期末。</p>";
+      h += "<p style='color:#929292;font-size:.8em'>分布：" + (p.dist === "lognormal" ? "对数正态" : "正态") + "，σ=" + (p.sigmaBps / 100).toFixed(1) + "%，种子 " + p.seed + "（同种子可复现）。断粮 = 失败，不看期末。</p>";
       out.innerHTML = h;
       mfRenderResults();
     } catch (e){ out.innerHTML = "<span style='color:#f88'>MC 出错：" + mfEsc(e.message) + "</span>"; }
@@ -5588,9 +5588,9 @@ function mfRunPaths(){
       MF.paths = rows;
       out.innerHTML = "<div style='overflow-x:auto'><table class='mf-tb'><tr><th scope=col>路径</th><th scope=col>全退年龄（长者）</th><th scope=col>模拟 FI</th><th scope=col>MC 通过率（100 次）</th><th scope=col>期末余额</th><th scope=col>工作年成本</th><th scope=col>桥接期</th><th scope=col>退休前医疗</th><th scope=col>风险标签</th></tr>"
         + rows.map(function(r){
-            return "<tr" + (r.key === bestKey ? " style='background:#1d2b1d'" : "") + "><td><b>" + mfEsc(r.def.name) + "</b>" + (r.key === bestKey ? " ⭐推荐" : "") + "<br><span style='color:#888;font-size:.85em'>" + mfEsc(r.def.desc) + "</span></td><td>" + (r.fullRetAge != null ? r.fullRetAge + " 岁" : "—") + "</td><td>" + mf$(r.fi) + "</td><td>" + (r.mc.passRate * 100).toFixed(1) + "%</td><td>" + (r.failed ? "❌ " + r.failYear + " 年断粮" : mf$(r.end)) + "</td><td>" + r.cost.toFixed(1) + " 年</td><td>" + r.bridge + " 年</td><td>" + mf$(r.healthPre) + "</td><td>" + r.tag + "</td></tr>";
+            return "<tr" + (r.key === bestKey ? " style='background:#1d2b1d'" : "") + "><td><b>" + mfEsc(r.def.name) + "</b>" + (r.key === bestKey ? " ⭐推荐" : "") + "<br><span style='color:#929292;font-size:.85em'>" + mfEsc(r.def.desc) + "</span></td><td>" + (r.fullRetAge != null ? r.fullRetAge + " 岁" : "—") + "</td><td>" + mf$(r.fi) + "</td><td>" + (r.mc.passRate * 100).toFixed(1) + "%</td><td>" + (r.failed ? "❌ " + r.failYear + " 年断粮" : mf$(r.end)) + "</td><td>" + r.cost.toFixed(1) + " 年</td><td>" + r.bridge + " 年</td><td>" + mf$(r.healthPre) + "</td><td>" + r.tag + "</td></tr>";
           }).join("") + "</table></div>"
-        + "<p style='color:#888;font-size:.8em'>推荐口径 = 假设里的路径优先级（当前：" + mfEsc(prio) + "）。边际读法：与基准 B 比，每多干 1 个全职年换多少通过率，直接看两行差值。</p>";
+        + "<p style='color:#929292;font-size:.8em'>推荐口径 = 假设里的路径优先级（当前：" + mfEsc(prio) + "）。边际读法：与基准 B 比，每多干 1 个全职年换多少通过率，直接看两行差值。</p>";
     } catch (e){ out.innerHTML = "<span style='color:#f88'>路径计算出错：" + mfEsc(e.message) + "</span>"; }
   }, 30);
 }
@@ -5603,15 +5603,15 @@ function mfRenderAll(){
   if (st.household.isExample){
     h += "<div style='background:#3a2f10;border:1px solid #d4a017;border-radius:8px;padding:10px 12px;line-height:1.7'>⚠️ <b>当前是示例数据</b>（虚构 persona）。在下方「编辑我的数字」里填入真实数字，点「保存到云端」即替换；确认填好后点 <button data-act='markreal' style='margin-left:6px'>标记为真实数据</button> 去掉这个提示。</div>";
   }
-  h += "<p style='color:#888;font-size:.85em'><span id='mf-updated'>" + (MF.updatedAt ? "数据更新于 " + new Date(MF.updatedAt).toLocaleString("zh-CN") : "") + "</span> · 数据存 Supabase（仅白名单邮箱可读） · 全程今天美元（实际购买力）</p>";
+  h += "<p style='color:#929292;font-size:.85em'><span id='mf-updated'>" + (MF.updatedAt ? "数据更新于 " + new Date(MF.updatedAt).toLocaleString("zh-CN") : "") + "</span> · 数据存 Supabase（仅白名单邮箱可读） · 全程今天美元（实际购买力）</p>";
   h += "<div style='margin:8px 0'><button data-act='save' title='把你在下方改的数字存到云端数据库；不点这个按钮，改动只停留在当前页面，刷新就没了' style='padding:8px 18px;font-weight:bold'>💾 保存到云端</button>"
-    + "<span style='color:#888;font-size:.82em;margin-left:8px'>在下方改了任何数字，都要点这个按钮才存得住——不点，刷新页面就丢了。</span>"
+    + "<span style='color:#929292;font-size:.82em;margin-left:8px'>在下方改了任何数字，都要点这个按钮才存得住——不点，刷新页面就丢了。</span>"
     + "<span id='mf-savemsg' style='margin-left:10px;color:#9fd69f'></span></div>";
   h += "<details style='margin:4px 0 8px'><summary style='cursor:pointer;color:#aaa;font-size:.9em'>🗄️ 数据管理（备份 / 恢复）——平时用不到</summary>"
     + "<div style='margin:8px 0;line-height:1.9'><button data-act='export' title='把当前整套 FIRE 数字下载成一个 JSON 文件，存到你自己的电脑里留底'>⬇️ 导出 JSON（下载备份）</button> "
     + "<button data-act='import' title='选一个以前导出的 JSON 备份文件，把里面的数字整套恢复进来；会覆盖现在的数字，恢复成功后自动保存到云端'>⬆️ 导入 JSON（从备份恢复）</button>"
     + "<input type='file' id='mf-import-file' accept='.json,application/json' style='display:none'>"
-    + "<div style='color:#888;font-size:.82em;line-height:1.65'>导出 = 把整套数字下载成一个文件，备份到你自己电脑；导入 = 用备份文件整套恢复（会覆盖现在的数字，导入成功后会自动保存到云端）。换设备、或者改数字之前想留个底，才用得上。</div></div></details>";
+    + "<div style='color:#929292;font-size:.82em;line-height:1.65'>导出 = 把整套数字下载成一个文件，备份到你自己电脑；导入 = 用备份文件整套恢复（会覆盖现在的数字，导入成功后会自动保存到云端）。换设备、或者改数字之前想留个底，才用得上。</div></div></details>";
   h += "<div id='mf-results'></div>";
   h += "<div id='mf-slider' data-subpage='plan'></div>";
   h += "<div id='mf-housesim' data-subpage='plan'></div>";
@@ -5624,7 +5624,7 @@ function mfRenderAll(){
     + " 种子 <input type='number' inputmode='numeric' id='mf-mc-seed' aria-label='Monte Carlo 随机种子' value='" + A.mcSeed + "' style='width:110px'>"
     + " <label><input type='checkbox' id='mf-mc-guard'> 同时对比护栏开/关</label>"
     + " <button data-act='mc'>运行 Monte Carlo</button></div>"
-    + "<div id='mf-mc-out'>" + (MF.mc ? "" : "<span style='color:#888'>尚未运行（默认参数来自「假设」：σ 12%、500 次、对数正态）。</span>") + "</div>"
+    + "<div id='mf-mc-out'>" + (MF.mc ? "" : "<span style='color:#929292'>尚未运行（默认参数来自「假设」：σ 12%、500 次、对数正态）。</span>") + "</div>"
     + "<div style='margin:10px 0'>压力预设："
     + "<button data-stress='ret'>回报 −1.5pp</button> <button data-stress='inf'>通胀 +0.7pp</button> <button data-stress='spend'>支出 +10%</button> <button data-stress='early'>提前退休 3 年</button></div>"
     + "<div id='mf-stress-out'></div>"
@@ -5633,7 +5633,7 @@ function mfRenderAll(){
   /* 资产配置 */
   h += "<details style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🧭 资产配置（glide path / 集中度 / 账户定位）</summary><div id='mf-alloc'></div></details>";
   /* 路径 */
-  h += "<details style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🛤️ 退休路径 A–F 对比</summary><div style='margin:8px 0'><button data-act='paths'>计算六条路径</button></div><div id='mf-paths-out'><span style='color:#888'>点按钮计算（每条路径含 FI 求解 + 100 次 MC，约数秒）。</span></div></details>";
+  h += "<details style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🛤️ 退休路径 A–F 对比</summary><div style='margin:8px 0'><button data-act='paths'>计算六条路径</button></div><div id='mf-paths-out'><span style='color:#929292'>点按钮计算（每条路径含 FI 求解 + 100 次 MC，约数秒）。</span></div></details>";
   /* 场景管理 */
   h += "<details style='margin-top:14px'><summary style='cursor:pointer;color:#ffd93d;font-size:1.05em'>🗂️ 场景管理</summary><div id='mf-scenarios'></div></details>";
   /* 编辑表单 */
@@ -5736,7 +5736,7 @@ function mfslVerdict(d, mc, n1, n2){
 function mfslCard(name, plain, pct, pass, basis){
   return "<div class='mfsl-card'><div style='display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px'><span><b>" + name + "</b> <span style='color:#aaa;font-size:.85em'>" + mfEsc(plain) + "</span></span>"
     + "<span style='white-space:nowrap'>" + (pass ? "✅ 过" : "❌ 不过") + " · 达标率 <b>" + (pct == null ? "—" : pct.toFixed(1) + "%") + "</b></span></div>"
-    + "<div style='color:#888;font-size:.82em;margin-top:3px'>" + basis + "</div></div>";
+    + "<div style='color:#929292;font-size:.82em;margin-top:3px'>" + basis + "</div></div>";
 }
 function mfslStat(lb, vl){
   return "<div class='mfsl-stat'><div class='lb'>" + lb + "</div><div class='vl'><b>" + vl + "</b></div></div>";
@@ -5781,14 +5781,14 @@ function mfslSkeleton(inst){
   inst.el.innerHTML = "<div class='mfsl-wrap'>"
     + "<h3 style='margin:0 0 6px;color:#ffd93d;font-size:1.02em'>🎚️ 退休年龄滑轨：一人一根，错开退几年，到底行不行？</h3>"
     + "<p style='color:#aaa;font-size:.85em;line-height:1.65;margin:0 0 4px'>" + (demo ? "演示数据（虚构 persona）· " : "") + "两根滑轨一人一根（可以错开），下面三档口径（和总览同一套定义、同一个引擎）和 Monte Carlo 都按这个组合重算。只是试算，不会改动" + (demo ? "演示" : "你的") + "计划数字。</p>"
-    + "<div class='mfsl-chips' id='" + P + "chips'><span style='color:#888'>最早能退：计算中…</span></div>"
+    + "<div class='mfsl-chips' id='" + P + "chips'><span style='color:#929292'>最早能退：计算中…</span></div>"
     + rows
-    + "<div style='display:flex;justify-content:space-between;color:#888;font-size:.78em'><span>35 岁 · 越早越难</span><span>65 岁 · 越晚越稳</span></div>"
-    + "<div id='" + P + "status' style='color:#888;font-size:.85em;margin-top:4px'>计算中…</div>"
+    + "<div style='display:flex;justify-content:space-between;color:#929292;font-size:.78em'><span>35 岁 · 越早越难</span><span>65 岁 · 越晚越稳</span></div>"
+    + "<div id='" + P + "status' style='color:#929292;font-size:.85em;margin-top:4px'>计算中…</div>"
     + "<div class='mfsl-cards' id='" + P + "cards'></div>"
     + "<div class='mfsl-stats' id='" + P + "stats'></div>"
     + "<p id='" + P + "verdict' style='line-height:1.75;margin:12px 0 2px;font-size:1.02em'></p>"
-    + "<p style='color:#888;font-size:.78em;line-height:1.6;margin:6px 0 0'>口径：达标率 = 退休时预计攒到 ÷ 该档需要。刚好够的「需要」是这个组合下精确模拟到 95 岁的求解；够用 / 有厚垫子的「需要」只由年支出决定（÷ 4% / ÷ 3.5%），与退休年龄无关、不会随滑轨动——随年龄动的是攒到的钱。「过」按档判——刚好够 = 精确模拟撑到 95 岁，够用 / 有厚垫子 = 在撑得住的前提下、退休时家底过目标线。Monte Carlo 用档案里的假设参数（次数 / σ / 种子）。</p>"
+    + "<p style='color:#929292;font-size:.78em;line-height:1.6;margin:6px 0 0'>口径：达标率 = 退休时预计攒到 ÷ 该档需要。刚好够的「需要」是这个组合下精确模拟到 95 岁的求解；够用 / 有厚垫子的「需要」只由年支出决定（÷ 4% / ÷ 3.5%），与退休年龄无关、不会随滑轨动——随年龄动的是攒到的钱。「过」按档判——刚好够 = 精确模拟撑到 95 岁，够用 / 有厚垫子 = 在撑得住的前提下、退休时家底过目标线。Monte Carlo 用档案里的假设参数（次数 / σ / 种子）。</p>"
     + "</div>";
   ad.forEach(function(pr, i){
     var rg = document.getElementById(P + "range" + i);
@@ -6002,8 +6002,8 @@ function mfhsSkeleton(inst){
     + "<div id='" + P + "main'></div>"
     + "<h4 style='margin:16px 0 6px;color:#cfe3ff;font-size:.98em'>对照矩阵：每个档位 × 两人同龄退休，成功率一张表看完（点格子 = 选这个档位、两根滑轨一起跳到那个年龄）</h4>"
     + "<div id='" + P + "matrix' style='overflow-x:auto'></div>"
-    + "<p id='" + P + "matrixnote' style='color:#888;font-size:.78em;line-height:1.6;margin:6px 0 0'></p>"
-    + "<div id='" + P + "assump' style='color:#888;font-size:.8em;line-height:1.75;margin:12px 0 0'></div>"
+    + "<p id='" + P + "matrixnote' style='color:#929292;font-size:.78em;line-height:1.6;margin:6px 0 0'></p>"
+    + "<div id='" + P + "assump' style='color:#929292;font-size:.8em;line-height:1.75;margin:12px 0 0'></div>"
     + "</div>";
   mfhsPaintControls(inst);
   mfhsPaintAssump(inst);
@@ -6029,7 +6029,7 @@ function mfhsPaintControls(inst){
     pEl.innerHTML = [["A", "路径 A · 卖掉自住"], ["B", "路径 B · 自住转租"]].map(function(pr){
       var on = inst.path === pr[0];
       return "<button type='button' class='mfsl-chip' data-mfhs-path='" + pr[0] + "' style='" + (on ? "background:#274a7a;border-color:#ffd93d;font-weight:bold" : "") + (dis ? ";opacity:.45" : "") + "'>" + pr[1] + "</button>";
-    }).join("") + (dis ? "<span style='color:#888;font-size:.85em'>不换房时不用选路径；矩阵仍按所选路径算，方便你先挑路径再挑档位。</span>" : "");
+    }).join("") + (dis ? "<span style='color:#929292;font-size:.85em'>不换房时不用选路径；矩阵仍按所选路径算，方便你先挑路径再挑档位。</span>" : "");
     pEl.querySelectorAll("[data-mfhs-path]").forEach(function(b){
       b.addEventListener("click", function(){
         inst.path = b.getAttribute("data-mfhs-path");
@@ -6069,7 +6069,7 @@ function mfhsPaintMain(inst){
   mainEl.innerHTML = "<p style='color:#cfe3ff;margin:10px 0 2px'>当前组合：<b>" + mfEsc(mfhsComboLabel(inst)) + "</b></p>"
     + "<div style='display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin:6px 0 2px'><span style='color:#aaa;font-size:.9em'>Monte Carlo 成功率</span>"
     + "<span id='" + inst.p + "mc' style='font-size:2.3em;font-weight:bold;color:#4ecdc4'>计算中…</span>"
-    + "<span id='" + inst.p + "mcsub' style='color:#888;font-size:.85em'></span></div>"
+    + "<span id='" + inst.p + "mcsub' style='color:#929292;font-size:.85em'></span></div>"
     + "<div class='mfsl-cards'>" + cards + "</div>"
     + "<div class='mfsl-stats' id='" + inst.p + "stats'></div>"
     + "<p style='line-height:1.75;margin:10px 0 0'>" + mfEsc(houseLine) + "</p>"
@@ -6280,8 +6280,8 @@ function mfcsSkeleton(inst){
     + "<div id='" + P + "main'></div>"
     + "<h4 style='margin:16px 0 6px;color:#cfe3ff;font-size:.98em'>对照表：两人同龄退休 × 二胎开/关，成功率并排看（点格子 = 滑轨跳到那个年龄，并把开关拨到那一列）</h4>"
     + "<div id='" + P + "matrix' style='overflow-x:auto'></div>"
-    + "<p id='" + P + "matrixnote' style='color:#888;font-size:.78em;line-height:1.6;margin:6px 0 0'></p>"
-    + "<div id='" + P + "assump' style='color:#888;font-size:.8em;line-height:1.75;margin:12px 0 0'></div>"
+    + "<p id='" + P + "matrixnote' style='color:#929292;font-size:.78em;line-height:1.6;margin:6px 0 0'></p>"
+    + "<div id='" + P + "assump' style='color:#929292;font-size:.8em;line-height:1.75;margin:12px 0 0'></div>"
     + "</div>";
   mfcsPaintControls(inst);
   mfcsPaintAssump(inst);
@@ -6342,7 +6342,7 @@ function mfcsPaintMain(inst){
   mainEl.innerHTML = "<p style='color:#cfe3ff;margin:10px 0 2px'>当前组合：<b>" + mfEsc(mfcsComboLabel(inst)) + "</b></p>"
     + "<div style='display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin:6px 0 2px'><span style='color:#aaa;font-size:.9em'>Monte Carlo 成功率</span>"
     + "<span id='" + inst.p + "mc' style='font-size:2.3em;font-weight:bold;color:#4ecdc4'>计算中…</span>"
-    + "<span id='" + inst.p + "mcsub' style='color:#888;font-size:.85em'></span></div>"
+    + "<span id='" + inst.p + "mcsub' style='color:#929292;font-size:.85em'></span></div>"
     + "<div class='mfsl-cards'>" + cards + "</div>"
     + "<div class='mfsl-stats' id='" + inst.p + "stats'></div>"
     + "<p style='line-height:1.75;margin:10px 0 0'>" + mfEsc(costLine) + "</p>"
@@ -6522,7 +6522,7 @@ function mfRenderScenarios(){
     + "年支出总额 $ <input type='number' inputmode='numeric' id='mf-sc-spend' aria-label='新场景年支出总额' style='width:100px'> 支出比例 % <input type='number' inputmode='decimal' id='mf-sc-scale' aria-label='新场景支出比例' style='width:70px'> "
     + "年储蓄 $ <input type='number' inputmode='numeric' id='mf-sc-save' aria-label='新场景年储蓄' style='width:100px'> 回报 % <input type='number' inputmode='decimal' id='mf-sc-nom' aria-label='新场景回报率' step='0.1' style='width:70px'> 通胀 % <input type='number' inputmode='decimal' id='mf-sc-inf' aria-label='新场景通胀率' step='0.1' style='width:70px'> "
     + "计划退休年龄 <input type='number' inputmode='numeric' id='mf-sc-ret' aria-label='新场景计划退休年龄' style='width:60px'> 卖出租房年份 <input type='number' inputmode='numeric' id='mf-sc-sell' aria-label='新场景卖出租房年份' style='width:80px'> "
-    + "<button data-act='sc-add'>添加场景</button> <span style='color:#888;font-size:.8em'>（留空 = 不覆盖该项）</span></div>";
+    + "<button data-act='sc-add'>添加场景</button> <span style='color:#929292;font-size:.8em'>（留空 = 不覆盖该项）</span></div>";
   box.innerHTML = h;
 }
 
@@ -6564,7 +6564,7 @@ function mfRenderForms(){
   h += "<h4 style='color:#ffd93d'>家庭成员</h4>";
   st.persons.forEach(function(p, i){
     var P = "persons." + i + ".";
-    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(p.name) + "</b> <span style='color:#888'>（" + (p.role === "adult" ? "成人" : "孩子") + "）</span>"
+    h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(p.name) + "</b> <span style='color:#929292'>（" + (p.role === "adult" ? "成人" : "孩子") + "）</span>"
       + mfInput(P + "name", "姓名", "text")
       + mfInput(P + "birthYear", "出生年", "int");
     if (p.role === "adult"){
@@ -6603,7 +6603,7 @@ function mfRenderForms(){
       + mfInput(P + "annualRateBps", "年利率 (%)", "bps")
       + mfInput(P + "termMonths", "剩余期限（月）", "int")
       + "<label style='display:block;margin:4px 0'>关联房产 " + mfSel(P + "propertyClientKey", propOpts) + "</label>"
-      + "<span style='color:#888;font-size:.85em'>月供由余额/利率/期限自动摊算。</span></div>";
+      + "<span style='color:#929292;font-size:.85em'>月供由余额/利率/期限自动摊算。</span></div>";
   });
   h += "<h4 style='color:#ffd93d'>房产 <button data-add='properties'>＋ 加房产</button></h4>";
   st.properties.forEach(function(pr, i){
@@ -6640,7 +6640,7 @@ function mfRenderForms(){
     + mfInput("assumptions.allocConcentrationCapBps", "集中度上限 (%)", "bps")
     + mfInput("assumptions.allocRebalanceBandBps", "再平衡带 (%)", "bps")
     + "<label style='display:block;margin:4px 0'>路径优先级 " + mfSel("assumptions.pathPriority", [["safest_fewest", "最稳健·少干年"], ["earliest", "最早全退"], ["cheapest", "工作年最少"]]) + "</label>";
-  h += "<h4 style='color:#ffd93d'>一次性事件 <button data-add='events'>＋ 加事件</button></h4><p style='color:#888;font-size:.85em'>事件目前仅记录、未计入引擎推演（与私人版 Phase 0 口径一致）。</p>";
+  h += "<h4 style='color:#ffd93d'>一次性事件 <button data-add='events'>＋ 加事件</button></h4><p style='color:#929292;font-size:.85em'>事件目前仅记录、未计入引擎推演（与私人版 Phase 0 口径一致）。</p>";
   (st.events || []).forEach(function(ev, i){
     var P = "events." + i + ".";
     h += "<div style='border:1px solid #345;border-radius:8px;padding:8px 10px;margin:6px 0'><b>" + mfEsc(ev.name) + "</b> <button data-del-events='" + i + "' aria-label=\"删除事件：" + mfEsc(ev.name) + "\">删除</button>"
@@ -6786,7 +6786,7 @@ function mfOnClick(e){
       defs.forEach(function(d){
         var cell = (P[d[0]] || {})[pr]; if (!cell) return;
         var cf = cell.cashflow || {}, t = cell.tiers_pct || {};
-        h += "<tr><td>" + wan(Number(pr)) + "</td><td style='text-align:left'>" + d[1] + "</td><td>" + $(cf.loan) + "</td><td>" + $(cf.down) + (cf.fromInvestments ? "<br><span style='color:#ffd93d'>掏投资 " + $(cf.fromInvestments) + "</span>" : "") + "</td><td>" + $(cf.newPI) + "</td><td>" + $(cf.totalMo) + "<br><span style='color:#888'>比现在 " + (cf.monthly_total_delta_vs_current_usd >= 0 ? "+" : "") + $(cf.monthly_total_delta_vs_current_usd) + "/月</span></td><td><b>" + cell.mc_pass_rate_pct + "%</b></td><td>" + $(cell.end_balance_usd) + "</td><td>" + t.exact_sim + "%</td><td>" + t.enough_swr4 + "%</td><td>" + t.cushion_swr35 + "%</td></tr>";
+        h += "<tr><td>" + wan(Number(pr)) + "</td><td style='text-align:left'>" + d[1] + "</td><td>" + $(cf.loan) + "</td><td>" + $(cf.down) + (cf.fromInvestments ? "<br><span style='color:#ffd93d'>掏投资 " + $(cf.fromInvestments) + "</span>" : "") + "</td><td>" + $(cf.newPI) + "</td><td>" + $(cf.totalMo) + "<br><span style='color:#929292'>比现在 " + (cf.monthly_total_delta_vs_current_usd >= 0 ? "+" : "") + $(cf.monthly_total_delta_vs_current_usd) + "/月</span></td><td><b>" + cell.mc_pass_rate_pct + "%</b></td><td>" + $(cell.end_balance_usd) + "</td><td>" + t.exact_sim + "%</td><td>" + t.enough_swr4 + "%</td><td>" + t.cushion_swr35 + "%</td></tr>";
       });
     });
     h += "</table></div>";
@@ -6815,7 +6815,7 @@ function mfOnClick(e){
       h += chart("📈 MC 成功率（路径 A 卖自住房 绿 / B 自住房转租 橙）", mcRows, function(v){ return v + "%"; });
       h += chart("💰 期末资产 · 投资组合口径（不含房产残值）", endRows, function(v){ return "$" + (v / 1000000).toFixed(1) + "M"; });
     })();
-    h += "<p style='color:#888;font-size:.78em;line-height:1.6'>路径 B 月成本已扣老房租金净贡献；期末资产不含房产残值（B 多保的那套房不在数字内）；判断以 MC 成功率、期末资产、月供为准，A 的省事变体细节见假设清单。</p>";
+    h += "<p style='color:#929292;font-size:.78em;line-height:1.6'>路径 B 月成本已扣老房租金净贡献；期末资产不含房产残值（B 多保的那套房不在数字内）；判断以 MC 成功率、期末资产、月供为准，A 的省事变体细节见假设清单。</p>";
     var C = st.conclusions || {};
     h += "<h3 style='color:#4ecdc4;margin:14px 0 6px'>③ 大白话结论</h3>";
     h += "<p style='background:#2a2410;border:1px solid #8a6d1a;border-radius:8px;padding:10px 12px;line-height:1.7;font-size:.88em'><b>" + esc(C.headline || "") + "</b></p>";
@@ -6884,9 +6884,9 @@ function mfOnClick(e){
       t += " · 盘前 <span style='color:" + colPct(last.pre_change_pct) + "'>" + fmtPct(last.pre_change_pct) + "</span>";
       t += " · 盘后 <span style='color:" + colPct(last.post_change_pct) + "'>" + fmtPct(last.post_change_pct) + "</span>";
     } else if (h.chart_symbol){
-      t += "<br><span style='color:#888'>正在加载曲线…</span>";
+      t += "<br><span style='color:#929292'>正在加载曲线…</span>";
     } else {
-      t += "<br><span style='color:#888'>该机构份额无公开行情，暂不画曲线（仓位与权重照常显示）。</span>";
+      t += "<br><span style='color:#929292'>该机构份额无公开行情，暂不画曲线（仓位与权重照常显示）。</span>";
     }
     t += "</div>";
     return t;
@@ -6910,7 +6910,7 @@ function mfOnClick(e){
       evs = d.events.filter(function(e){ return !from || e.event_date >= from; });
     }
     if (!series.length){
-      box.innerHTML = "<p style='color:#888;font-size:.85em'>暂无曲线数据" + (S.range === "1d" ? "（今日分时在当日快照时补）" : "（首次打开某只票时会自动回填一年历史）") + "</p>";
+      box.innerHTML = "<p style='color:#929292;font-size:.85em'>暂无曲线数据" + (S.range === "1d" ? "（今日分时在当日快照时补）" : "（首次打开某只票时会自动回填一年历史）") + "</p>";
       return;
     }
     var W = 640, H = 280, padL = 64, padR = 10, padT = 14, padB = 30;
@@ -6953,14 +6953,14 @@ function mfOnClick(e){
       });
     }
     s += "</svg>";
-    s += "<p style='color:#888;font-size:.78em;margin-top:4px'>金色圆点为事件节点，点开看当天发生了什么；1 日图为当日分时，1 月 / 1 年为日收盘价。</p>";
+    s += "<p style='color:#929292;font-size:.78em;margin-top:4px'>金色圆点为事件节点，点开看当天发生了什么；1 日图为当日分时，1 月 / 1 年为日收盘价。</p>";
     box.innerHTML = s;
   }
   function renderList(){
     renderCats();
     var el = document.getElementById("st-cards"); if (!el) return;
     var list = visible();
-    if (!list.length){ el.innerHTML = "<p style='color:#888'>暂无持仓记录</p>"; return; }
+    if (!list.length){ el.innerHTML = "<p style='color:#929292'>暂无持仓记录</p>"; return; }
     var h = "";
     list.forEach(function(x){
       h += "<div id='st-card-" + esc(x.ticker) + "' style='border:1px solid #333;border-radius:10px;padding:12px;margin:12px 0;background:#1a1a2e'>";
@@ -6981,9 +6981,9 @@ function mfOnClick(e){
   function renderEventPanel(tk, ev){
     var el = document.getElementById("st-event-" + tk); if (!el) return;
     var d = S.data[tk];
-    if (!ev){ el.innerHTML = (d && d.events.length) ? "<p style='color:#888;font-size:.85em'>点曲线上的金色圆点查看事件解释。</p>" : ""; return; }
+    if (!ev){ el.innerHTML = (d && d.events.length) ? "<p style='color:#929292;font-size:.85em'>点曲线上的金色圆点查看事件解释。</p>" : ""; return; }
     var h = "<div style='border:1px solid #8a6d1a;background:#2a2410;border-radius:8px;padding:10px 12px'>";
-    h += "<b>" + esc(ev.title) + "</b> <span style='color:#888;font-size:.85em'>" + esc(ev.event_date) + (ev.move_pct == null ? "" : " · 当日 " + fmtPct(ev.move_pct)) + "</span>";
+    h += "<b>" + esc(ev.title) + "</b> <span style='color:#929292;font-size:.85em'>" + esc(ev.event_date) + (ev.move_pct == null ? "" : " · 当日 " + fmtPct(ev.move_pct)) + "</span>";
     h += "<p style='font-size:.88em;line-height:1.7;color:#ddd'>" + esc(ev.summary) + "</p>";
     var srcs = ev.sources || [];
     if (srcs.length){
@@ -6997,8 +6997,8 @@ function mfOnClick(e){
   function renderAdvice(){
     var el = document.getElementById("st-advice"); if (!el) return;
     var b = S.advice && S.advice.body;
-    if (!b || !b.sections || !b.sections.length){ el.innerHTML = "<p style='color:#888'>配置建议尚未生成（回填完成后生成）。</p>"; return; }
-    var h = "<p style='color:#888;font-size:.78em'>" + esc(b.note || "") + "</p>";
+    if (!b || !b.sections || !b.sections.length){ el.innerHTML = "<p style='color:#929292'>配置建议尚未生成（回填完成后生成）。</p>"; return; }
+    var h = "<p style='color:#929292;font-size:.78em'>" + esc(b.note || "") + "</p>";
     b.sections.forEach(function(sec){
       h += "<h3 style='color:#4ecdc4;margin:14px 0 6px'>" + esc(sec.title) + "</h3><p style='font-size:.88em;line-height:1.7;color:#ddd'>" + esc(sec.html) + "</p>";
     });
