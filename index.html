@@ -2734,7 +2734,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-16 14:41 UTC';
+var BUILD_TS='2026-12-16 15:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3611,7 +3611,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         + (due7n ? " · <b style=\"color:#ff8080\">🔴 " + due7n + " 项 7 天内到期（" + fmtM(due7amt) + "）</b>" : "") + "</div>"
         + '<div class="cc-filter">'
         + [["all", "全部 " + items.length], ["todo", "待用 " + nTodo], ["partial", "部分 " + nPartial], ["done", "已用完 " + nDone]].map(function(f){
-            return '<button type="button" data-cf="' + f[0] + '"' + (ccFilter === f[0] ? ' class="on"' : '') + '>' + f[1] + '</button>';
+            return '<button type="button" data-cf="' + f[0] + '" aria-pressed="' + (ccFilter === f[0]) + '"' + (ccFilter === f[0] ? ' class="on"' : '') + '>' + f[1] + '</button>';
           }).join("") + '</div>';
       var cardRem = {};
       items.forEach(function(it){
