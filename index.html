@@ -2734,7 +2734,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-16 18:02 UTC';
+var BUILD_TS='2026-12-16 19:05 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3164,6 +3164,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         var u = used || 0, rem = Math.max(0, total - u);
         got += u;
         if (r.state === "pending") pend += rem;
+        else if (r.period_end && daysFromToday(r.period_end) < 0) { /* 已过期未用部分作废，不计面值 */ }
         else if (r.state === "todo") todo += rem;
         else unk += rem;
       });
@@ -3204,6 +3205,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     var sums = {};
     (rows || []).forEach(function(r){
       if (!r.value_class) return;
+      if (r.value_class === "onetime" && r.period_end && daysFromToday(r.period_end) < 0) return;
       var s = sums[r.card_name] = sums[r.card_name] || { fixed: 0, conditional: 0, onetime: 0 };
       if (s[r.value_class] != null && r.annual_value != null) s[r.value_class] += Number(r.annual_value);
     });
@@ -3544,7 +3546,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     var todoRem = 0, urgentRem = 0, pendRem = 0, latest = "";
     items.forEach(function(it){
       if (it.r.updated_at && it.r.updated_at > latest) latest = it.r.updated_at;
-      if (it.state === "todo" && it.rem != null) { todoRem += it.rem; if (it.days != null && it.days >= 0 && it.days <= 30) urgentRem += it.rem; }
+      if (it.state === "todo" && it.rem != null && !(it.days != null && it.days < 0)) { todoRem += it.rem; if (it.days != null && it.days >= 0 && it.days <= 30) urgentRem += it.rem; }
       if (it.state === "pending") { var rlp = remL(it); if (rlp != null) { pendRem += rlp; if (it.days != null && it.days >= 0 && it.days <= 30) urgentRem += rlp; } }
     });
     var dash = $("creditDash");
@@ -3555,7 +3557,9 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       var extra = $("extraCredits"); if (extra) extra.style.display = "none";
       var order = { todo: 0, pending: 1, unknown: 2, done: 3 };
       function byStateDays(a, b){
-        var d = (order[a.state] != null ? order[a.state] : 2) - (order[b.state] != null ? order[b.state] : 2);
+        var oa = (a.days != null && a.days < 0 && a.state !== "done") ? 4 : (order[a.state] != null ? order[a.state] : 2);
+        var ob = (b.days != null && b.days < 0 && b.state !== "done") ? 4 : (order[b.state] != null ? order[b.state] : 2);
+        var d = oa - ob;
         if (d) return d;
         var da = a.days == null ? 9999 : a.days, db = b.days == null ? 9999 : b.days;
         return da - db;
@@ -3574,6 +3578,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         if (it.state === "done") amt = "本期已用完 ✅";
         else if (it.rem == null) amt = "已用多少待确认（去 App / 账单看）";
         else if (it.state === "pending") amt = "待入账 / 待兑现 <b>" + fmtM(it.rem) + "</b>";
+        else if (it.days != null && it.days < 0) amt = "已过期未用 <b>" + fmtM(it.rem) + "</b>";
         else amt = "还没花 <b>" + fmtM(it.rem) + "</b>" + (it.total ? "<span style=\"color:#8fa3b8\"> / 本期 " + fmtM(it.total) + "</span>" : "");
         var pct = (it.total && it.used != null) ? Math.min(100, Math.round(it.used / it.total * 100)) : 0;
         var due7 = (it.state === "todo" || it.state === "pending") && it.days != null && it.days >= 0 && it.days <= 7;
