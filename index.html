@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-15 23:02 UTC';
+var BUILD_TS='2026-12-16 00:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -5162,7 +5162,7 @@ function mfRenderResults(){
     var sy = function(v){ return SPT + (1 - v / (pLast.v * 1.02)) * (SH - SPT - SPB); };
     var pline = pPts.map(function(p){ return sx(p.year).toFixed(1) + "," + sy(p.v).toFixed(1); }).join(" ");
     var parea = SPL + "," + (SH - SPB) + " " + pline + " " + sx(pLast.year).toFixed(1) + "," + (SH - SPB);
-    h += "<div style='overflow-x:auto'><svg viewBox='0 0 " + SW + " " + SH + "' style='width:100%;min-width:640px;display:block'>";
+    h += "<div style='overflow-x:auto'><svg viewBox='0 0 " + SW + " " + SH + "' style='width:100%;min-width:640px;display:block' role='img' aria-label='可投资资产年末余额走势图'>";
     h += "<polygon points='" + parea + "' fill='rgba(67,209,124,.13)'/>";
     h += "<polyline points='" + pline + "' fill='none' stroke='#43d17c' stroke-width='2'/>";
     var pmarks = [];
@@ -6782,7 +6782,7 @@ function mfOnClick(e){
       function chart(title, rows, fmt){
         var maxV = 0; rows.forEach(function(r){ if (r[2] > maxV) maxV = r[2]; }); if (!maxV) return "";
         var W = 640, rh = 24, H = rows.length * rh + 6, s2 = "<h4 style='color:#fff;margin:12px 0 4px;font-size:.92em'>" + title + "</h4>";
-        s2 += "<svg viewBox='0 0 " + W + " " + H + "' style='width:100%;height:auto;display:block'>";
+        s2 += "<svg viewBox='0 0 " + W + " " + H + "' style='width:100%;height:auto;display:block' role='img' aria-label='" + title + "'>";
         rows.forEach(function(r, i){
           var y = 3 + i * rh, w = Math.max(4, r[2] / maxV * 400);
           s2 += "<text x='0' y='" + (y + 15) + "' fill='#9fb6d8' font-size='12'>" + r[0] + " · " + r[1] + "</text>";
@@ -6910,7 +6910,7 @@ function mfOnClick(e){
     function Y(v){ return padT + (max - v) / (max - min) * (H - padT - padB); }
     var pts = series.map(function(p, i){ return X(i).toFixed(1) + "," + Y(p.c).toFixed(1); }).join(" ");
     var up = series[series.length - 1].c >= series[0].c;
-    var s = "<svg viewBox='0 0 " + W + " " + H + "' style='width:100%;height:auto;display:block;background:#141428;border-radius:8px'>";
+    var s = "<svg viewBox='0 0 " + W + " " + H + "' style='width:100%;height:auto;display:block;background:#141428;border-radius:8px' role='img' aria-label='" + esc(tk) + " 价格走势图'>";
     // Y 轴：5 档价格刻度 + 横向网格线
     for (var k = 0; k <= 4; k++){
       var v = min + (max - min) * k / 4;
