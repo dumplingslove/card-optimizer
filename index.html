@@ -2725,7 +2725,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-16 08:04 UTC';
+var BUILD_TS='2026-12-16 10:05 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7499,6 +7499,15 @@ function mfOnClick(e){
 #alertBanner .ab-close{min-width:44px;min-height:44px}
 .bh-gal-nav{width:44px;height:44px}
 input[type=checkbox]{width:20px;height:20px}
+}
+</style>
+<style>/* safe-area-landscape: side insets + FAB stack bottom inset (>560px) */
+.container{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
+@media (min-width:561px){
+.share-wrap{right:calc(18px + env(safe-area-inset-right))}
+.fab-wrap.fab-refresh{right:calc(18px + env(safe-area-inset-right)) !important;bottom:calc(82px + env(safe-area-inset-bottom)) !important}
+.fab-wrap.fab-auth{right:calc(18px + env(safe-area-inset-right)) !important;bottom:calc(146px + env(safe-area-inset-bottom)) !important}
+#authPanel{right:calc(18px + env(safe-area-inset-right)) !important;bottom:calc(210px + env(safe-area-inset-bottom)) !important;width:min(320px,calc(100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right))) !important}
 }
 </style>
 </body></html>
