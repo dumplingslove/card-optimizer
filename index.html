@@ -1611,7 +1611,8 @@ function bhSpark(h){
   var _bhPend=(typeof BH_HOMES!=="undefined")?BH_HOMES.filter(function(x){return x.tier==="pending"}).length:0;
   var _bhTot=(typeof BH_HOMES!=="undefined")?BH_HOMES.length:BH_TRACK.active;
   h+='<span class="bh-tag" style="background:#1d2c4d;color:#9fd8ff;border-radius:20px;padding:2px 10px;font-size:.8em">收录 '+_bhTot+" 套（在售 "+(_bhTot-_bhPend)+" · Pending "+_bhPend+"）</span>";
-  BH_TRACK.bands.forEach(function(b){h+='<span class="bh-tag" style="background:#1d2c4d;color:#9fd8ff;border-radius:20px;padding:2px 10px;font-size:.8em">'+b[0]+"："+b[1]+" 套</span>"});
+  var _bhBands=(typeof BH_HOMES!=="undefined"&&BH_HOMES.length)?(function(){var defs=[["<$180 万",0,1800000],["$180–250 万",1800000,2500000],["$250–350 万",2500000,3500000],["$350–500 万",3500000,5000000],["≥$500 万",5000000,Infinity]];return defs.map(function(d){return [d[0],BH_HOMES.filter(function(x){return x.price>=d[1]&&x.price<d[2]}).length]}).filter(function(b,i){return b[1]>0||(i>0&&i<4)})})():BH_TRACK.bands;
+  _bhBands.forEach(function(b){h+='<span class="bh-tag" style="background:#1d2c4d;color:#9fd8ff;border-radius:20px;padding:2px 10px;font-size:.8em">'+b[0]+"："+b[1]+" 套</span>"});
   h+="</div>";
   h+='<div style="font-size:.86em;line-height:1.8;color:#ddd"><b>最近降价事件：</b>';
   if(BH_TRACK.drops&&BH_TRACK.drops.length){
@@ -2736,7 +2737,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-17 09:03 UTC';
+var BUILD_TS='2026-12-17 13:04 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
