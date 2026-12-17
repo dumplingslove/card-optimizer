@@ -1614,9 +1614,10 @@ function bhSpark(h){
   var _bhBands=(typeof BH_HOMES!=="undefined"&&BH_HOMES.length)?(function(){var defs=[["<$180 万",0,1800000],["$180–250 万",1800000,2500000],["$250–350 万",2500000,3500000],["$350–500 万",3500000,5000000],["≥$500 万",5000000,Infinity]];return defs.map(function(d){return [d[0],BH_HOMES.filter(function(x){return x.price>=d[1]&&x.price<d[2]}).length]}).filter(function(b,i){return b[1]>0||(i>0&&i<4)})})():BH_TRACK.bands;
   _bhBands.forEach(function(b){h+='<span class="bh-tag" style="background:#1d2c4d;color:#9fd8ff;border-radius:20px;padding:2px 10px;font-size:.8em">'+b[0]+"："+b[1]+" 套</span>"});
   h+="</div>";
-  h+='<div style="font-size:.86em;line-height:1.8;color:#ddd"><b>最近降价事件：</b>';
+  h+='<div style="font-size:.86em;line-height:1.8;color:#ddd"><b>最近降价事件</b>'+(BH_TRACK.drops&&BH_TRACK.drops.length>10?'<span style="color:#8fa3c8">（共 '+BH_TRACK.drops.length+' 条记录，显示最近 10 条）</span>':"")+"：";
   if(BH_TRACK.drops&&BH_TRACK.drops.length){
-   h+=BH_TRACK.drops.map(function(d){return '<div>• '+d.addr+"：$"+d.from.toLocaleString("en-US")+" → $"+d.to.toLocaleString("en-US")+' <span style="color:#8fa3c8">（'+d.date+"）</span></div>"}).join("");
+   var _bhByAddr={}; if(typeof BH_HOMES!=="undefined")BH_HOMES.forEach(function(x){_bhByAddr[x.addr]=x});
+   h+=BH_TRACK.drops.slice().sort(function(a,b){return String(b.date).slice(0,10)<String(a.date).slice(0,10)?-1:1}).slice(0,10).map(function(d){var cur=_bhByAddr[d.addr],note="";if(!cur)note=' <span style="color:#8fa3c8">· 已不在册</span>';else if(cur.tier==="pending")note=' <span style="color:#8fa3c8">· 已 Pending</span>';else if(cur.price!==d.to)note=' <span style="color:#8fa3c8">· 现 $'+cur.price.toLocaleString("en-US")+"</span>";return '<div>• '+d.addr+"：$"+d.from.toLocaleString("en-US")+" → $"+d.to.toLocaleString("en-US")+' <span style="color:#8fa3c8">（'+d.date+"）</span>"+note+"</div>"}).join("");
   }else{
    h+='<span style="color:#9fb6d8">台账 2026-10-25 刚建账，每套目前只有建账价一个记录点，暂无降价事件；每日追踪跑起来后，新降价会自动列在这里。</span>';
   }
@@ -2737,7 +2738,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-17 13:04 UTC';
+var BUILD_TS='2026-12-17 15:04 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
