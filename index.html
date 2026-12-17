@@ -2033,7 +2033,7 @@ function bhCardTouchEnd(ev,n){
 function bhCard(h){
  var p=bhPpsf(h),bd=BH_BADGE[h.tier];
  var badge=bd?'<span class="bh-badge '+bd[1]+'">'+bd[0]+"</span>":"";
- var spec=[h.beds+" 卧",h.baths+" 卫"];
+ var spec=[h.beds+" 卧",(h.baths&&h.baths!=="未标注"?h.baths+" 卫":"卫浴未标注")];
  if(h.sqft)spec.push(h.sqft.toLocaleString("en-US")+" sqft");
  if(h.lot&&h.lot!=="未标注")spec.push("地块 "+h.lot);
  if(p)spec.push("$"+p+"/sqft");
@@ -2167,13 +2167,13 @@ function bhDetail(n){
   +(h.photos.length>1?'<button class="bh-gal-nav prev" onclick="bhGalNav(-1)" aria-label="上一张">‹</button><button class="bh-gal-nav next" onclick="bhGalNav(1)" aria-label="下一张">›</button><span class="bh-gal-pg" id="bh-gal-pg">1 / '+h.photos.length+"</span>":"")
   +'</div><div class="bh-gal-thumbs">'+h.photos.map(function(u,i){return '<img src="'+u+'" alt="第'+(i+1)+'张房源照片" loading="lazy" decoding="async" data-i="'+i+'" tabindex="0" role="button" aria-label="查看第'+(i+1)+'张房源照片" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}" onclick="bhGal(this)" onerror="this.remove()"'+(i===0?' class="bh-on"':"")+">"}).join("")+'</div><div class="bh-gal-cap">照片来自房源页外链，版权归原房源方；点缩略图或用 ‹ › 按钮翻页，触摸可左右滑动。</div></div>': '<div style="background:#1d2c4d;border:1px solid #35507e;border-radius:10px;padding:12px 14px;margin:0 0 10px;color:#8fa3c8;font-size:.88em">📷 暂无照片——房源页未收录图链。</div>')
  +'<div style="font-size:.9em;line-height:1.9">'
- +'<span class="bh-kv">户型</span> '+h.beds+" 卧 / "+h.baths+" 卫<br>"
+ +'<span class="bh-kv">户型</span> '+h.beds+" 卧 / "+(h.baths&&h.baths!=="未标注"?h.baths+" 卫":"卫浴未标注")+"<br>"
  +'<span class="bh-kv">面积</span> '+(h.sqft?h.sqft.toLocaleString("en-US")+" sqft":"未标注")+(p?"（$"+p+"/sqft，本批中位 $760）":"")+"<br>"
  +'<span class="bh-kv">地块</span> '+h.lot+"<br>"
  +'<span class="bh-kv">房龄</span> '+(h.year||"年份未核")+"<br>"
  +(h.renov?'<span class="bh-kv">翻新</span> '+h.renov+"<br>":"")
  +(h.open_house?'<span class="bh-kv">开放日</span> '+bhOhVal(h)+"<br>":"")
- +'<span class="bh-kv">挂牌</span> '+h.days+(h.cum_dom?"<br><span class='bh-kv'>累计挂牌</span> "+h.cum_dom+" 天"+(h.dom_note?"（"+h.dom_note+"）":""):"")+(h.mls?"<br><span class='bh-kv'>MLS#</span> "+h.mls:"")+"<br>"
+ +'<span class="bh-kv">挂牌</span> '+(h.tier==="pending"&&h.days!=="已 Pending"?"已 Pending（挂牌 "+h.days+"）":h.days)+(h.cum_dom?"<br><span class='bh-kv'>累计挂牌</span> "+h.cum_dom+" 天"+(h.dom_note?"（"+h.dom_note+"）":""):"")+(h.mls?"<br><span class='bh-kv'>MLS#</span> "+h.mls:"")+"<br>"
  +(typeof bhSpark==="function"?bhSpark(h):"")
  +"</div>"
  +'<div style="margin-top:4px"><span class="bh-kv">学校链</span>'+bhChainHTML(h.chain)+"</div>"
@@ -2736,7 +2736,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-17 06:03 UTC';
+var BUILD_TS='2026-12-17 08:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
