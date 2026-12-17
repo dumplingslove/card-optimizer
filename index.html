@@ -1313,7 +1313,7 @@ renderRecs();
 <div style="font-weight:700;color:#fff;font-size:.92em;margin:2px 0 4px">🎯 「你要的那种」：第一梯队学校链 vs 其他 BSD 已核实</div>
 <div id="bh-t1bars"></div>
 <div style="font-size:.76em;color:#8fa3c8;line-height:1.6;margin:2px 0 12px">第一梯队链 n=9、对照组 n=18（学校已核实的 Tier A 成交；链定义见学区页）。抢手体现在<b>周转快</b>、不是加价——出价锚为挂牌价 96–97%。</div>
-<div style="font-weight:700;color:#fff;font-size:.92em;margin:2px 0 6px">🔴 实时追踪 · 本站在售 134 套</div>
+<div style="font-weight:700;color:#fff;font-size:.92em;margin:2px 0 6px">🔴 实时追踪 · 本站收录 134 套（在售 114 · Pending 20）</div>
 <div id="bh-track"></div>
 <div style="font-size:.76em;color:#8fa3c8;line-height:1.6;margin-top:10px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:2px">数据口径与局限</div><div>数据说明：① 本回溯共 270 套（2026-10-25 扩样修订：以 King County Assessor 县成交记录逐条核实，补入 172 套 Tier B；其成交价/日期为县记录精确值、无 DOM 与比值，只计成交量）。县记录全口径核实：符合条件（Bellevue/Medina/Clyde Hill 独栋、$180–500 万、≥4 卧 ≥3 卫）的成交至少 268 套（县严格卫浴口径），按 MLS 卫浴算法加登记尾差估计真实总量约 285–355 套，本样本覆盖约八成至九成五。② <b>DOM 口径局限</b>：页面 DOM 是当前一轮挂牌的天数；在售审计发现「撤牌重挂洗天数」普遍存在，成交样本同样可能被洗——慢销的真实占比与天数被系统性低估，DOM≥60 的 n=4 应理解为下限。③ Q3 的 Tier A 仍薄（7 套，DOM/比值仅供参考），但含县记录的成交量已达 69 套；Q4 仅 10 月上旬登记 7 套、未齐。2025Q4 门户快照偏密的现象已由县记录补样稀释（该季总量 54 套）。④ 学校链结论只基于 27 套已核实 Tier A，其余 243 套未逐套核学校（县记录地址均在三市市界内；个别南 Bellevue 地址可能属 Issaquah 学区，已识别并剔除 1 例）。⑤ 在售台账 116 套的中位挂牌单价约 $775/sqft，比已成交中位 $739 高约 4.9%——在售的是「还没卖掉的」，别拿挂牌价当市场价。⑥ 降价史字段仅 7/82 套 Tier A 有据，相关结论只作旁证。完整口径见回溯分析报告（2026-10-25，含扩样修订节）。</div></div></div>
 </div>
@@ -1785,7 +1785,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 <span id="bh-count" role="status" aria-live="polite" style="color:#9fb6d8;font-size:.82em"></span>
 </div>
 <div id="bh-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px"></div>
-<p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:10px">房源数据截至 <span id="bh-list-asof">2026-11-26</span>，来自公开挂牌页（Redfin / Compass / RE/MAX / Homes.com 等）；编号与地图针一一对应。约看前请复核价格与在售状态。off-market 卡片（勾选 🏗️ 只看 off-market 可见）来自建商官网、MyBuildingPermit 公开许可记录与 Zillow / Redfin 房源页，部分条目学区与价格待核。</p>
+<p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:10px">房源数据截至 <span id="bh-list-asof">2026-12-17</span>，来自公开挂牌页（Redfin / Compass / RE/MAX / Homes.com 等）；编号与地图针一一对应。约看前请复核价格与在售状态。off-market 卡片（勾选 🏗️ 只看 off-market 可见）来自建商官网、MyBuildingPermit 公开许可记录与 Zillow / Redfin 房源页，部分条目学区与价格待核。</p>
 </div>
 </div>
 <div class="bh-modal-bg" id="bh-modal-bg" onclick="if(event.target===this)bhClose()">
@@ -2184,7 +2184,7 @@ function bhDetail(n){
 +(h.bd?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:4px">🏗️ 建商与口碑</div><div style="font-size:.9em;line-height:1.8">'+(h.bd.n?("<b>"+h.bd.n+"</b>（"+h.bd.t+"）"):("建商未知（"+h.bd.t+"）"))+"</div>"+bhBdScale(h.bd)+'<div style="font-size:.85em;color:#bbb;line-height:1.7;margin-top:4px">'+h.bd.note+'</div>'+(h.bd.src&&h.bd.src.length?'<div style="font-size:.75em;margin-top:5px;color:#8c8c8c">来源：'+h.bd.src.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#7cc4ff">['+(i+1)+"]</a>"}).join(" ")+"</div>":"")+"</div>":"")
 +(h.approx?'<p style="color:#f0b35e;font-size:.8em;margin-top:8px">📍 地图位置为社区示意点，非精确门牌位置。</p>':"")
  +'<div style="margin-top:14px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff">'+bhRfLabel(h)+'</a></div>'
- +'<p style="color:#8c8c8c;font-size:.75em;margin-top:10px">数据截至 '+(typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf?BH_TRACK.asOf:"2026-10-27")+'，约看前请复核价格与在售状态。</p>';
+ +'<p style="color:#8c8c8c;font-size:.75em;margin-top:10px">数据截至 '+(typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf?BH_TRACK.asOf:"2026-12-17")+'，约看前请复核价格与在售状态。</p>';
  document.getElementById("bh-modal").innerHTML=html;
  document.getElementById("bh-modal-bg").style.display="flex";window._bhModalScrollY=window.scrollY||0;document.body.style.overflow="hidden";
 }
@@ -2406,13 +2406,13 @@ bhRender();
 <div class="fire-stat"><div class="num">134 套</div><div class="label">本站收录房源（台账追踪中）</div></div>
 <div class="fire-stat"><div class="num">$2,998,000</div><div class="label">全体中位挂牌价</div></div>
 <div class="fire-stat"><div class="num">$280–420 万</div><div class="label">实际竞争区（Somerset / Enatai / West Bellevue / Clyde Hill 入门段）</div></div>
-<div class="fire-stat"><div class="num">32 套</div><div class="label">$180–250 万档存量——以老房为主，10 套建于 1970 年前</div></div>
+<div class="fire-stat"><div class="num">28 套</div><div class="label">$180–250 万档存量——以老房为主，8 套建于 1970 年前</div></div>
 </div>
 <div style="overflow-x:auto"><table class="mf-tb"><tr><th scope=col>价格档</th><th scope=col>套数</th><th scope=col>档内中位价</th><th scope=col>备注</th></tr>
 <tr><td>$180 万以下</td><td>5</td><td>$1,750,000</td><td style="text-align:left">低于 $180 万监测下限；含 1 套 2022 年建（Newport 片区，$179 万）</td></tr>
 <tr><td>$180–250 万</td><td>28</td><td>$2,256,250</td><td style="text-align:left">以老房为主（8 套建于 1970 年前）；另有 6 套 2020 年后建</td></tr>
-<tr><td>$250–350 万</td><td>62</td><td>$2,998,000</td><td style="text-align:left">全表最大一档（62 套，近半数）；最佳链 6 套中有 1 套在本档（#24）</td></tr>
-<tr><td>$350 万以上</td><td>39</td><td>$4,450,000</td><td style="text-align:left">98004 邮编区 30 套居多；含 Medina 高价段 3 套</td></tr>
+<tr><td>$250–350 万</td><td>63</td><td>$2,995,000</td><td style="text-align:left">全表最大一档（63 套，近半数）；最佳链 6 套中有 1 套在本档（#24）</td></tr>
+<tr><td>$350 万以上</td><td>38</td><td>$4,455,000</td><td style="text-align:left">98004 邮编区 30 套居多；含 Medina 高价段 3 套</td></tr>
 </table></div>
 <p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:8px">每日持续监控中：只报过筛的新房源、已见房源降价 ≥3% 或 ≥$5 万与状态变化；对口 Somerset 的新房源置顶单独报。</p>
 </div>
@@ -2487,7 +2487,7 @@ bhRender();
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">
 <span class="bh-chip sch">现房锚：Redmond · 1989 年建 · 2,570 sqft</span>
 <span class="bh-chip sch">真升级样本中位成交 $315 万（近一年 270 套成交口径）</span>
-<span class="bh-chip sch">在售 134 套：升级线内 111 · 入场券 23</span>
+<span class="bh-chip sch">收录 134 套：升级线内 111 · 入场券 23（在售 114）</span>
 </div>
 <div style="font-size:.85em;color:#ccc;margin-top:8px">
 <div style="margin-bottom:3px">2010 后新建占比（层高 9–10 英尺的代理口径）：</div>
@@ -2736,7 +2736,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-17 02:04 UTC';
+var BUILD_TS='2026-12-17 04:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
