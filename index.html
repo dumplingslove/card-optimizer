@@ -1608,7 +1608,9 @@ function bhSpark(h){
  var tr=document.getElementById("bh-track");
  if(tr){
   var h='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">';
-  h+='<span class="bh-tag" style="background:#1d2c4d;color:#9fd8ff;border-radius:20px;padding:2px 10px;font-size:.8em">在售 '+BH_TRACK.active+" 套</span>";
+  var _bhPend=(typeof BH_HOMES!=="undefined")?BH_HOMES.filter(function(x){return x.tier==="pending"}).length:0;
+  var _bhTot=(typeof BH_HOMES!=="undefined")?BH_HOMES.length:BH_TRACK.active;
+  h+='<span class="bh-tag" style="background:#1d2c4d;color:#9fd8ff;border-radius:20px;padding:2px 10px;font-size:.8em">收录 '+_bhTot+" 套（在售 "+(_bhTot-_bhPend)+" · Pending "+_bhPend+"）</span>";
   BH_TRACK.bands.forEach(function(b){h+='<span class="bh-tag" style="background:#1d2c4d;color:#9fd8ff;border-radius:20px;padding:2px 10px;font-size:.8em">'+b[0]+"："+b[1]+" 套</span>"});
   h+="</div>";
   h+='<div style="font-size:.86em;line-height:1.8;color:#ddd"><b>最近降价事件：</b>';
@@ -2399,7 +2401,7 @@ bhRender();
 </script>
 <div class="section" data-subpage="school">
 <h2>🏡 Bellevue 学区换房 · 市场总览</h2>
-<p style="color:#aaa;font-size:.85em;line-height:1.6;margin-bottom:12px">公开市场研究 · 2026-10-25 建账、每日盯盘持续更新（Redfin / Compass / RE/MAX 公开挂牌页）；口径：BSD 独栋 · $180–500 万 · ≥4 卧 ≥3 卫；现收录 134 套（含 15 套 Pending），约看前逐套复核。</p>
+<p style="color:#aaa;font-size:.85em;line-height:1.6;margin-bottom:12px">公开市场研究 · 2026-10-25 建账、每日盯盘持续更新（Redfin / Compass / RE/MAX 公开挂牌页）；口径：BSD 独栋 · $180–500 万 · ≥4 卧 ≥3 卫；现收录 134 套（含 19 套 Pending），约看前逐套复核。</p>
 <div class="fire-stats">
 <div class="fire-stat"><div class="num">134 套</div><div class="label">本站收录房源（台账追踪中）</div></div>
 <div class="fire-stat"><div class="num">$2,998,000</div><div class="label">全体中位挂牌价</div></div>
@@ -2734,7 +2736,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-17 00:04 UTC';
+var BUILD_TS='2026-12-17 01:05 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
