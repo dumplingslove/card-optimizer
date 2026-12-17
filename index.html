@@ -2015,7 +2015,7 @@ function bhOhVal(h){
  if(oh.indexOf("近期无")===0||oh==="未核实")return t;
  var ck=bhOhFmtCk(h.ohck);
  t+=ck?("（"+ck+"已核）"):"（核实日期未记录）";
- t+=' <a href="'+h.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#7cc4ff">'+(bhIsRf(h.url)?"Redfin 确认":"原页确认")+' ↗</a>';
+ if(h.url)t+=' <a href="'+h.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#7cc4ff">'+(bhIsRf(h.url)?"Redfin 确认":"原页确认")+' ↗</a>';
  return t;
 }
 var BH_TSX=null,BH_TSY=null;
@@ -2053,7 +2053,7 @@ function bhCard(h){
  +'<div style="margin-top:6px"><button onclick="event.stopPropagation();bhDetail('+h.n+')" style="background:#ffd93d;color:#1a1a2e;border:1px solid #ffd93d;border-radius:22px;padding:9px 20px;font-size:.92em;font-weight:800;cursor:pointer">详情</button></div>'
  +'<div style="color:#fff;font-weight:600;margin:2px 0">📍 '+h.addr+'</div><div style="color:#9fb6d8;font-size:.8em">'+h.city+"</div>"
  +'<div style="font-size:.84em;color:#ccc;margin:6px 0">'+spec.join(" · ")+"</div>"
- +'<div style="margin:2px 0 8px"><a href="'+h.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#7cc4ff;font-size:.88em;font-weight:600">'+bhRfLabel(h)+'</a></div>'
+ +(h.url?'<div style="margin:2px 0 8px"><a href="'+h.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#7cc4ff;font-size:.88em;font-weight:600">'+bhRfLabel(h)+'</a></div>':"")
  +(h.oneliner?'<div class="bh-ol">🗣 小美点评：'+h.oneliner+"</div>":"")
  +(h.ftags&&h.ftags.length?'<div class="bh-ftags">'+h.ftags.map(function(t){return '<span class="bh-ftag">'+t+"</span>"}).join("")+"</div>":"")
  +bhSumTab(h)
@@ -2160,7 +2160,7 @@ function bhDetail(n){
  +'<div style="color:#fff;font-weight:700;font-size:1.05em;margin-top:2px">No.'+h.n+" · "+h.addr+'</div><div style="color:#9fb6d8;font-size:.85em">'+h.city+"</div></div>"
  +'<button onclick="bhClose();bhLocate(null,'+n+')" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:8px;padding:6px 12px;cursor:pointer;margin-right:6px">📍 在地图上看</button><button onclick="bhClose()" style="background:#1d2c4d;color:#eee;border:1px solid #35507e;border-radius:8px;padding:6px 12px;cursor:pointer">✕ 关闭</button></div>'
  +'<div style="margin:8px 0"><span class="bh-tag hot">'+BH_TIER[h.tier].label+"</span>"+tags+(h.ver?'<span class="bh-ver">✔ 逐页核实</span>':'<span class="bh-ver w">⚠ 聚合页信息，约看前复核</span>')+"</div>"
- +'<div style="margin:0 0 10px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff;font-weight:700">'+bhRfLabel(h)+'</a></div>'
+ +(h.url?'<div style="margin:0 0 10px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff;font-weight:700">'+bhRfLabel(h)+'</a></div>':"")
  +(h.summary_line?'<div style="color:#ffd93d;font-size:.93em;margin:0 0 2px;line-height:1.6">'+h.summary_line+"</div>":"")
  +(h.oneliner?'<div class="bh-ol">🗣 小美点评：'+h.oneliner+"</div>":"")
  +(h.photos&&h.photos.length?'<div class="bh-gal"><div class="bh-gal-wrap" ontouchstart="bhTouchStart(event)" ontouchend="bhTouchEnd(event)"><img class="bh-gal-main" id="bh-gal-main" decoding="async" src="'+h.photos[0]+'" alt="'+String(h.addr||"房源").replace(/"/g,"&quot;")+' 房源照片" onerror="this.parentNode.parentNode.style.display=\'none\'">'
@@ -2170,7 +2170,7 @@ function bhDetail(n){
  +'<span class="bh-kv">户型</span> '+h.beds+" 卧 / "+h.baths+" 卫<br>"
  +'<span class="bh-kv">面积</span> '+(h.sqft?h.sqft.toLocaleString("en-US")+" sqft":"未标注")+(p?"（$"+p+"/sqft，本批中位 $760）":"")+"<br>"
  +'<span class="bh-kv">地块</span> '+h.lot+"<br>"
- +'<span class="bh-kv">房龄</span> '+h.year+"<br>"
+ +'<span class="bh-kv">房龄</span> '+(h.year||"年份未核")+"<br>"
  +(h.renov?'<span class="bh-kv">翻新</span> '+h.renov+"<br>":"")
  +(h.open_house?'<span class="bh-kv">开放日</span> '+bhOhVal(h)+"<br>":"")
  +'<span class="bh-kv">挂牌</span> '+h.days+(h.cum_dom?"<br><span class='bh-kv'>累计挂牌</span> "+h.cum_dom+" 天"+(h.dom_note?"（"+h.dom_note+"）":""):"")+(h.mls?"<br><span class='bh-kv'>MLS#</span> "+h.mls:"")+"<br>"
@@ -2183,7 +2183,7 @@ function bhDetail(n){
  +(h.rf?'<div style="background:#241418;border:1px solid #6e2f3a;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#ff9d9d;font-weight:700;margin-bottom:6px">⚠ 避雷尽调 · '+h.rf.lv+'（'+(h.rf.dt||'2026-10-25 查核')+'）</div>'+bhCauseChip(h)+(h.rf.vd?'<div style="font-size:.88em;margin-bottom:2px;line-height:1.6"><b>裁决：</b>'+h.rf.vd+"</div>":"")+(h.rf.items.length?h.rf.items.map(function(it){return '<div class="bh-rf-item"><span class="bh-rf-dot" style="background:'+(h.rf.lv==="实锤"?"#ff6b6b":h.rf.lv==="传闻"?"#ffd93d":"#4ecdc4")+'"></span><span><b style="font-size:.86em">'+it.f+'</b></span><div class="bh-rf-ev">'+it.e+(it.u?' <a href="'+it.u+'" target="_blank" rel="noopener" style="color:#7cc4ff" onclick="event.stopPropagation()">来源 ↗</a>':"")+"</div></div>"}).join(""):'<div style="font-size:.85em;color:#bbb">'+(h.rf.lv==="未查"?'避雷尚未查核，无红旗条目可列。':'本轮未发现红旗条目。')+'</div>')+"</div>":"")
 +(h.bd?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:4px">🏗️ 建商与口碑</div><div style="font-size:.9em;line-height:1.8">'+(h.bd.n?("<b>"+h.bd.n+"</b>（"+h.bd.t+"）"):("建商未知（"+h.bd.t+"）"))+"</div>"+bhBdScale(h.bd)+'<div style="font-size:.85em;color:#bbb;line-height:1.7;margin-top:4px">'+h.bd.note+'</div>'+(h.bd.src&&h.bd.src.length?'<div style="font-size:.75em;margin-top:5px;color:#8c8c8c">来源：'+h.bd.src.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#7cc4ff">['+(i+1)+"]</a>"}).join(" ")+"</div>":"")+"</div>":"")
 +(h.approx?'<p style="color:#f0b35e;font-size:.8em;margin-top:8px">📍 地图位置为社区示意点，非精确门牌位置。</p>':"")
- +'<div style="margin-top:14px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff">'+bhRfLabel(h)+'</a></div>'
+ +(h.url?'<div style="margin-top:14px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff">'+bhRfLabel(h)+'</a></div>':"")
  +'<p style="color:#8c8c8c;font-size:.75em;margin-top:10px">数据截至 '+(typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf?BH_TRACK.asOf:"2026-12-17")+'，约看前请复核价格与在售状态。</p>';
  document.getElementById("bh-modal").innerHTML=html;
  document.getElementById("bh-modal-bg").style.display="flex";window._bhModalScrollY=window.scrollY||0;document.body.style.overflow="hidden";
@@ -2736,7 +2736,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-17 05:05 UTC';
+var BUILD_TS='2026-12-17 06:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
