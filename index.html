@@ -1605,6 +1605,7 @@ function bhSpark(h){
   +frow("成交单价相对自身价格档中位",F.ppsr,S.ppsr,function(v){return v.toFixed(1)+"%"})
   +'<div style="font-size:.78em;color:#8fa3c8">滞销极端个案：挂 351 天、降 7 次共 −18.5%；滞销 4 套中 3 套是 2020 年后新房——开价过高是这组主线。</div>';
  }
+ function bhTrackRender(){
  var tr=document.getElementById("bh-track");
  if(tr){
   var h='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">';
@@ -1626,6 +1627,8 @@ function bhSpark(h){
   h+='</div><div style="font-size:.76em;color:#8fa3c8;margin-top:6px">数据截至 '+BH_TRACK.asOf+"，每日更新。</div>";
   tr.innerHTML=h;
  }
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bhTrackRender);else bhTrackRender();
 })();
 </script>
 
@@ -2738,7 +2741,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-17 15:04 UTC';
+var BUILD_TS='2026-12-17 16:04 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
