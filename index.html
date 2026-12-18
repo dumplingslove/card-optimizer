@@ -1312,7 +1312,7 @@ renderRecs();
 <div style="font-weight:700;color:#fff;font-size:.92em;margin:2px 0 4px">🎯 「你要的那种」：第一梯队学校链 vs 其他 BSD 已核实</div>
 <div id="bh-t1bars"></div>
 <div style="font-size:.76em;color:#8fa3c8;line-height:1.6;margin:2px 0 12px">第一梯队链 n=9、对照组 n=18（学校已核实的 Tier A 成交；链定义见学区页）。抢手体现在<b>周转快</b>、不是加价——出价锚为挂牌价 96–97%。</div>
-<div style="font-weight:700;color:#fff;font-size:.92em;margin:2px 0 6px">🔴 实时追踪 · 本站收录 134 套（在售 111 · Pending 22）</div>
+<div style="font-weight:700;color:#fff;font-size:.92em;margin:2px 0 6px">🔴 实时追踪 · 本站收录 <span id="bh-track-total">133</span> 套（在售 <span id="bh-track-active">111</span> · Pending <span id="bh-track-pending">22</span>）</div>
 <div id="bh-track"></div>
 <div style="font-size:.76em;color:#8fa3c8;line-height:1.6;margin-top:10px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:2px">数据口径与局限</div><div>数据说明：① 本回溯共 270 套（2026-10-25 扩样修订：以 King County Assessor 县成交记录逐条核实，补入 172 套 Tier B；其成交价/日期为县记录精确值、无 DOM 与比值，只计成交量）。县记录全口径核实：符合条件（Bellevue/Medina/Clyde Hill 独栋、$180–500 万、≥4 卧 ≥3 卫）的成交至少 268 套（县严格卫浴口径），按 MLS 卫浴算法加登记尾差估计真实总量约 285–355 套，本样本覆盖约八成至九成五。② <b>DOM 口径局限</b>：页面 DOM 是当前一轮挂牌的天数；在售审计发现「撤牌重挂洗天数」普遍存在，成交样本同样可能被洗——慢销的真实占比与天数被系统性低估，DOM≥60 的 n=4 应理解为下限。③ Q3 的 Tier A 仍薄（7 套，DOM/比值仅供参考），但含县记录的成交量已达 69 套；Q4 仅 10 月上旬登记 7 套、未齐。2025Q4 门户快照偏密的现象已由县记录补样稀释（该季总量 54 套）。④ 学校链结论只基于 27 套已核实 Tier A，其余 243 套未逐套核学校（县记录地址均在三市市界内；个别南 Bellevue 地址可能属 Issaquah 学区，已识别并剔除 1 例）。⑤ 本站在售 114 套的中位挂牌单价约 $770/sqft，比已成交中位 $739 高约 4.2%——在售的是「还没卖掉的」，别拿挂牌价当市场价。⑥ 降价史字段仅 7/82 套 Tier A 有据，相关结论只作旁证。完整口径见回溯分析报告（2026-10-25，含扩样修订节）。</div></div></div>
 </div>
@@ -1789,7 +1789,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 <span id="bh-count" role="status" aria-live="polite" style="color:#9fb6d8;font-size:.82em"></span>
 </div>
 <div id="bh-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px"></div>
-<p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:10px">房源数据截至 <span id="bh-list-asof">2026-12-17</span>，来自公开挂牌页（Redfin / Compass / RE/MAX / Homes.com 等）；编号与地图针一一对应。约看前请复核价格与在售状态。off-market 卡片（勾选 🏗️ 只看 off-market 可见）来自建商官网、MyBuildingPermit 公开许可记录与 Zillow / Redfin 房源页，部分条目学区与价格待核。</p>
+<p style="color:#929292;font-size:.78em;line-height:1.6;margin-top:10px">房源数据截至 <span id="bh-list-asof">2026-12-18</span>，来自公开挂牌页（Redfin / Compass / RE/MAX / Homes.com 等）；编号与地图针一一对应。约看前请复核价格与在售状态。off-market 卡片（勾选 🏗️ 只看 off-market 可见）来自建商官网、MyBuildingPermit 公开许可记录与 Zillow / Redfin 房源页，部分条目学区与价格待核。</p>
 </div>
 </div>
 <div class="bh-modal-bg" id="bh-modal-bg" onclick="if(event.target===this)bhClose()">
@@ -2125,6 +2125,8 @@ function bhStats(){
  st.innerHTML=chip("🏠 跟踪 "+tot+" 套","bhQuickFilter('all')")+chip("⭐ 重点推荐 "+star+" 套","bhQuickFilter('star')")+chip("🎯 谈判目标 "+neg+" 套","bhQuickFilter('neg')")+chip("🏆 最佳链 "+best+" 套","bhQuickFilter('best')")+chip("🗓️ 有开放日 "+oh+" 套","bhQuickFilter('oh')")+chip("📉 降过价 "+dr+" 套","bhQuickFilter('drop')");
  var ue=document.getElementById("bh-up-n");if(ue)ue.textContent=BH_HOMES.filter(function(h){return h.line==="upgrade"}).length;
  var te=document.getElementById("bh-tk-n");if(te)te.textContent=BH_HOMES.filter(function(h){return h.line==="ticket"}).length;
+ var _bhPendN=BH_HOMES.filter(function(h){return h.tier==="pending"}).length;
+ [["bh-total-n",BH_HOMES.length+" 套"],["bh-track-total",BH_HOMES.length],["bh-track-active",BH_HOMES.length-_bhPendN],["bh-track-pending",_bhPendN],["bh-picks-total",BH_HOMES.length],["bh-chip-total",BH_HOMES.length],["bh-chip-up",BH_HOMES.filter(function(h){return h.line==="upgrade"}).length],["bh-chip-tk",BH_HOMES.filter(function(h){return h.line==="ticket"}).length],["bh-chip-active",BH_HOMES.length-_bhPendN]].forEach(function(p){var e=document.getElementById(p[0]);if(e)e.textContent=p[1]});
  var pk=document.getElementById("bh-picks");if(pk){
   var t=BH_HOMES.filter(function(h){return h.tier==="top"})[0];
   var bs=BH_HOMES.filter(function(h){return window.BH_ACCESS&&BH_ACCESS[h.n]&&BH_ACCESS[h.n].chain_grade==="best"});
@@ -2195,7 +2197,7 @@ function bhDetail(n){
 +(h.bd?'<div style="background:#132038;border:1px solid #2a4a7f;border-radius:10px;padding:11px 13px;margin-top:12px"><div style="color:#9fd8ff;font-weight:700;margin-bottom:4px">🏗️ 建商与口碑</div><div style="font-size:.9em;line-height:1.8">'+(h.bd.n?("<b>"+h.bd.n+"</b>（"+h.bd.t+"）"):("建商未知（"+h.bd.t+"）"))+"</div>"+bhBdScale(h.bd)+'<div style="font-size:.85em;color:#bbb;line-height:1.7;margin-top:4px">'+h.bd.note+'</div>'+(h.bd.src&&h.bd.src.length?'<div style="font-size:.75em;margin-top:5px;color:#8c8c8c">来源：'+h.bd.src.map(function(u,i){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#7cc4ff">['+(i+1)+"]</a>"}).join(" ")+"</div>":"")+"</div>":"")
 +(h.approx?'<p style="color:#f0b35e;font-size:.8em;margin-top:8px">📍 地图位置为社区示意点，非精确门牌位置。</p>':"")
  +(h.url?'<div style="margin-top:14px"><a href="'+h.url+'" target="_blank" rel="noopener" style="color:#7cc4ff">'+bhRfLabel(h)+'</a></div>':"")
- +'<p style="color:#8c8c8c;font-size:.75em;margin-top:10px">数据截至 '+(typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf?BH_TRACK.asOf:"2026-12-17")+'，约看前请复核价格与在售状态。</p>';
+ +'<p style="color:#8c8c8c;font-size:.75em;margin-top:10px">数据截至 '+(typeof BH_TRACK!=="undefined"&&BH_TRACK.asOf?BH_TRACK.asOf:"2026-12-18")+'，约看前请复核价格与在售状态。</p>';
  document.getElementById("bh-modal").innerHTML=html;
  document.getElementById("bh-modal-bg").style.display="flex";window._bhModalScrollY=window.scrollY||0;document.body.style.overflow="hidden";
 }
@@ -2414,7 +2416,7 @@ bhRender();
 <h2>🏡 Bellevue 学区换房 · 市场总览</h2>
 <p style="color:#aaa;font-size:.85em;line-height:1.6;margin-bottom:12px">公开市场研究 · 2026-10-25 建账、每日盯盘持续更新（Redfin / Compass / RE/MAX 公开挂牌页）；口径：BSD 独栋 · $180–500 万 · ≥4 卧 ≥3 卫；现收录 133 套（含 22 套 Pending），约看前逐套复核。</p>
 <div class="fire-stats">
-<div class="fire-stat"><div class="num">134 套</div><div class="label">本站收录房源（台账追踪中）</div></div>
+<div class="fire-stat"><div class="num" id="bh-total-n">133 套</div><div class="label">本站收录房源（台账追踪中）</div></div>
 <div class="fire-stat"><div class="num">$2,998,000</div><div class="label">全体中位挂牌价</div></div>
 <div class="fire-stat"><div class="num">$280–420 万</div><div class="label">实际竞争区（Somerset / Enatai / West Bellevue / Clyde Hill 入门段）</div></div>
 <div class="fire-stat"><div class="num">28 套</div><div class="label">$180–250 万档存量——以老房为主，8 套建于 1970 年前</div></div>
@@ -2429,7 +2431,7 @@ bhRender();
 </div>
 <div class="section" data-subpage="school">
 <h2>⭐ 重点房源（公开挂牌信息）</h2>
-<p style="color:#929292;font-size:.78em;line-height:1.6;margin-bottom:10px">按台账最新裁决选出（2026-12-10）：本批暂无 ⭐、最佳链 6 套全列；完整 134 套见看房页，逐套避雷与建商在详情里。</p>
+<p style="color:#929292;font-size:.78em;line-height:1.6;margin-bottom:10px">按台账最新裁决选出（2026-12-10）：本批暂无 ⭐、最佳链 6 套全列；完整 <span id="bh-picks-total">133</span> 套见看房页，逐套避雷与建商在详情里。</p>
 <div class="acct-grid">
 <div class="acct-box"><span class="an">4825 134th Pl SE, Bellevue</span> <b>$2,690,000</b> <span style="color:#ffd93d">最佳链 · 通达 97</span><br>5 卧 / 3.5 卫 ｜ 4,010 sqft ｜ 地块 13,504 sqft ｜ 1981 年建<br><div class="bh-chain"><div class="bh-node"><div class="st">小学</div><div class="nm">Somerset Elementary</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">中学</div><div class="nm">Tyee</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">高中</div><div class="nm">Newport High</div></div></div><div style="font-size:.85em;color:#9fb6d8">全表仅 6 套小学→初中→高中三级全直升 Top 3 之一（另五套 #32、#33、#122、#136、#141）；单价比同档低约两成</div>裁决：可关注·待查因——$30 万翻新在市许可系统查无记录、FEMA/滑坡逐址未核实；下 offer 前验房（边坡/排水）+ 调许可档案。<br><a href="https://www.redfin.com/WA/Bellevue/4825-134th-Pl-SE-98006/home/238747" target="_blank" rel="noopener">Redfin 挂牌页 ↗</a></div>
 <div class="acct-box"><span class="an">4331 136th Pl SE, Bellevue</span> <b>$2,300,000</b> <span style="color:#ffd93d">最佳链 · 通达 97</span><br>4 卧 / 3.5 卫 ｜ 3,200 sqft ｜ 地块 9,900 sqft ｜ 1960 年建<br><div class="bh-chain"><div class="bh-node"><div class="st">小学</div><div class="nm">Somerset Elementary</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">中学</div><div class="nm">Tyee</div></div><span class="bh-arrow">→</span><div class="bh-node"><div class="st">高中</div><div class="nm">Newport High</div></div></div><div style="font-size:.85em;color:#9fb6d8">全表第二套三级全直升 Top 3 最佳链；累计降价 $50 万（$280 万 → $230 万），湖景+城景+山景</div>裁决：可关注·待查因——1960 年老房的下水道/油罐/边坡等关键项未核实（cause=unknown）；下 offer 前四件套：验房 + sewer scope + 油罐除役证明 + 边坡/排水评估。<br><a href="https://moderntrendsrealty.com/property/2537118/" target="_blank" rel="noopener">房源原页 ↗</a></div>
@@ -2498,7 +2500,7 @@ bhRender();
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">
 <span class="bh-chip sch">现房锚：Redmond · 1989 年建 · 2,570 sqft</span>
 <span class="bh-chip sch">真升级样本中位成交 $315 万（近一年 270 套成交口径）</span>
-<span class="bh-chip sch">收录 134 套：升级线内 111 · 入场券 23（在售 114）</span>
+<span class="bh-chip sch">收录 <span id="bh-chip-total">133</span> 套：升级线内 <span id="bh-chip-up">105</span> · 入场券 <span id="bh-chip-tk">28</span>（在售 <span id="bh-chip-active">111</span>）</span>
 </div>
 <div style="font-size:.85em;color:#ccc;margin-top:8px">
 <div style="margin-bottom:3px">2010 后新建占比（层高 9–10 英尺的代理口径）：</div>
@@ -2747,7 +2749,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-18 02:04 UTC';
+var BUILD_TS='2026-12-18 03:04 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
