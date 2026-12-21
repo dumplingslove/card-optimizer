@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 14:02 UTC';
+var BUILD_TS='2026-12-21 15:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -2805,9 +2805,10 @@ document.addEventListener('keydown',function(ev){
  var fab=document.getElementById('authFab');
  if(fab){fab.setAttribute('aria-expanded','false');fab.focus();}
 });
-function shareSite(){var btn=document.getElementById('shareBtn'),toast=document.getElementById('shareToast');function done(){if(btn){btn.textContent='✅';btn.classList.add('copied');setTimeout(function(){btn.textContent='🔗';btn.classList.remove('copied')},2000)}if(toast){toast.textContent='';setTimeout(function(){toast.textContent='✅ 链接已复制，快去分享吧！';toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2000)},30)}}
+function shareSite(){var btn=document.getElementById('shareBtn'),toast=document.getElementById('shareToast');function show(ok){if(btn){btn.textContent=ok?'✅':'⚠️';if(ok)btn.classList.add('copied');setTimeout(function(){btn.textContent='🔗';btn.classList.remove('copied')},ok?2000:4000)}if(toast){toast.textContent='';setTimeout(function(){toast.textContent=ok?'✅ 链接已复制，快去分享吧！':'⚠️ 复制失败，请手动复制：'+SITE_URL;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},ok?2000:4000)},30)}}
+function done(){show(true)}function fail(){show(false)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SITE_URL).then(done).catch(function(){fallbackCopy()})}else{fallbackCopy()}
-function fallbackCopy(){var ta=document.createElement('textarea');ta.value=SITE_URL;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}}
+function fallbackCopy(){var ta=document.createElement('textarea');ta.value=SITE_URL;ta.readOnly=true;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();if(ta.setSelectionRange)ta.setSelectionRange(0,SITE_URL.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}document.body.removeChild(ta);if(ok)done();else fail()}}
 </script>
 <script>
 // Register service worker for PWA install
