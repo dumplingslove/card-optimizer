@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 10:02 UTC';
+var BUILD_TS='2026-12-21 12:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3475,17 +3475,51 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       if (window.syncAuthFab) window.syncAuthFab(null);
     }
   }
+  /* load-error-visibility (2026-12-21): loadPersonal 的 8 路查询失败此前只
+     console.warn 就 return，页面对应板块静默变空/停在旧值，用户会误读成
+     「没欠款/没到期」。失败必须可见：alertBanner 下方出一条 role=alert
+     提示，点名没加载成功的板块并给重试按钮；全部成功时不出现。 */
+  var LOAD_ERRS = {}; var LOAD_STARTED = false;
+  function noteLoadErr(label){
+    LOAD_ERRS[label] = 1;
+    var el = document.getElementById("loadErrBanner");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "loadErrBanner";
+      el.setAttribute("role", "alert");
+      el.style.cssText = "background:linear-gradient(135deg,#5c1a1a,#1a1a2e);border:1px solid #ff6b6b;border-radius:14px;padding:14px;margin-bottom:16px;color:#ffd7d7;font-size:0.9em;line-height:1.6";
+      var ab = document.getElementById("alertBanner");
+      if (ab && ab.parentNode) ab.parentNode.insertBefore(el, ab.nextSibling);
+      else document.body.insertBefore(el, document.body.firstChild);
+    }
+    el.style.display = "block";
+    el.textContent = "⚠️ 部分个人数据没加载成功（" + Object.keys(LOAD_ERRS).join("、") + "），对应板块可能是空的或旧的，别当成没欠款/没到期。";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "重试加载";
+    btn.style.cssText = "margin-left:10px;background:#ff6b6b;color:#1a1a2e;border:none;border-radius:8px;padding:4px 14px;font-weight:700;cursor:pointer";
+    btn.onclick = function(){ if (window.__reloadPersonal) window.__reloadPersonal(); };
+    el.appendChild(btn);
+  }
+  function clearLoadErrs(){
+    LOAD_ERRS = {};
+    var el = document.getElementById("loadErrBanner");
+    if (el) el.style.display = "none";
+  }
+  if (window.addEventListener) window.addEventListener("unhandledrejection", function(){ if (LOAD_STARTED) noteLoadErr("网络请求"); });
   function loadPersonal(){
+    clearLoadErrs(); LOAD_STARTED = true;
+    window.__reloadPersonal = loadPersonal;
     sb.from("card_credit_status").select("card_name,credit_name,amount_text,status_text,updated_at,period_label,period_total,period_used,period_end,how_to_use,category,state,annual_value,value_class").order("id")
       .then(function(res){
-        if (res.error) { console.warn("credit_status", res.error.message); return; }
+        if (res.error) { console.warn("credit_status", res.error.message); noteLoadErr("卡片 credit"); return; }
         CREDIT_ROWS = res.data;
         renderCreditSystems(res.data);
         renderFees(res.data);
       });
     sb.from("spend_compliance").select("category,period_start,period_end,total_spend,best_spend,alt_spend,off_spend,pending_spend,items,card_breakdown")
       .then(function(res){
-        if (res.error) { console.warn("spend_compliance", res.error.message); return; }
+        if (res.error) { console.warn("spend_compliance", res.error.message); noteLoadErr("刷卡执行度"); return; }
         if (!res.data || !res.data.length) return;
         var map = {};
         res.data.forEach(function(r){ map[r.category] = r; });
@@ -3495,17 +3529,17 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       });
     sb.from("subscriptions").select("name,category,cycle,amount_text,monthly_cents,annual_cents,account_text,next_charge,note,sort,updated_at").order("category").order("sort")
       .then(function(res){
-        if (res.error) { console.warn("subscriptions", res.error.message); return; }
+        if (res.error) { console.warn("subscriptions", res.error.message); noteLoadErr("订阅"); return; }
         renderSubs(res.data);
       });
     sb.from("holdings_concentration").select("ticker,name,value,pct,shares,category,note,sort,updated_at").order("sort")
       .then(function(res){
-        if (res.error) { console.warn("holdings_concentration", res.error.message); return; }
+        if (res.error) { console.warn("holdings_concentration", res.error.message); noteLoadErr("持仓集中度"); return; }
         renderHoldings(res.data);
       });
     sb.from("rotation_usage").select("card_key,card_name,mask,issuer,cats_text,used,cap,connected,note,period_label,sort,updated_at").order("sort")
       .then(function(res){
-        if (res.error) { console.warn("rotation_usage", res.error.message); return; }
+        if (res.error) { console.warn("rotation_usage", res.error.message); noteLoadErr("季度额度用量"); return; }
         renderRotation(res.data);
         var rotMap = {};
         (res.data || []).forEach(function(r){ rotMap[r.card_key] = r; });
@@ -3514,19 +3548,19 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       });
     sb.from("net_worth").select("name,value,category,note,as_of,sort,updated_at").order("sort")
       .then(function(res){
-        if (res.error) { console.warn("net_worth", res.error.message); return; }
+        if (res.error) { console.warn("net_worth", res.error.message); noteLoadErr("净资产"); return; }
         renderNetWorth(res.data);
       });
     sb.from("cash_accounts").select("name,mask,kind,balance,available,updated_at").order("id")
       .then(function(res){
-        if (res.error) { console.warn("cash_accounts", res.error.message); return; }
+        if (res.error) { console.warn("cash_accounts", res.error.message); noteLoadErr("现金账户"); return; }
         CASH = res.data;
         renderCover();
         renderAlerts();
       });
     sb.from("card_accounts").select("card_name,mask,balance,statement_balance,statement_status,statement_status_note,min_payment,due_date,apr,credit_limit,updated_at,annual_fee,fee_month,fee_note,owner").order("id")
       .then(function(res){
-        if (res.error) { console.warn("accounts", res.error.message); return; }
+        if (res.error) { console.warn("accounts", res.error.message); noteLoadErr("信用卡账户"); return; }
         if (!res.data.length) return;
         $("myAccounts").style.display = "block";
         var rows = res.data.slice();
