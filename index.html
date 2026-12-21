@@ -629,7 +629,7 @@ var REC_CATS = [
 var REC_COMP_BY_NAME = { "超市": "grocery", "Whole Foods": "grocery", "餐饮": "dining", "境外餐饮": "dining", "加油": "gas", "Alaska机票": "alaska", "其他机票": "airline_other", "其他酒店": "hotel", "流媒体": "streaming", "打车": "rideshare", "水电": "utilities" };
 var REC_COMP_NODATA = { "Marriott酒店": "本季暂无万豪品牌直订流水" };
 var REC_COMP_SHARED = { "Whole Foods": "超市类合计（流水不拆 Whole Foods 子项）", "境外餐饮": "餐饮类合计（含国内餐饮，流水不分境内外）" };
-function compEsc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function compEsc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 // 卡尾号：只来自登录后 Supabase card_accounts.mask（window.__CARD_MASK__ 由主脚本填充），静态页不写尾号。
 window.__CARD_MASK__ = window.__CARD_MASK__ || {};
 var CARD_MASK_ALIAS = [
@@ -1573,7 +1573,7 @@ function bhSpark(h){
  +'<svg viewBox="0 0 '+W+" "+H+'" style="width:100%;height:52px;display:block" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="'+pts+'" fill="none" stroke="#7cc4ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>';
 }
 (function(){
- function esc(s){return s}
+ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
  var qc=document.getElementById("bh-qchart");
  if(qc){
   var W=660,H=318,base=246,slotW=124,x0=64,maxV=30,top=54;
@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 12:03 UTC';
+var BUILD_TS='2026-12-21 13:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3162,7 +3162,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     if (at && rt) { sb.auth.setSession({ access_token: at, refresh_token: rt }).then(done); return; }
     msg.textContent = "链接里没找到登录凭证，可能拷贝不完整，请重新拷贝邮件里的登录链接";
   };
-  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function money(v){ if (v == null) return "—"; return "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
   var ACCT = null, CASH = null, CREDIT_ROWS = null;
   function maskOf(cardName){
@@ -5022,7 +5022,7 @@ function mcRun(eff, opts) {
 
 /* ================= 我的 FIRE（登录后真实模式，数据存 Supabase fire_profile） ================= */
 var MF = { state: null, updatedAt: null, dirty: false, root: null, demo: null, mc: null, stress: null, paths: null, solving: false };
-function mfEsc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function mfEsc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function mf$(v){ if (v == null || !isFinite(v)) return "—"; var neg = v < 0; return (neg ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US"); }
 function mf$2(v){ if (v == null || !isFinite(v)) return "—"; return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function mfPct(v, dp){ if (v == null || !isFinite(v)) return "—"; return (v * 100).toFixed(dp == null ? 1 : dp) + "%"; }
@@ -6998,7 +6998,7 @@ function mfOnClick(e){
 <script>
 /* ================= 🏡 我的换房测算（登录后从 Supabase house_hunt 读取，私人数据不落静态页） ================= */
 (function(){
-  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function $(v){ if (v == null || !isFinite(v)) return "—"; return "$" + Math.round(v).toLocaleString("en-US"); }
   function $2(v){ if (v == null || !isFinite(v)) return "—"; return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function wan(v){ return "$" + (v / 10000).toLocaleString("en-US") + " 万"; }
@@ -7083,7 +7083,7 @@ function mfOnClick(e){
 <script>
 /* ================= 📈 持仓追踪（登录后从 Supabase 读取，私人数据不落静态页） ================= */
 (function(){
-  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function fmtW(v){ if (v == null || !isFinite(v)) return "—"; return "$" + (v / 10000).toLocaleString("en-US", {maximumFractionDigits: 1}) + "万"; }
   function fmtPct(v){ if (v == null || !isFinite(v)) return "—"; return (v >= 0 ? "+" : "") + Number(v).toFixed(2) + "%"; }
   function colPct(v){ return v == null ? "#ccc" : (v >= 0 ? "#2f9e5f" : "#e5484d"); }
@@ -7180,7 +7180,7 @@ function mfOnClick(e){
       evs.forEach(function(e){
         var i = dateIdx[e.event_date];
         if (i == null) return;
-        s += "<circle cx='" + X(i).toFixed(1) + "' cy='" + Y(series[i].c).toFixed(1) + "' r='6' fill='#ffd93d' stroke='#000' stroke-width='1' style='cursor:pointer' onclick=\"stEvent('" + esc(tk) + "'," + e.id + ")\"><title>" + esc(e.title) + "</title></circle>";
+        s += "<circle cx='" + X(i).toFixed(1) + "' cy='" + Y(series[i].c).toFixed(1) + "' r='6' fill='#ffd93d' stroke='#000' stroke-width='1' style='cursor:pointer' onclick=\"stEvent('" + String(tk).replace(/[^A-Za-z0-9._-]/g,"") + "'," + e.id + ")\"><title>" + esc(e.title) + "</title></circle>";
       });
     }
     s += "</svg>";
