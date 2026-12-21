@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 16:00 UTC';
+var BUILD_TS='2026-12-21 23:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3342,7 +3342,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     var topSum = 0; holds.forEach(function(r){ topSum += Number(r.value); });
     var meta = holds[0];
     var metaPct = total ? Number(meta.value) / total * 100 : 0;
-    $("holdSummary").innerHTML = "持仓市值合计 <b style='color:#fff'>" + money(total) + "</b>（覆盖投资账户余额 100%，未投资现金差额另计）｜ 前 " + holds.length + " 大合计 <b style='color:#ffd93d'>" + money(topSum) + "</b>（" + (total ? (topSum / total * 100).toFixed(1) : "—") + "%）<br>"
+    $("holdSummary").innerHTML = "持仓市值合计 <b style='color:#fff'>" + money(total) + "</b>（占比以持仓明细合计为分母；明细与投资账户余额的差额见下方口径注记）｜ 前 " + holds.length + " 大合计 <b style='color:#ffd93d'>" + money(topSum) + "</b>（" + (total ? (topSum / total * 100).toFixed(1) : "—") + "%）<br>"
       + "<span style='color:#ff9f43'>⚠️ 第一大持仓 <b>" + esc(meta.ticker) + "</b> 一只占 " + metaPct.toFixed(1) + "%</span>——再加上夫妻双方工资都来自 Meta，家庭对单一公司的总暴露（股票＋人力资本）显著高于这个数字本身。先看懂集中度，再谈调不调仓；本视图只呈现，不给买卖建议。";
     $("holdList").innerHTML = holds.map(function(r){
       var v = Number(r.value), p = total ? v / total * 100 : 0;
@@ -3358,7 +3358,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     }).join("") : "";
     var latest = "";
     rows.forEach(function(r){ if (r.updated_at && r.updated_at > latest) latest = r.updated_at; });
-    $("holdMeta").textContent = "来源：持仓集中度分析（Plaid investments-holdings 实测，4 个返回持仓的 item 已覆盖投资余额 100%）· 占比以持仓市值合计为分母" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
+    $("holdMeta").textContent = "来源：持仓集中度分析（Plaid investments-holdings 实测）· 占比以持仓明细合计为分母" + (totalRow.note ? " · " + totalRow.note : "") + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
     box.style.display = "block";
   }
   function renderRotation(rows){
