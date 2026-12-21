@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 09:00 UTC';
+var BUILD_TS='2026-12-21 10:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3105,7 +3105,19 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
 (function(){
   var SB_URL = "https://pacqyctbalsplqrrhozh.supabase.co";
   var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBhY3F5Y3RiYWxzcGxxcnJob3poIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkzMTIwMjksImV4cCI6MjEwNDg4ODAyOX0.iepdd6-p2SsiEPWDeow1m0Xgq2wmMhZWIrXNXRnHTUA";
-  if (!window.supabase) return;
+  if (!window.supabase) {
+    /* CDN/SRI 加载失败兜底：登录按钮不许静默失效，给用户看得懂的提示 */
+    var sbFail = function(){
+      var f = document.getElementById("loginForm"); if (f) f.style.display = "block";
+      var m = document.getElementById("loginMsg");
+      if (m) m.textContent = "⚠️ 登录组件没加载成功（网络或 CDN 故障），刷新页面再试；公开板块不受影响。";
+    };
+    window.toggleLoginForm = sbFail;
+    window.sendMagicLink = sbFail;
+    window.pasteLinkLogin = sbFail;
+    window.signOutCard = sbFail;
+    return;
+  }
   var sb = window.supabase.createClient(SB_URL, SB_ANON);
   window.__sb = sb;
   var $ = function(id){ return document.getElementById(id); };
