@@ -630,6 +630,42 @@ var REC_COMP_BY_NAME = { "超市": "grocery", "Whole Foods": "grocery", "餐饮"
 var REC_COMP_NODATA = { "Marriott酒店": "本季暂无万豪品牌直订流水" };
 var REC_COMP_SHARED = { "Whole Foods": "超市类合计（流水不拆 Whole Foods 子项）", "境外餐饮": "餐饮类合计（含国内餐饮，流水不分境内外）" };
 function compEsc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+// 卡尾号：只来自登录后 Supabase card_accounts.mask（window.__CARD_MASK__ 由主脚本填充），静态页不写尾号。
+window.__CARD_MASK__ = window.__CARD_MASK__ || {};
+var CARD_MASK_ALIAS = [
+  ["Freedom Flex/老Freedom", ["Chase Freedom Flex", "Chase Freedom"]],
+  ["CFF / CF / Discover", ["Chase Freedom Flex", "Chase Freedom", "Discover it"]],
+  ["CFF/Discover", ["Chase Freedom Flex", "Discover it"]],
+  ["CFU / Citi Double Cash", ["Chase Freedom Unlimited"]],
+  ["Chase Sapphire Reserve", ["Chase Sapphire Reserve"]],
+  ["CSR", ["Chase Sapphire Reserve"]],
+  ["Amex Platinum", ["Amex Platinum"]], ["Plat", ["Amex Platinum"]],
+  ["Amex Gold", ["Amex Gold"]], ["Gold", ["Amex Gold"]],
+  ["Marriott Bonvoy Brilliant", ["Marriott Bonvoy Brilliant"]],
+  ["Marriott Brilliant", ["Marriott Bonvoy Brilliant"]], ["Brilliant", ["Marriott Bonvoy Brilliant"]],
+  ["Bilt Palladium", ["Bilt Palladium"]], ["Bilt", ["Bilt Palladium"]],
+  ["Atmos Summit", ["Atmos Summit"]], ["Atmos", ["Atmos Summit"]],
+  ["U.S. Bank Smartly", ["U.S. Bank Smartly"]], ["Smartly", ["U.S. Bank Smartly"]],
+  ["U.S. Bank Cash+", ["U.S. Bank Cash+"]], ["USB Cash+", ["U.S. Bank Cash+"]], ["Cash+", ["U.S. Bank Cash+"]],
+  ["Chase Freedom Unlimited", ["Chase Freedom Unlimited"]], ["CFU", ["Chase Freedom Unlimited"]],
+  ["Chase Freedom Flex", ["Chase Freedom Flex"]], ["Freedom Flex", ["Chase Freedom Flex"]], ["CFF", ["Chase Freedom Flex"]], ["Flex", ["Chase Freedom Flex"]],
+  ["Chase Freedom", ["Chase Freedom"]], ["老Freedom", ["Chase Freedom"]], ["老 Freedom", ["Chase Freedom"]],
+  ["Discover it", ["Discover it"]], ["Discover", ["Discover it"]],
+  ["Delta Blue", ["Amex Delta Blue"]]
+];
+function maskSuffixFor(displayName){
+  var map = window.__CARD_MASK__ || {};
+  if (!Object.keys(map).length) return "";
+  var name = String(displayName || "");
+  for (var i = 0; i < CARD_MASK_ALIAS.length; i++) {
+    if (name.indexOf(CARD_MASK_ALIAS[i][0]) >= 0) {
+      var ms = CARD_MASK_ALIAS[i][1].map(function(k){ return map[k]; }).filter(Boolean);
+      if (ms.length) return " <span style='color:#929292;font-size:0.85em'>··" + ms.join("/··") + "</span>";
+      return "";
+    }
+  }
+  return "";
+}
 function compMoney(v){ return "$" + Number(v || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 var COMP_TRUE_MULT = { // 该类常规倍率 [倍率,币种]，换季同步改；仅用于分账积分估算（凑比例 sv 卡仍按名义倍率算分）
   grocery: { FLEX:[5,"UR"], FREEDOM:[5,"UR"], GOLD:[4,"MR"], CFU:[1.5,"UR"], CSR:[1,"UR"], PLAT:[1,"MR"], DELTA:[1,"MILES"], SUMMIT:[1,"Atmos"], SMARTLY:[4,"cash"], CASHPLUS:[1,"cash"], BILT:[2,"Bilt"], DISCOVER:[1,"cash"], BRILLIANT:[2,"Marriott"] },
@@ -714,10 +750,10 @@ function rotBarHtml(cat){
   keys.forEach(function(k){
     var r = window.__ROT_MAP__[k]; if (!r) return;
     var cap = Number(r.cap || 0);
-    if (!r.connected) { parts.push("<div class='rot-mini'><span class='rot-mini-name'>" + compEsc(ROT_SHORT[k] || r.card_name) + "</span><span style='color:#ffb26b'>未连接·用量未知</span></div>"); return; }
+    if (!r.connected) { parts.push("<div class='rot-mini'><span class='rot-mini-name'>" + compEsc(ROT_SHORT[k] || r.card_name) + (r.mask ? " ··" + compEsc(r.mask) : "") + "</span><span style='color:#ffb26b'>未连接·用量未知</span></div>"); return; }
     var used = Number(r.used || 0), rem = cap - used, pct = cap ? Math.min(100, used / cap * 100) : 0;
     var flag = rem <= 0 ? " <span style='color:#ff6b6b;font-weight:bold'>⛔已用满</span>" : (rem < 300 ? " <span style='color:#ffb26b'>⚠️剩" + compMoney(rem) + "</span>" : "");
-    parts.push("<div class='rot-mini'><span class='rot-mini-name'>" + compEsc(ROT_SHORT[k] || r.card_name) + "</span><span class='rot-mini-bar'><i style='width:" + Math.max(used > 0 ? 2 : 0, Math.round(pct)) + "%'></i></span><span class='rot-mini-nums'>" + compMoney(used) + " / " + compMoney(cap) + flag + "</span></div>");
+    parts.push("<div class='rot-mini'><span class='rot-mini-name'>" + compEsc(ROT_SHORT[k] || r.card_name) + (r.mask ? " ··" + compEsc(r.mask) : "") + "</span><span class='rot-mini-bar'><i style='width:" + Math.max(used > 0 ? 2 : 0, Math.round(pct)) + "%'></i></span><span class='rot-mini-nums'>" + compMoney(used) + " / " + compMoney(cap) + flag + "</span></div>");
   });
   if (!parts.length) return "";
   return "<div class='rot-block'><div class='rot-block-title'>🎯 本季 5% 额度</div>" + parts.join("") + "</div>";
@@ -748,7 +784,7 @@ function candTableHtml(cat){
     if (isBest) tags += " <span class='tag ok'>💰返现最高</span>";
     if (c.pin) tags += " <span class='tag ok'>⭐置顶" + (cat.pinNote ? "·" + compEsc(cat.pinNote) : "") + "</span>";
     var w = maxScore > 0 ? Math.min(100, Math.max(3, Math.round(x.score / maxScore * 100))) : 3;
-    return "<div class='cand-row" + (isBest ? " best" : "") + (c.cond ? " cond" : "") + "'><i class='bar' style='width:" + w + "%'></i><span class='cand-name'>" + compEsc(c.s || c.n) + tags + "</span><span class='cand-mult'>" + compEsc(multText) + "</span><span class='cand-val'>" + compEsc(valText) + "</span></div>";
+    return "<div class='cand-row" + (isBest ? " best" : "") + (c.cond ? " cond" : "") + "'><i class='bar' style='width:" + w + "%'></i><span class='cand-name'>" + compEsc(c.s || c.n) + maskSuffixFor(c.n) + tags + "</span><span class='cand-mult'>" + compEsc(multText) + "</span><span class='cand-val'>" + compEsc(valText) + "</span></div>";
   }).join("");
   return "<div class='cand-table'>" + rows + "</div>";
 }
@@ -762,10 +798,10 @@ function renderRecs() {
     if (!best) best = cands[0];
     var bname = best.c.n;
     if (recRotMult(best.c) != null && bname.indexOf("⚡") !== 0) bname = "⚡" + bname;
-    var verdict = "首选 " + bname.replace(/^⚡/, "") + " · " + recRate(best.c);
+    var verdict = "首选 " + bname.replace(/^⚡/, "") + maskSuffixFor(best.c.n) + " · " + recRate(best.c);
     if (cat.pinNote) verdict += " <span class='v-note'>（置顶原因：" + cat.pinNote + "）</span>";
     var tip = (typeof cat.why === "function") ? cat.why() : cat.why;
-    var row = '<div class="rec-row" onclick="this.classList.toggle(\'open\')"><span class="cat-icon">' + cat.icon + '</span><span class="cat-name">' + cat.name + '</span><span class="best-name">' + bname + '</span><span class="best-rate">' + recRate(best.c) + '</span><span class="arrow">›</span></div>'
+    var row = '<div class="rec-row" onclick="this.classList.toggle(\'open\')"><span class="cat-icon">' + cat.icon + '</span><span class="cat-name">' + cat.name + '</span><span class="best-name">' + bname + maskSuffixFor(best.c.n) + '</span><span class="best-rate">' + recRate(best.c) + '</span><span class="arrow">›</span></div>'
       + '<div class="rec-detail"' + (cat.ccat ? ' data-ccat="' + cat.ccat + '"' : '') + '><div class="verdict">' + verdict + '</div>' + (tip ? '<div class="v-note" style="margin-bottom:2px">' + tip + '</div>' : '') + candTableHtml(cat) + compBlockHtml(cat) + rotBarHtml(cat) + '</div>';
     groups[cat.g].push(row);
   });
@@ -2750,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 02:03 UTC';
+var BUILD_TS='2026-12-21 02:27 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3117,6 +3153,12 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function money(v){ if (v == null) return "—"; return "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
   var ACCT = null, CASH = null, CREDIT_ROWS = null;
+  function maskOf(cardName){
+    if (!ACCT) return "";
+    var key = String(cardName || "").replace("Marriott Brilliant", "Marriott Bonvoy Brilliant");
+    for (var i = 0; i < ACCT.length; i++) if (ACCT[i].card_name === key && ACCT[i].mask) return " ··" + ACCT[i].mask;
+    return "";
+  }
   function daysFromToday(ds){ if (!ds) return null; var t = new Date(); t.setHours(0, 0, 0, 0); var d = new Date(ds + "T00:00:00"); return Math.round((d - t) / 864e5); }
   function localTodayStr(){ var t = new Date(); function p(n){ return (n < 10 ? "0" : "") + n; } return t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); }
   // 数据截至时间按浏览者本地日期显示：updated_at 是 UTC，直接 slice 会在 UTC 跨日后显示成用户眼里的「明天」（2026-10-21 晚实测）
@@ -3192,7 +3234,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       else if (face >= f.fee) { verdict = "本期面值全用上可覆盖年费，缺口在还没花 / 待入账的部分"; vColor = "#ffd93d"; }
       else { verdict = "仅按本期 credit 面值还差 " + money(f.fee - face) + "，其余价值在积分 / 免房券 / 会籍（见备注）"; vColor = "#ffb26b"; }
       function seg(v, color){ return v > 0 ? "<i style=\"width:" + Math.round(v / scale * 100) + "%;background:" + color + "\"></i>" : ""; }
-      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(f.name) + "</b> <span style='color:#929292'>年费 " + money(f.fee) + "</span>"
+      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(f.name) + esc(maskOf(f.name)) + "</b> <span style='color:#929292'>年费 " + money(f.fee) + "</span>"
         + "<div class='fee-bar'>" + seg(got, "#4ecdc4") + seg(pend, "#5b8def") + seg(todo, "#ffd93d") + seg(unk, "#666") + "</div>"
         + "<div class='sub-note' style='color:" + vColor + "'>" + verdict + "</div>"
         + (f.note ? "<div class='sub-note'>" + esc(f.note) + "</div>" : "")
@@ -3209,12 +3251,12 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     // 年费卡清单：优先库里 card_accounts（annual_fee/fee_month/owner/fee_note），未加载时退回静态 FEE_CARDS
     if (ACCT && ACCT.length) {
       var list = ACCT.filter(function(a){ return Number(a.annual_fee || 0) > 0; }).map(function(a){
-        return { name: a.card_name, creditName: a.card_name.replace("Marriott Bonvoy Brilliant", "Marriott Brilliant"),
+        return { name: a.card_name, creditName: a.card_name.replace("Marriott Bonvoy Brilliant", "Marriott Brilliant"), mask: a.mask || "",
                  fee: Number(a.annual_fee), month: a.fee_month, owner: a.owner, note: a.fee_note || "" };
       });
       if (list.length) return list.sort(function(x, y){ return y.fee - x.fee; });
     }
-    return FEE_CARDS.map(function(f){ return { name: f.name, creditName: f.name, fee: f.fee, month: null, owner: null, note: f.note }; });
+    return FEE_CARDS.map(function(f){ return { name: f.name, creditName: f.name, mask: "", fee: f.fee, month: null, owner: null, note: f.note }; });
   }
   function renderFeeLedger(rows){
     var box = $("feeLedger"); if (!box) return;
@@ -3232,7 +3274,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       var s = sums[c.creditName] || { fixed: 0, conditional: 0, onetime: 0 };
       var net = s.fixed - c.fee;
       totFee += c.fee; totFixed += s.fixed; totCond += s.conditional; totOne += s.onetime;
-      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(c.name) + "</b>"
+      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(c.name) + (c.mask ? " ··" + esc(c.mask) : "") + "</b>"
         + (c.owner === "Linjun" ? " <span class='owner-tag'>Linjun 的卡</span>" : "")
         + " <span style='color:#929292'>年费 " + money(c.fee) + "</span>"
         + "<div class='sub-note'>条件型 " + money(s.conditional) + " 单列未计入"
@@ -3264,7 +3306,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     cards.forEach(function(c){
       var until = c.month ? (c.month - curM + 12) % 12 : null;
       html += "<div class='fee-tl-row'><span class='fee-tl-mon'>" + (c.month ? (c.month < 10 ? "0" : "") + c.month + "月" : "待确认") + "</span>"
-        + "<span style='flex:1'><b style='color:#fff'>" + esc(c.name) + "</b>"
+        + "<span style='flex:1'><b style='color:#fff'>" + esc(c.name) + (c.mask ? " ··" + esc(c.mask) : "") + "</b>"
         + (c.owner === "Linjun" ? " <span class='owner-tag'>Linjun 的卡</span>" : "")
         + (until !== null && until <= 1 ? " <span class='decide-tag'>做决定：留 / 降级 / 谈 retention</span>" : "")
         + (c.note ? "<div class='sub-note'>" + esc(c.note) + "</div>" : "") + "</span>"
@@ -3477,7 +3519,15 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         $("myAccounts").style.display = "block";
         var rows = res.data.slice();
         ACCT = rows;
-        if (CREDIT_ROWS) renderFees(CREDIT_ROWS);
+        window.__CARD_MASK__ = {};
+        rows.forEach(function(a){ if (a.mask) window.__CARD_MASK__[a.card_name] = a.mask; });
+        document.querySelectorAll(".card-box .cn").forEach(function(cn){
+          if (cn.querySelector(".cm")) return;
+          var suf = (window.maskSuffixFor ? maskSuffixFor(cn.textContent.trim()) : "");
+          if (suf) { var sp = document.createElement("span"); sp.className = "cm"; sp.innerHTML = suf; cn.appendChild(sp); }
+        });
+        if (window.renderRecs) window.renderRecs();
+        if (CREDIT_ROWS) { renderFees(CREDIT_ROWS); renderCreditSystems(CREDIT_ROWS); }
         var latest = "";
         rows.forEach(function(a){ if (a.updated_at && a.updated_at > latest) latest = a.updated_at; });
         var num = function(v){ return v == null ? 0 : Number(v); };
@@ -3506,7 +3556,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         html += "<div class='acct-sum-line'>待还账单余额 <b>" + money(totStmt) + "</b> ｜ 最低还款合计 <b>" + money(totMin) + "</b>"
           + " ｜ 固定额度利用率 <b style='color:" + (util >= 30 ? "#ff6b6b" : util >= 10 ? "#ffd93d" : "#4ecdc4") + "'>" + util.toFixed(1) + "%</b></div>";
         if (nd) html += "<div class='acct-sum-line'>最近还款：<b>" + esc(nd.a.card_name) + (nd.a.mask ? " ··" + esc(nd.a.mask) : "") + "</b> " + money(nd.a.statement_balance) + " · " + esc(nd.a.due_date) + (nd.days >= 0 ? "（<span class='" + (nd.days <= 7 ? "due-soon" : "") + "'>" + (nd.days === 0 ? "今天到期" : "还有" + nd.days + "天") + "</span>）" : "") + "</div>";
-        if (topShare >= 50 && num(top.balance) > 0) html += "<div class='acct-sum-line' style='color:#ffb26b'>⚠️ " + esc(top.card_name) + " 一张就占了总欠款的 " + Math.round(topShare) + "%（" + money(top.balance) + "），已在明细里排第一。</div>";
+        if (topShare >= 50 && num(top.balance) > 0) html += "<div class='acct-sum-line' style='color:#ffb26b'>⚠️ " + esc(top.card_name) + (top.mask ? " ··" + esc(top.mask) : "") + " 一张就占了总欠款的 " + Math.round(topShare) + "%（" + money(top.balance) + "），已在明细里排第一。</div>";
         $("acctSummary").innerHTML = html;
         $("acctToggle").style.display = "block";
         var grid = $("acctGrid");
@@ -3599,7 +3649,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         var pct = (it.total && it.used != null) ? Math.min(100, Math.round(it.used / it.total * 100)) : 0;
         var due7 = (it.state === "todo" || it.state === "pending") && it.days != null && it.days >= 0 && it.days <= 7;
         s += "<div class=\"cc-row st-" + it.state + (urgent ? " urgent" : "") + (due7 ? " due7" : "") + "\">"
-          + "<div class=\"cc-main\"><span class=\"cc-name\">" + esc(r.credit_name) + "</span><span class=\"cc-card\">" + esc(r.card_name) + (r.period_label ? " · " + esc(r.period_label) : "") + (r.amount_text ? " · " + esc(r.amount_text) : "") + "</span><span class=\"cc-chip " + chipCls + "\">" + esc(chip) + "</span></div>"
+          + "<div class=\"cc-main\"><span class=\"cc-name\">" + esc(r.credit_name) + "</span><span class=\"cc-card\">" + esc(r.card_name) + esc(maskOf(r.card_name)) + (r.period_label ? " · " + esc(r.period_label) : "") + (r.amount_text ? " · " + esc(r.amount_text) : "") + "</span><span class=\"cc-chip " + chipCls + "\">" + esc(chip) + "</span></div>"
           + "<div class=\"cc-amt\">" + amt + "</div>"
           + (it.total ? "<div class=\"cc-bar\"><i style=\"width:" + pct + "%\"></i></div>" : "")
           + (r.how_to_use ? "<div class=\"cc-how\">👉 " + esc(r.how_to_use) + "</div>" : "")
@@ -3646,7 +3696,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       cardNames.sort(function(a, b){ return cardRem[b] - cardRem[a]; });
       if (cardNames.length) {
         html += '<div class="cdash-cards">' + cardNames.map(function(k){
-          return '<span class="cdash-card-chip">' + esc(shortCard(k)) + ' 还剩 <b>' + fmtM(cardRem[k]) + '</b></span>';
+          return '<span class="cdash-card-chip">' + esc(shortCard(k)) + esc(maskOf(k)) + ' 还剩 <b>' + fmtM(cardRem[k]) + '</b></span>';
         }).join("") + '</div>';
       }
       var GROUPS = [
@@ -3721,7 +3771,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       var list = byCat[cat].slice();
       list.sort(function(a, b){ var d = (a.state === "todo" ? 0 : 1) - (b.state === "todo" ? 0 : 1); if (d) return d; var da = a.days == null ? 9999 : a.days, db = b.days == null ? 9999 : b.days; return da - db; });
       var txt = list.map(function(it){
-        var nm = it.r.card_name.replace("Chase Sapphire Reserve", "CSR").replace("Amex Platinum", "Plat").replace("Amex Gold", "Gold").replace("Marriott Brilliant", "Brilliant").replace("Bilt Palladium", "Bilt");
+        var nm = it.r.card_name.replace("Chase Sapphire Reserve", "CSR").replace("Amex Platinum", "Plat").replace("Amex Gold", "Gold").replace("Marriott Brilliant", "Brilliant").replace("Bilt Palladium", "Bilt") + maskOf(it.r.card_name);
         if (it.state === "unknown") return nm + " " + it.r.credit_name + "（待确认）";
         if (it.rem == null) return "<b>" + nm + " " + it.r.credit_name + "</b>（金额待确认）";
         return "<b>" + nm + " " + it.r.credit_name + " " + fmtM(it.rem) + "</b>" + (it.days != null ? "（剩 " + it.days + " 天）" : "");
