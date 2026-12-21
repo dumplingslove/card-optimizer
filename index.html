@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 13:03 UTC';
+var BUILD_TS='2026-12-21 14:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -7235,11 +7235,24 @@ function mfOnClick(e){
     });
     el.innerHTML = h;
   }
+  function yFetch(url){
+    var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 15000) : null;
+    var p = fetch(url, ctl ? { signal: ctl.signal } : undefined);
+    return p.then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r;
+    }, function(e){
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
   function backfill(tk){
     var x = null; S.holdings.forEach(function(h){ if (h.ticker === tk) x = h; });
     if (!x || !x.chart_symbol) return;
     S.filling[tk] = true; setStatus("正在回填 " + tk + " 一年历史…");
-    fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(x.chart_symbol) + "?range=1y&interval=1d")
+    yFetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(x.chart_symbol) + "?range=1y&interval=1d")
       .then(function(r){ return r.json(); })
       .then(function(d){
         var res = d && d.chart && d.chart.result && d.chart.result[0];
@@ -7272,7 +7285,7 @@ function mfOnClick(e){
   function refreshIntraday(tk){
     var x = null; S.holdings.forEach(function(h){ if (h.ticker === tk) x = h; });
     if (!x || !x.chart_symbol) return;
-    fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(x.chart_symbol) + "?range=1d&interval=5m&includePrePost=true")
+    yFetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(x.chart_symbol) + "?range=1d&interval=5m&includePrePost=true")
       .then(function(r){ return r.json(); })
       .then(function(d){
         var res = d && d.chart && d.chart.result && d.chart.result[0]; if (!res) return;
