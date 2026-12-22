@@ -2208,6 +2208,9 @@ function bhStats(){
 function bhQuickFilter(kind){
  ["bh-fstar","bh-fup","bh-foh","bh-fneg","bh-fbest","bh-fdrop","bh-foff"].forEach(function(id){var e=document.getElementById(id);if(e)e.checked=false});
  var q=document.getElementById("bh-q");if(q)q.value="";
+ /* chip 上的套数是全量口径：价格/学校链下拉也必须重置，否则点 chip 后列表套数与 chip 对不上 */
+ var fp=document.getElementById("bh-fprice");if(fp)fp.value="all";
+ var fc=document.getElementById("bh-fchain");if(fc)fc.value="all";
  if(kind==="star")document.getElementById("bh-fstar").checked=true;
  if(kind==="neg")document.getElementById("bh-fneg").checked=true;
  if(kind==="best")document.getElementById("bh-fbest").checked=true;
@@ -2229,7 +2232,7 @@ function bhRender(){
  if(window.bhClosePopups)window.bhClosePopups();
  var offm=document.getElementById("bh-foff")&&document.getElementById("bh-foff").checked;
  var arr=bhFiltered(),el=document.getElementById("bh-list");
- el.innerHTML=arr.length?arr.map(offm?bhOffCard:bhCard).join(""):'<p style="color:#aaa">没有符合当前筛选的房源，换个条件试试。</p>';
+ el.innerHTML=arr.length?arr.map(offm?bhOffCard:bhCard).join(""):'<p style="color:#aaa">没有符合当前筛选的房源，换个条件试试。 <button onclick="bhClearFilters()" style="background:#1d2c4d;color:#9fd8ff;border:1px solid #35507e;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:.92em">清除全部筛选</button></p>';
  document.getElementById("bh-count").textContent=offm?("显示 "+arr.length+" / "+BH_OFFMARKET.length+" 套 off-market"):("显示 "+arr.length+" / "+BH_HOMES.length+" 套");
  if(window.bhSyncPins)window.bhSyncPins(offm?[]:arr.map(function(h){return h.n}));
  if(window.bhSyncOffPins)window.bhSyncOffPins(!!offm);
@@ -2820,7 +2823,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 11:05 UTC';
+var BUILD_TS='2026-12-22 16:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
