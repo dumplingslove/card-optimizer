@@ -1834,6 +1834,8 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 <option value="plo">价格：低 → 高</option>
 <option value="phi">价格：高 → 低</option>
 <option value="sqft">面积：大 → 小</option>
+<option value="ppsf">单价 $/sqft：低 → 高</option>
+<option value="dom">挂牌天数：久 → 新</option>
 </select>
 <select id="bh-fprice" aria-label="价格区间筛选" onchange="bhRender()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em">
 <option value="all">价格档：全部</option>
@@ -1850,7 +1852,7 @@ a.bh-chip{text-decoration:none;cursor:pointer}
 </select>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fstar" onchange="bhRender()"> 只看 ⭐重点推荐</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fup" onchange="bhRender()"> 只看升级线</label>
-<input id="bh-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜地址、社区或学校链" placeholder="🔍 搜地址 / 社区 / 学校链…" oninput="bhSearchInput()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
+<input id="bh-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜地址、社区或学校链" placeholder="🔍 搜地址 / 社区 / 学校链 / MLS / No.…" oninput="bhSearchInput()" style="background:#101c33;color:#eee;border:1px solid #35507e;border-radius:8px;padding:7px 10px;font-size:.85em;min-width:190px">
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-foh" onchange="bhRender()"> 🗓️ 只看有开放日</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fneg" onchange="bhRender()"> 🎯 只看谈判目标</label>
 <label style="font-size:.85em;color:#ddd"><input type="checkbox" id="bh-fbest" onchange="bhRender()"> 🏆 只看最佳链</label>
@@ -2156,6 +2158,7 @@ function bhFiltered(){
   if(s==="plo")arr.sort(function(a,b){return (a.price||999999999)-(b.price||999999999)});
   if(s==="phi")arr.sort(function(a,b){return (b.price||0)-(a.price||0)});
   if(s==="sqft")arr.sort(function(a,b){return (b.sqft||0)-(a.sqft||0)});
+  if(s==="ppsf")arr.sort(function(a,b){var pa=(a.price&&a.sqft)?a.price/a.sqft:1e18,pb=(b.price&&b.sqft)?b.price/b.sqft:1e18;return pa-pb});
   return arr;
  }
  var s=document.getElementById("bh-sort").value,fp=document.getElementById("bh-fprice").value,fc=document.getElementById("bh-fchain").value,fs=document.getElementById("bh-fstar").checked;
@@ -2172,7 +2175,7 @@ function bhFiltered(){
   if(fn&&h.tier!=="worth_neg")return false;
   if(fb&&!(window.BH_ACCESS&&BH_ACCESS[h.n]&&BH_ACCESS[h.n].chain_grade==="best"))return false;
   if(fd&&!(typeof BH_HIST!=="undefined"&&BH_HIST[h.n]&&BH_HIST[h.n].length>=2))return false;
-  if(fq){var hay=(h.addr+" "+h.city+" "+h.chain+" "+(h.oneliner||"")).toLowerCase();if(hay.indexOf(fq)<0)return false;}
+  if(fq){var hay=(h.addr+" "+h.city+" "+h.chain+" "+(h.oneliner||"")+" "+(h.mls||"")+" no."+h.n+" "+h.n).toLowerCase();if(hay.indexOf(fq)<0)return false;}
   if(fc!=="all"&&h.chainKey!==fc)return false;
   if(fp==="b1"&&h.price>=2500000)return false;
   if(fp==="b2"&&(h.price<2500000||h.price>=3500000))return false;
@@ -2182,6 +2185,8 @@ function bhFiltered(){
  if(s==="plo")arr.sort(function(a,b){return a.price-b.price});
  if(s==="phi")arr.sort(function(a,b){return b.price-a.price});
  if(s==="sqft")arr.sort(function(a,b){return (b.sqft||0)-(a.sqft||0)});
+ if(s==="ppsf")arr.sort(function(a,b){var pa=bhPpsf(a)||1e18,pb=bhPpsf(b)||1e18;return pa-pb||a.price-b.price});
+ if(s==="dom")arr.sort(function(a,b){return (b.cum_dom||-1)-(a.cum_dom||-1)||a.price-b.price});
  return arr;
 }
 function bhStats(){
@@ -2823,7 +2828,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 16:01 UTC';
+var BUILD_TS='2026-12-22 19:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
