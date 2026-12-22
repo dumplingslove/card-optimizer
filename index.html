@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 04:03 UTC';
+var BUILD_TS='2026-12-22 05:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3675,7 +3675,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     items.forEach(function(it){
       if (it.r.updated_at && it.r.updated_at > latest) latest = it.r.updated_at;
       if (it.state === "todo" && it.rem != null && !(it.days != null && it.days < 0)) { todoRem += it.rem; if (it.days != null && it.days >= 0 && it.days <= 30) urgentRem += it.rem; }
-      if (it.state === "pending") { var rlp = remL(it); if (rlp != null) { pendRem += rlp; if (it.days != null && it.days >= 0 && it.days <= 30) urgentRem += rlp; } }
+      if (it.state === "pending" && !(it.days != null && it.days < 0)) { var rlp = remL(it); if (rlp != null) { pendRem += rlp; if (it.days != null && it.days >= 0 && it.days <= 30) urgentRem += rlp; } }
     });
     var dash = $("creditDash");
     if (dash) {
@@ -3705,8 +3705,8 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         var amt = "";
         if (it.state === "done") amt = "本期已用完 ✅";
         else if (it.rem == null) amt = "已用多少待确认（去 App / 账单看）";
-        else if (it.state === "pending") amt = "待入账 / 待兑现 <b>" + fmtM(it.rem) + "</b>";
         else if (it.days != null && it.days < 0) amt = "已过期未用 <b>" + fmtM(it.rem) + "</b>";
+        else if (it.state === "pending") amt = "待入账 / 待兑现 <b>" + fmtM(it.rem) + "</b>";
         else amt = "还没花 <b>" + fmtM(it.rem) + "</b>" + (it.total ? "<span style=\"color:#8fa3b8\"> / 本期 " + fmtM(it.total) + "</span>" : "");
         var pct = (it.total && it.used != null) ? Math.min(100, Math.round(it.used / it.total * 100)) : 0;
         var due7 = (it.state === "todo" || it.state === "pending") && it.days != null && it.days >= 0 && it.days <= 7;
@@ -3750,7 +3750,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       var cardRem = {};
       items.forEach(function(it){
         if (it.state === "done") return;
-        if (it.state !== "pending" && it.days != null && it.days < 0) return; /* 已过期不计还剩 */
+        if (it.days != null && it.days < 0) return; /* 已过期不计还剩（pending 过期同样作废） */
         var rl = remL(it); if (rl == null) return;
         cardRem[it.r.card_name] = (cardRem[it.r.card_name] || 0) + rl;
       });
@@ -3786,7 +3786,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         var gRem = 0, gUsed = 0;
         list.forEach(function(it){
           gUsed += effUsed(it);
-          if (it.state !== "done" && !(it.state !== "pending" && it.days != null && it.days < 0)) { var rl = remL(it); if (rl != null) gRem += rl; }
+          if (it.state !== "done" && !(it.days != null && it.days < 0)) { var rl = remL(it); if (rl != null) gRem += rl; }
         });
         var gpct = (gUsed + gRem) > 0 ? Math.min(100, Math.round(gUsed / (gUsed + gRem) * 100)) : 0;
         var s = '<div class="cc-group"><div class="cc-group-head"><span class="cc-group-name">' + label + '</span><span class="cc-group-rem">还剩 <b>' + fmtM(gRem) + '</b></span></div>'
@@ -3860,7 +3860,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         perCard[k].amt += it.rem;
         if (it.days != null && it.days >= 0 && it.days <= 30) perCard[k].urgent = true;
         perCard[k].lines.push(it.r.credit_name + " <b>" + fmtM(it.rem) + "</b>" + (it.days != null ? "（剩 " + it.days + " 天）" : ""));
-      } else if (it.state === "pending" && it.rem != null) {
+      } else if (it.state === "pending" && it.rem != null && !(it.days != null && it.days < 0)) {
         perCard[k].lines.push(it.r.credit_name + " " + fmtM(it.rem) + " 待入账");
       } else if (it.state === "unknown" && !(it.days != null && it.days < 0)) {
         perCard[k].lines.push(it.r.credit_name + "（待确认）");
