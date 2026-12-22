@@ -368,11 +368,24 @@ p{text-wrap:pretty}
 <script>
 // ===== 消费推荐：数据驱动渲染（改季度只改 REC_ROTATION / 候选数据，禁止手改推荐行）=====
 var REC_CPP = { UR: 2.1, MR: 2.0, Bilt: 2.5, Atmos: 1.55, Marriott: 0.7, cash: 1.0 };
-var REC_ROTATION = {
-  quarter: "2026Q4", qLabel: "Q4(10-12月)",
-  chase: { cats: { grocery: 5, dining: 5, redcross: 5 }, cap: 1500, activateBy: "12/14" },
-  discover: { cats: { dining: 5, entertainment: 5, utilities: 5 }, cap: 1500 }
-};
+/* 跨季自动切换（2026-12-22）：此前写死 2026Q4，1/1 后推荐仍按 Q4 类别
+   （餐饮 Flex 7x、Discover 餐饮/娱乐/水电）误报。Q1 2027 类别已官宣并在
+   首页横幅：Chase 超市+流媒体（3/14 前激活追溯）、Discover 超市/家居建材/百货。
+   2027-04-01 后 Q2 类别未录入前，轮转一律按无轮转处理，不拿 Q1 冒充本季。 */
+var REC_ROTATION = (function(){
+  var now = new Date();
+  if (now < new Date(2027,0,1)) return {
+    quarter: "2026Q4", qLabel: "Q4(10-12月)",
+    chase: { cats: { grocery: 5, dining: 5, redcross: 5 }, cap: 1500, activateBy: "12/14" },
+    discover: { cats: { dining: 5, entertainment: 5, utilities: 5 }, cap: 1500 }
+  };
+  if (now < new Date(2027,3,1)) return {
+    quarter: "2027Q1", qLabel: "Q1(1-3月)",
+    chase: { cats: { grocery: 5, streaming: 5 }, cap: 1500, activateBy: "3/14" },
+    discover: { cats: { grocery: 5, homeimprovement: 5, department: 5 }, cap: 1500 }
+  };
+  return { quarter: "none", qLabel: "轮转类别待更新", chase: { cats: {}, cap: 1500 }, discover: { cats: {}, cap: 1500 } };
+})();
 function recRotMult(c) {
   if (!c.rot || rotExhausted(c)) return null;
   var R = REC_ROTATION[c.rot[0]];
@@ -429,16 +442,17 @@ var REC_CATS = [
     candidates: [ { n: "Bilt Palladium", cur: "Bilt", m: 1.25, rate: "最高1.25x≈2.8%", pin: true } ] },
   { g: 1, icon: "🥦", name: "超市",
     why: function() {
-      if (rotOn("chase", "grocery")) { return "Q4 轮转 5x；额度与餐饮/捐款共用 $1,500/卡"; }
+      if (rotOn("chase", "grocery")) { return REC_ROTATION.quarter === "2027Q1" ? "Q1 轮转 5x（Chase 与流媒体共用 $1,500/卡；Discover 超市亦 5%，先激活）" : "Q4 轮转 5x；额度与餐饮/捐款共用 $1,500/卡"; }
       return "本季无超市轮转；Gold 4x 兜底";
     },
     candidates: [
       { n: "Freedom Flex/老Freedom", s: "Freedom 5x", cur: "UR", m: 1, rate: "1x UR≈2%", rot: ["chase", "grocery"] },
+      { n: "Discover it", s: "Discover 5%", cur: "cash", m: 1, rate: "1%", rot: ["discover", "grocery"] },
       { n: "Amex Gold", s: "Amex Gold 4x", cur: "MR", m: 4, rate: "4x MR≈8%" },
       { n: "Bilt Palladium", s: "Bilt 2x(凑比例)", cur: "Bilt", m: 2, rate: "2x≈5%" } ] },
   { g: 1, icon: "🌿", name: "Whole Foods",
     why: function() {
-      if (rotOn("chase", "grocery")) { return "按超市编码，Q4 同享超市轮转"; }
+      if (rotOn("chase", "grocery")) { return "按超市编码，本季同享超市轮转"; }
       return "本季无超市轮转；Gold 4x 兜底";
     },
     candidates: [
@@ -482,17 +496,18 @@ var REC_CATS = [
     candidates: [
       { n: "U.S. Bank Smartly", cur: "cash", m: 4, rate: "4% cash" },
       { n: "Costco Anywhere Visa", s: "Costco Visa 2%", cur: "cash", m: 2, rate: "2%" } ] },
-  { g: 1, icon: "🏬", name: "百货商店", ccat: "shopping", why: "💡 无专属 bonus 卡；Bilt 2x 凑房租比例",
+  { g: 1, icon: "🏬", name: "百货商店", ccat: "shopping", why: function(){ return rotOn("discover", "department") ? "💡 Discover 本季百货轮转 5%（先激活）；Bilt 2x 凑房租比例亦可" : "💡 无专属 bonus 卡；Bilt 2x 凑房租比例"; },
     candidates: [
+      { n: "Discover it", s: "Discover 5%", cur: "cash", m: 1, rate: "1%", rot: ["discover", "department"] },
       { n: "Bilt Palladium", cur: "Bilt", m: 2, rate: "2x≈5%" },
       { n: "U.S. Bank Smartly", s: "Smartly 4%", cur: "cash", m: 4, rate: "4%" },
       { n: "USB Cash+", s: "USB Cash+ 5%", cur: "cash", m: 5, rate: "5%", cond: "本季未选百货类" } ] },
-  { g: 1, icon: "🔨", name: "Home Improvement", why: "💡 Bilt 2x 凑比例；Cash+ 本季未选此类",
+  { g: 1, icon: "🔨", name: "Home Improvement", why: function(){ return rotOn("discover", "homeimprovement") ? "💡 Discover 本季家居建材轮转 5%（先激活）；Bilt 2x 凑比例亦可" : "💡 Bilt 2x 凑比例；Cash+ 本季未选此类"; },
     candidates: [
+      { n: "Discover it", s: "Discover 5%", cur: "cash", m: 1, rate: "1%", rot: ["discover", "homeimprovement"] },
       { n: "Bilt Palladium", cur: "Bilt", m: 2, rate: "2x≈5%" },
       { n: "U.S. Bank Smartly", s: "Smartly 4%", cur: "cash", m: 4, rate: "4%" },
-      { n: "USB Cash+", s: "USB Cash+ 5%", cur: "cash", m: 5, rate: "5%", cond: "本季未选家装类" },
-      { n: "CFF/Discover", s: "CFF/Discover 5%", cur: "cash", m: 1, rate: "1%", cond: "本季无此轮转" } ] },
+      { n: "USB Cash+", s: "USB Cash+ 5%", cur: "cash", m: 5, rate: "5%", cond: "本季未选家装类" } ] },
   { g: 1, icon: "⭐", name: "其他", why: "💡 Bilt 2x 凑比例；达标后→Smartly 4%",
     candidates: [
       { n: "Bilt Palladium", cur: "Bilt", m: 2, rate: "2x≈5%" },
@@ -606,6 +621,7 @@ var REC_CATS = [
     candidates: [
       { n: "Amex Platinum", cur: "cash", m: 0, rate: "$25/月报销!", pin: true },
       { n: "USB Cash+", s: "USB Cash+ 5%(Plat关后)", cur: "cash", m: 5, rate: "5%", cp: true },
+      { n: "Freedom Flex/老Freedom", s: "Freedom 5x", cur: "UR", m: 1, rate: "1x UR≈2%", rot: ["chase", "streaming"] },
       { n: "Bilt Palladium", s: "Bilt 2x", cur: "Bilt", m: 2, rate: "2x≈5%" } ] },
   { g: 3, icon: "📱", name: "手机账单", pinNote: "手机保险优先", why: "💡 Bilt 2x + 手机保险；Cash+ 本季未选手机类",
     candidates: [
@@ -2786,7 +2802,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 06:01 UTC';
+var BUILD_TS='2026-12-22 08:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
