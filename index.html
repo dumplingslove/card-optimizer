@@ -319,6 +319,15 @@ p{text-wrap:pretty}
 <div class="q-card"><h3>Discover it®</h3><ul><li>超市（不含Walmart/Target）</li><li>家居建材店</li><li>百货</li></ul><p style="color:#ffd93d;font-size:0.7em;margin-top:4px">⚡12/1起已可激活，先激活再消费，无追溯 · $1,500合计上限</p></div>
 </div></div>
 
+<!-- Q2 2027：Chase 已官宣预告，2027-03-15 起可激活；此前隐藏，避免与本季/下季横幅叠三层 -->
+<div class="section quarter-banner" id="q2banner" style="display:none">
+<h2 id="q2title">📅 下季5%轮转 (Q2 2027: Apr-Jun · Chase 已开放激活)</h2>
+<div class="q-grid">
+<div class="q-card"><h3>Chase Freedom/Flex</h3><ul><li>加油站 / EV 充电</li><li>公共交通</li><li>现场娱乐</li></ul><p style="color:#ffd93d;font-size:0.7em;margin-top:4px">⚡3/15起可激活（激活截止与追溯口径待 Chase 激活页确认） · $1,500/卡 · 家庭三份 Chase 额度共 $4,500</p></div>
+<div class="q-card"><h3>Discover it®</h3><ul><li>Q2 类别待公布</li></ul><p style="color:#929292;font-size:0.7em;margin-top:4px">公布后本站同步更新，先激活再消费、无追溯</p></div>
+</div></div>
+<script>(function(){var b=document.getElementById("q2banner");if(!b)return;var now=new Date();if(now<new Date(2027,2,15))return;b.style.display="";var t=document.getElementById("q2title");var q2end=new Date(2027,5,30,23,59,59);if(now>=new Date(2027,3,1)&&now<=q2end){var d=Math.max(0,Math.ceil((q2end-now)/86400000));t.textContent="🔄 本季5%轮转 (Q2 2027: Apr-Jun · 剩"+d+"天)";}else if(now>q2end){t.textContent="🔄 上季5%轮转 (Q2 2027: Apr-Jun · 已结束)";}})();</script>
+
 <!-- Enrollment -->
 <div class="section enroll-section">
 <h2>🔔 每季度手动激活</h2>
@@ -371,7 +380,9 @@ var REC_CPP = { UR: 2.1, MR: 2.0, Bilt: 2.5, Atmos: 1.55, Marriott: 0.7, cash: 1
 /* 跨季自动切换（2026-12-22）：此前写死 2026Q4，1/1 后推荐仍按 Q4 类别
    （餐饮 Flex 7x、Discover 餐饮/娱乐/水电）误报。Q1 2027 类别已官宣并在
    首页横幅：Chase 超市+流媒体（3/14 前激活追溯）、Discover 超市/家居建材/百货。
-   2027-04-01 后 Q2 类别未录入前，轮转一律按无轮转处理，不拿 Q1 冒充本季。 */
+   2027Q2 Chase 类别已于 2026-12-15 官宣预告（加油/EV 充电 + 公交 + 现场娱乐，
+   2027-03-15 起可激活，见 changelog 2026-12-21），已录入自动切换；Discover
+   Q2 未公布，保持空类别不猜。2027-07-01 后 Q3 未录入前按无轮转，不拿 Q2 冒充。 */
 var REC_ROTATION = (function(){
   var now = new Date();
   if (now < new Date(2027,0,1)) return {
@@ -383,6 +394,11 @@ var REC_ROTATION = (function(){
     quarter: "2027Q1", qLabel: "Q1(1-3月)",
     chase: { cats: { grocery: 5, streaming: 5 }, cap: 1500, activateBy: "3/14" },
     discover: { cats: { grocery: 5, homeimprovement: 5, department: 5 }, cap: 1500 }
+  };
+  if (now < new Date(2027,6,1)) return {
+    quarter: "2027Q2", qLabel: "Q2(4-6月)",
+    chase: { cats: { gas: 5, transit: 5, entertainment: 5 }, cap: 1500, activateBy: "6/14" },
+    discover: { cats: {}, cap: 1500 }
   };
   return { quarter: "none", qLabel: "轮转类别待更新", chase: { cats: {}, cap: 1500 }, discover: { cats: {}, cap: 1500 } };
 })();
@@ -478,6 +494,7 @@ var REC_CATS = [
       return "本季无加油轮转；Costco 油站与 Smartly 并列 4%";
     },
     candidates: [
+      { n: "Freedom Flex/老Freedom", s: "Freedom 5x", cur: "UR", m: 1, rate: "1x UR≈2%", rot: ["chase", "gas"] },
       { n: "Costco Anywhere Visa", s: "Costco 4%", cur: "cash", m: 4, rate: "4%" },
       { n: "U.S. Bank Smartly", s: "Smartly 4%", cur: "cash", m: 4, rate: "4%" },
       { n: "Bilt Palladium", s: "Bilt 2x(凑比例)", cur: "Bilt", m: 2, rate: "2x≈5%", sv: 3.9 } ] },
@@ -611,7 +628,8 @@ var REC_CATS = [
     candidates: [
       { n: "Bilt Palladium", s: "Bilt 2x", cur: "Bilt", m: 2, rate: "2x≈5%", pin: true },
       { n: "Atmos Summit", s: "Atmos 3x", cur: "Atmos", m: 3, rate: "3x≈4.65%" },
-      { n: "Discover it", s: "Discover 轮转 5%", cur: "cash", m: 1, rate: "1%", rot: ["discover", "entertainment"], cond: "按娱乐类编码时" } ] },
+      { n: "Discover it", s: "Discover 轮转 5%", cur: "cash", m: 1, rate: "1%", rot: ["discover", "entertainment"], cond: "按娱乐类编码时" },
+      { n: "Freedom Flex/老Freedom", s: "Freedom 5x", cur: "UR", m: 1, rate: "1x UR≈2%", rot: ["chase", "entertainment"], cond: "现场娱乐编码时（Q2 2027 轮转）" } ] },
   { g: 4, icon: "🏧", name: "境外取现", why: "💡 别用信用卡取现（手续费+立即计息、无免息期）；境外取现用免 FTF 的借记卡，提前确认当地 ATM 是否另收费",
     candidates: [
       { n: "借记卡取现", cur: "cash", m: 0, rate: "免 FTF 借记卡", pin: true },
@@ -2802,7 +2820,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 08:03 UTC';
+var BUILD_TS='2026-12-22 11:05 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
