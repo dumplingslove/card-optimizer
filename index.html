@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-21 23:03 UTC';
+var BUILD_TS='2026-12-22 00:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3220,12 +3220,13 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     var box = $("myFees"); if (!box) return;
     var byCard = {};
     (rows || []).forEach(function(r){ (byCard[r.card_name] = byCard[r.card_name] || []).push(r); });
-    var totFee = 0; FEE_CARDS.forEach(function(f){ totFee += f.fee; });
+    var feeCards = feeCardList();
+    var totFee = 0; feeCards.forEach(function(f){ totFee += f.fee; });
     var latest = "";
     (rows || []).forEach(function(r){ if (r.updated_at && r.updated_at > latest) latest = r.updated_at; });
     var html = "";
-    FEE_CARDS.forEach(function(f){
-      var list = byCard[f.name] || [];
+    feeCards.forEach(function(f){
+      var list = byCard[f.creditName] || [];
       var got = 0, pend = 0, todo = 0, unk = 0;
       list.forEach(function(r){
         var total = r.period_total == null ? null : Number(r.period_total);
@@ -3247,13 +3248,13 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       else if (face >= f.fee) { verdict = "本期面值全用上可覆盖年费，缺口在还没花 / 待入账的部分"; vColor = "#ffd93d"; }
       else { verdict = "仅按本期 credit 面值还差 " + money(f.fee - face) + "，其余价值在积分 / 免房券 / 会籍（见备注）"; vColor = "#ffb26b"; }
       function seg(v, color){ return v > 0 ? "<i style=\"width:" + Math.round(v / scale * 100) + "%;background:" + color + "\"></i>" : ""; }
-      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(f.name) + esc(maskOf(f.name)) + "</b> <span style='color:#929292'>年费 " + money(f.fee) + "</span>"
+      html += "<div class='fee-row'><div class='fee-main'><b>" + esc(f.name) + (f.mask ? " ··" + esc(f.mask) : esc(maskOf(f.creditName))) + "</b>" + (f.owner === "Linjun" ? " <span class='owner-tag'>Linjun 的卡</span>" : "") + " <span style='color:#929292'>年费 " + money(f.fee) + "</span>"
         + "<div class='fee-bar'>" + seg(got, "#4ecdc4") + seg(pend, "#5b8def") + seg(todo, "#ffd93d") + seg(unk, "#666") + "</div>"
         + "<div class='sub-note' style='color:" + vColor + "'>" + verdict + "</div>"
         + (f.note ? "<div class='sub-note'>" + esc(f.note) + "</div>" : "")
         + "</div><div class='fee-nums'>已到手 <b style='color:#4ecdc4'>" + money(got) + "</b><br>待入账 " + money(pend) + " · 还没花 " + money(todo) + (unk ? "<br>待确认 " + money(unk) : "") + "</div></div>";
     });
-    $("feeSummary").innerHTML = "6 张年费卡年费合计 <b style='color:#ffd93d'>" + money(totFee) + "/年</b>。下表把每张卡<b>当前周期</b>已追踪的 credit（与上方 Credits 追踪同一份数据）拆成已到手 / 待入账 / 还没花，和年费放在一起看。";
+    $("feeSummary").innerHTML = feeCards.length + " 张年费卡年费合计 <b style='color:#ffd93d'>" + money(totFee) + "/年</b>。下表把每张卡<b>当前周期</b>已追踪的 credit（与上方 Credits 追踪同一份数据）拆成已到手 / 待入账 / 还没花，和年费放在一起看。";
     $("feeList").innerHTML = html;
     $("feeMeta").textContent = "口径：credit 为当前周期快照（月度 / 季度项逐期刷新），已到手只算已记录周期，不等于全年累计；按面值计，酒店 / 入住类 credit 实际价值因人而异；已结清 / 已终止的 credit 只按实际兑现额计入已到手，作废部分不计面值" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
     box.style.display = "block";
