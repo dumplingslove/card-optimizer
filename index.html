@@ -558,7 +558,7 @@ var REC_CATS = [
       { n: "Amex Gold", s: "Amex Gold 5x(Amex Travel预付!)", cur: "MR", m: 5, rate: "5x MR≈10%" },
       { n: "U.S. Bank Smartly", s: "Smartly 4%", cur: "cash", m: 4, rate: "4%", cond: "仅美元结算；外币结算收 3% FTF" },
       { n: "Bilt Palladium", s: "Bilt Portal($400)", cur: "cash", m: 0, rate: "" } ] },
-  { g: 2, icon: "🎟️", name: "景点门票/一日游预定", why: "💡 Chase Travel 订活动/门票 8x 最强；直接在 Viator/Klook 订刷 Bilt 2x≈5%（Palladium 日常消费一律 2x）；按娱乐类编码时 Discover Q4 轮转 5%",
+  { g: 2, icon: "🎟️", name: "景点门票/一日游预定", why: function() { var base = "💡 Chase Travel 订活动/门票 8x 最强；直接在 Viator/Klook 订刷 Bilt 2x≈5%（Palladium 日常消费一律 2x）"; if (rotOn("discover", "entertainment")) return base + "；按娱乐类编码时 Discover 本季轮转 5%"; if (rotOn("chase", "entertainment")) return base + "；现场娱乐编码时 Chase 本季轮转 5x"; return base; },
     candidates: [
       { n: "CSR Portal", s: "CSR Portal 8x", cur: "UR", m: 8, rate: "8x UR≈16.4%", pin: true },
       { n: "Bilt Palladium", s: "Bilt 2x(直接订)", cur: "Bilt", m: 2, rate: "2x≈5%" },
@@ -600,7 +600,7 @@ var REC_CATS = [
       { n: "Freedom Flex", s: "Freedom Flex 轮转", cur: "UR", m: 1, rate: "1x UR≈2%", rot: ["chase", "transit"] } ] },
   { g: 4, icon: "🛒", name: "境外超市/便利店",
     why: function() {
-      if (rotOn("chase", "grocery")) { return "Q4 轮转 5x（仅 Flex，额度与餐饮/捐款共用 $1,500/卡）；老 Freedom 境外收 3% 别带"; }
+      if (rotOn("chase", "grocery")) { return REC_ROTATION.quarter === "2027Q1" ? "本季轮转 5x（仅 Flex，额度与流媒体共用 $1,500/卡）；老 Freedom 境外收 3% 别带" : "本季轮转 5x（仅 Flex，额度与餐饮/捐款共用 $1,500/卡）；老 Freedom 境外收 3% 别带"; }
       return "本季无超市轮转；境外超市刷 Bilt 2x（≈5%）；老 Freedom 境外收 3% 别带";
     },
     candidates: [
@@ -624,7 +624,7 @@ var REC_CATS = [
       { n: "Chase Sapphire Reserve", s: "CSR 直订 4x", cur: "UR", m: 4, rate: "4x UR≈8.2%" },
       { n: "Marriott Brilliant", s: "Brilliant 6x", cur: "Marriott", m: 6, rate: "6x≈4.2%" },
       { n: "Bilt Palladium", s: "Bilt 2x", cur: "Bilt", m: 2, rate: "2x≈5%" } ] },
-  { g: 4, icon: "🎫", name: "景点门票现场买", why: "💡 现场门票刷 Bilt 2x≈5% 最强（Palladium 日常消费一律 2x）；外币消费 Atmos 3x 备选；CSR 直订仅 1x；按娱乐类编码时 Discover Q4 轮转 5% 更优",
+  { g: 4, icon: "🎫", name: "景点门票现场买", why: function() { var base = "💡 现场门票刷 Bilt 2x≈5% 最强（Palladium 日常消费一律 2x）；外币消费 Atmos 3x 备选；CSR 直订仅 1x"; if (rotOn("discover", "entertainment")) return base + "；按娱乐类编码时 Discover 本季轮转 5% 更优"; if (rotOn("chase", "entertainment")) return base + "；现场娱乐编码时 Chase 本季轮转 5x 更优"; return base; },
     candidates: [
       { n: "Bilt Palladium", s: "Bilt 2x", cur: "Bilt", m: 2, rate: "2x≈5%", pin: true },
       { n: "Atmos Summit", s: "Atmos 3x", cur: "Atmos", m: 3, rate: "3x≈4.65%" },
@@ -635,7 +635,7 @@ var REC_CATS = [
       { n: "借记卡取现", cur: "cash", m: 0, rate: "免 FTF 借记卡", pin: true },
       { n: "信用卡取现", cur: "cash", m: 0, rate: "手续费+立即计息", cond: "❌ 别用信用卡取现" } ] },
   // ===== 账单 & 订阅 (g:3) =====
-  { g: 3, icon: "📺", name: "流媒体", pinNote: "报销抵扣优先", ccat: "entertainment", why: "💡 Plat $25/月报销；关卡后→Cash+ 5%",
+  { g: 3, icon: "📺", name: "流媒体", pinNote: "报销抵扣优先", ccat: "entertainment", why: function() { if (rotOn("chase", "streaming")) return "💡 Plat $25/月报销优先；超出部分/关卡后刷 Freedom 本季流媒体轮转 5x UR≈10.5%（先激活，额度与超市共用）＞ Cash+ 5%"; return "💡 Plat $25/月报销；关卡后→Cash+ 5%"; },
     candidates: [
       { n: "Amex Platinum", cur: "cash", m: 0, rate: "$25/月报销!", pin: true },
       { n: "USB Cash+", s: "USB Cash+ 5%(Plat关后)", cur: "cash", m: 5, rate: "5%", cp: true },
@@ -646,7 +646,7 @@ var REC_CATS = [
       { n: "Bilt Palladium", cur: "Bilt", m: 2, rate: "2x+手机保险≈4.4%", pin: true },
       { n: "USB Cash+", s: "USB Cash+ 5%", cur: "cash", m: 5, rate: "5%", cond: "本季未选手机类" },
       { n: "U.S. Bank Smartly", s: "Smartly 4%", cur: "cash", m: 4, rate: "4%" } ] },
-  { g: 3, icon: "💡", name: "水电", why: "💡 Cash+ / Discover 轮转 / Bilt 2x 三者并列 5%",
+  { g: 3, icon: "💡", name: "水电", why: function() { return rotOn("discover", "utilities") ? "💡 Cash+ / Discover 轮转 / Bilt 2x 三者并列 5%" : "💡 Cash+ 自选 5% 与 Bilt 2x≈5% 并列（Discover 本季无水电轮转）"; },
     candidates: [
       { n: "USB Cash+", cur: "cash", m: 5, rate: "5%", cp: true },
       { n: "Discover it", s: "Discover 5%(轮转)", cur: "cash", m: 1, rate: "1%", rot: ["discover", "utilities"] },
@@ -2828,7 +2828,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 19:01 UTC';
+var BUILD_TS='2026-12-22 20:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
