@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 02:02 UTC';
+var BUILD_TS='2026-12-22 04:03 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3418,16 +3418,16 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
       if (r.updated_at && r.updated_at > latest) latest = r.updated_at;
     });
     if (!assets.length || !liabs.length) return;
-    var totA = 0, totL = 0, reVal = 0, mtg = 0, cardDebt = 0;
+    var totA = 0, totL = 0, reVal = 0, mtg = 0, cardDebt = 0, otherDebt = 0;
     assets.forEach(function(r){ totA += Number(r.value); if ((r.name || "").indexOf("评估值") >= 0) reVal += Number(r.value); });
-    liabs.forEach(function(r){ totL += Number(r.value); if ((r.name || "").indexOf("房贷") >= 0) mtg += Number(r.value); else cardDebt += Number(r.value); });
-    var net = totA - totL, finAssets = totA - reVal, finNet = finAssets - cardDebt, equity = reVal - mtg;
+    liabs.forEach(function(r){ totL += Number(r.value); var nm = r.name || ""; if (nm.indexOf("房贷") >= 0) mtg += Number(r.value); else if (nm.indexOf("信用卡") >= 0) cardDebt += Number(r.value); else otherDebt += Number(r.value); });
+    var net = totA - totL, finAssets = totA - reVal, finNet = finAssets - cardDebt - otherDebt, equity = reVal - mtg;
     var ltv = reVal ? mtg / reVal * 100 : 0, lev = totA ? totL / totA * 100 : 0;
     var asOfMax = "";
     rows.forEach(function(r){ var m = (r.as_of || "").match(/\d{4}-\d{2}-\d{2}/); if (m && m[0] > asOfMax) asOfMax = m[0]; });
     $("nwSummary").innerHTML = (asOfMax ? "<b style='color:#fff;font-size:1.05em'>📋 个人资产负债表</b> <span style='color:#9fd8ff'>截至 " + asOfMax + "</span>（各行数据时点见行内标注）<br>" : "")
       + "总资产 <b style='color:#fff'>" + money(totA) + "</b> ｜ 总负债 <b style='color:#ffb26b'>" + money(totL) + "</b>（占总资产 " + lev.toFixed(1) + "%）｜ <b style='color:#4ecdc4'>净资产 " + money(net) + "</b><br>"
-      + "拆开看：金融净资产（金融资产 − 卡债）<b style='color:#fff'>" + money(finNet) + "</b> ＋ 房净值（评估总值 − 房贷）<b style='color:#fff'>" + money(equity) + "</b>；两套房贷款成数 LTV " + ltv.toFixed(1) + "%。";
+      + "拆开看：金融净资产（金融资产 − 卡债" + (otherDebt > 0 ? " − 其他非房贷负债 " + money(otherDebt) : "") + "）<b style='color:#fff'>" + money(finNet) + "</b> ＋ 房净值（评估总值 − 房贷）<b style='color:#fff'>" + money(equity) + "</b>；两套房贷款成数 LTV " + ltv.toFixed(1) + "%。";
     function rowHtml(r, color){
       var v = Number(r.value), p = totA ? v / totA * 100 : 0;
       var w = Math.max(1, Math.round(p));
@@ -3439,7 +3439,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     }
     $("nwAssets").innerHTML = "<div style='color:#4ecdc4;font-weight:bold;font-size:0.9em;margin:4px 0 6px'>资产</div>" + assets.map(function(r){ return rowHtml(r, "#4ecdc4"); }).join("");
     $("nwLiabs").innerHTML = "<div style='color:#ffb26b;font-weight:bold;font-size:0.9em;margin:10px 0 6px'>负债</div>" + liabs.map(function(r){ return rowHtml(r, "#ff9f43"); }).join("");
-    $("nwMeta").textContent = "口径：净资产 = 总资产 − 总负债，房贷只扣一次（此前约 $495 万的旧口径把房贷重复扣除了，本视图已修正）；房产用 King County 评估值（征税口径，通常低于市价）；信用卡为当前余额合计、非账单额" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
+    $("nwMeta").textContent = "口径：净资产 = 总资产 − 总负债，房贷只扣一次（此前约 $495 万的旧口径把房贷重复扣除了，本视图已修正）；房产用 King County 评估值（征税口径，通常低于市价）；信用卡为当前余额合计、非账单额；车贷等非房贷负债单列、不算进卡债" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
     box.style.display = "block";
   }
   function renderSubs(rows){
