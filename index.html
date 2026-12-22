@@ -2786,7 +2786,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-22 00:02 UTC';
+var BUILD_TS='2026-12-22 01:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3365,20 +3365,29 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
   function renderRotation(rows){
     if (!rows || !rows.length) return;
     var box = $("myRotation"); if (!box) return;
-    var cards = [], pool = null, latest = "";
+    var cards = [], pool = null, latest = "", period = "";
     rows.forEach(function(r){
       if (r.card_key === "POOL") pool = r; else cards.push(r);
       if (r.updated_at && r.updated_at > latest) latest = r.updated_at;
+      if (r.period_label && r.period_label > period) period = r.period_label;
     });
     if (!cards.length) return;
     var connCap = 0, connUsed = 0;
     cards.forEach(function(r){ if (r.connected) { connCap += Number(r.cap || 0); connUsed += Number(r.used || 0); } });
+    /* 季度以库内 period_label 为准，不按今天日期推：跨季后库未切新季时，
+       旧写法会把上季用量说成「本季已过 0%、剩 90 天」。 */
     var nowR = new Date(); nowR.setHours(0, 0, 0, 0);
-    var qStart = new Date(nowR.getFullYear(), Math.floor(nowR.getMonth() / 3) * 3, 1);
-    var qEnd = new Date(nowR.getFullYear(), Math.floor(nowR.getMonth() / 3) * 3 + 3, 0, 23, 59, 59);
+    var curPeriod = nowR.getFullYear() + "Q" + (Math.floor(nowR.getMonth() / 3) + 1);
+    var pm = period.match(/^(\d{4})Q([1-4])$/);
+    var qYear = pm ? Number(pm[1]) : nowR.getFullYear();
+    var qIdx = pm ? Number(pm[2]) - 1 : Math.floor(nowR.getMonth() / 3);
+    var qStart = new Date(qYear, qIdx * 3, 1);
+    var qEnd = new Date(qYear, qIdx * 3 + 3, 0, 23, 59, 59);
     var daysLeft = Math.max(0, Math.ceil((qEnd - nowR) / 86400000));
     var qPct = Math.min(100, Math.max(0, Math.round((nowR - qStart) / (qEnd - qStart) * 100)));
-    $("rotSummary").innerHTML = "本季已连接的轮转额度共 <b style='color:#fff'>" + money(connCap) + "</b>，已用 <b style='color:#ffd93d'>" + money(connUsed) + "</b>——本季已过 " + qPct + "%、剩 " + daysLeft + " 天。"
+    var periodPlain = qYear + " Q" + (qIdx + 1);
+    var periodTxt = periodPlain + (pm && period !== curPeriod ? "（非当前季度，数据尚未切到 " + curPeriod.replace("Q", " Q") + "）" : "");
+    $("rotSummary").innerHTML = periodTxt + " 已连接的轮转额度共 <b style='color:#fff'>" + money(connCap) + "</b>，已用 <b style='color:#ffd93d'>" + money(connUsed) + "</b>——该季已过 " + qPct + "%、剩 " + daysLeft + " 天。"
       + (pool ? "<br>同期超市＋餐饮共花了 <b style='color:#fff'>" + money(Number(pool.used)) + "</b>（已连接卡合计）" + (connUsed > 0 ? "，其中落在轮转卡上的有 " + money(connUsed) + "（明细口径见每张卡备注）。" : "，却没有一笔落在轮转卡上：不是没消费，是消费没走到 5%/7% 的卡上（明细口径见每张卡备注）。") : "");
     $("rotList").innerHTML = cards.map(function(r){
       var cap = Number(r.cap || 1500);
@@ -3392,7 +3401,12 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
         + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "")
         + "</div><div class='rot-nums'>已用 <b>" + money(used) + "</b> / " + money(cap) + "<br>还剩 " + money(cap - used) + " · " + pct.toFixed(1) + "%</div></div>";
     }).join("");
-    $("rotMeta").textContent = "口径：只统计 Plaid 已连接卡本季（10/1 起）流水；超市按 Chase 口径不含 Walmart / Target / Costco；每卡 $1,500 额度三类共用、卡与卡之间不互通；Chase Q4激活已于12/14截止，Discover 须先激活再消费；Cash+ 自选两类（水电 + TV/网络/流媒体）共用 $2,000/季" + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
+    var cashRow = null;
+    cards.forEach(function(r){ if (r.card_key === "CASHPLUS") cashRow = r; });
+    $("rotMeta").textContent = "口径：只统计 Plaid 已连接卡 " + periodPlain + "（" + (qIdx * 3 + 1) + "/1 起）流水；超市按 Chase 口径不含 Walmart / Target / Costco；轮转额度按各卡所示、卡与卡之间不互通；"
+      + (period === "2026Q4" ? "Chase Q4 激活已于 12/14 截止，Discover 须先激活再消费；" : "激活/自选规则见每张卡备注；")
+      + (cashRow ? "Cash+ 自选类别（" + (cashRow.cats_text || "") + "）共用 " + money(Number(cashRow.cap || 0)) + "/季" : "Cash+ 自选类别与额度见其卡片")
+      + (latest ? " · 数据更新 " + fmtDateLocal(latest) : "");
     box.style.display = "block";
   }
   function renderNetWorth(rows){
