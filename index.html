@@ -2626,10 +2626,11 @@ var CC_PAGES=['spend','home','cards','redeem','new','updates'];
 function ccGroup(t){return CC_PAGES.indexOf(t)>=0?'cards':t}
 function setTab(t,scroll){document.querySelectorAll('.tab-page').forEach(function(p){p.classList.toggle('active',p.id==='tp-'+t)});document.querySelectorAll('.tab-btn').forEach(function(b){var on=(b.dataset.group||b.dataset.tab)===ccGroup(t);b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});try{localStorage.setItem('co_tab',t)}catch(e){}if(history.replaceState)history.replaceState(null,'',window.__subHash?window.__subHash(t):'#'+t);var ab=document.querySelector('.tab-btn.active'),bar=document.querySelector('.tabbar');if(ab&&bar){bar.scrollLeft=ab.offsetLeft-bar.clientWidth/2+ab.clientWidth/2}if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
 function goTab(t){setTab(t,true)}
-document.addEventListener('DOMContentLoaded',function(){var t=(location.hash||'').slice(1);if(!document.getElementById('tp-'+t)){try{t=localStorage.getItem('co_tab')||'spend'}catch(e){t='spend'}}if(!document.getElementById('tp-'+t))t='spend';setTab(t,false);if(window.__refreshDots)window.__refreshDots()
+document.addEventListener('DOMContentLoaded',function(){var t=(location.hash||'').slice(1);if(!document.getElementById('tp-'+t)){try{t=localStorage.getItem('co_tab')||'spend'}catch(e){t='spend'}}if(!document.getElementById('tp-'+t))t='spend';setTab(t,false);
 var chu=document.getElementById('ch-updated'),sl=document.getElementById('st-last');if(chu&&sl)sl.textContent=chu.textContent;
 var scc=document.getElementById('st-count');if(scc)scc.textContent=document.querySelectorAll('#tp-updates .change-item').length;
 document.querySelectorAll('#tp-updates .change-item').forEach(function(it){var de=it.querySelector('.ch-date'),tg=it.querySelector('.ch-tag.new');if(!de||!tg)return;var p=de.textContent.trim().split('-');if(p.length!==3)return;var dt=new Date(+p[0],+p[1]-1,+p[2]),td=new Date();td.setHours(0,0,0,0);if(Math.floor((td-dt)/86400000)>14)tg.remove();});
+if(window.__refreshDots)window.__refreshDots();
 var snx=document.getElementById('st-next');if(snx){var nwd=new Date(),df=(8-nwd.getDay())%7;if(df===0&&nwd.getHours()>=10)df=7;var dd=new Date(nwd);dd.setDate(nwd.getDate()+df);var wkn=['周日','周一','周二','周三','周四','周五','周六'];snx.textContent=(df===0?'今天 ':((dd.getMonth()+1)+'月'+dd.getDate()+'日 '))+wkn[dd.getDay()]+' ~09:13';}
 });
 </script>
@@ -2829,7 +2830,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-23 06:02 UTC';
+var BUILD_TS='2026-12-23 18:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
