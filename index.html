@@ -2829,7 +2829,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-23 00:02 UTC';
+var BUILD_TS='2026-12-23 01:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3474,9 +3474,22 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     function rowHtml(r, color){
       var v = Number(r.value), p = totA ? v / totA * 100 : 0;
       var w = Math.max(1, Math.round(p));
+      /* 长注记（历次同步记录可达数千字）只露首句、其余折叠，免得净资产表被注记墙淹没 */
+      var noteHtml = "";
+      if (r.note) {
+        var cut = r.note.indexOf("。");
+        if (cut <= 0 || cut > 160) { var semi = r.note.indexOf("；"); if (semi > 0 && semi <= 160) cut = semi; }
+        if (r.note.length > 220 && cut > 0 && cut <= 320) {
+          noteHtml = "<div class='sub-note'>" + esc(r.note.slice(0, cut + 1)) + "</div>"
+            + "<details style='margin-top:2px'><summary style='cursor:pointer;color:#8a8f98;font-size:0.82em'>口径与历次同步记录（展开）</summary>"
+            + "<div class='sub-note'>" + esc(r.note.slice(cut + 1)) + "</div></details>";
+        } else {
+          noteHtml = "<div class='sub-note'>" + esc(r.note) + "</div>";
+        }
+      }
       return "<div class='nw-row'><div class='nw-main'><b>" + esc(r.name) + "</b>"
         + "<div class='nw-bar'><i style=\"width:" + w + "%;background:" + color + "\"></i></div>"
-        + (r.note ? "<div class='sub-note'>" + esc(r.note) + "</div>" : "")
+        + noteHtml
         + (r.as_of ? "<div class='sub-note'>数据时点：" + esc(r.as_of) + "</div>" : "")
         + "</div><div class='nw-nums'><b>" + money(v) + "</b><br>占总资产 " + p.toFixed(1) + "%</div></div>";
     }
