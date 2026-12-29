@@ -397,7 +397,7 @@ var REC_ROTATION = (function(){
   };
   if (now < new Date(2027,6,1)) return {
     quarter: "2027Q2", qLabel: "Q2(4-6月)",
-    chase: { cats: { gas: 5, transit: 5, entertainment: 5 }, cap: 1500, activateBy: "6/14" },
+    chase: { cats: { gas: 5, ev: 5, transit: 5, entertainment: 5 }, cap: 1500, activateBy: "6/14" },
     discover: { cats: {}, cap: 1500 }
   };
   return { quarter: "none", qLabel: "轮转类别待更新", chase: { cats: {}, cap: 1500 }, discover: { cats: {}, cap: 1500 } };
@@ -490,9 +490,9 @@ var REC_CATS = [
       { n: "Bilt Palladium", s: "Bilt 2x(凑比例)", cur: "Bilt", m: 2, rate: "2x≈5%" },
       { n: "Atmos Summit", s: "Atmos 3x", cur: "Atmos", m: 3, rate: "3x≈4.65%" },
       { n: "Marriott Brilliant", s: "Marriott Brilliant 3x", cur: "Marriott", m: 3, rate: "3x≈2.1%" } ] },
-  { g: 1, icon: "⛽", name: "加油",
+  { g: 1, icon: "⛽", name: "加油 / EV 充电",
     why: function() {
-      if (rotOn("chase", "gas") || rotOn("discover", "gas")) return "本季轮转含加油 5x 时先刷轮转卡";
+      if (rotOn("chase", "gas") || rotOn("discover", "gas")) return "本季轮转含加油/EV 充电 5x 时先刷轮转卡（Q2 2027 Chase 两者同季）";
       return "本季无加油轮转；Costco 油站与 Smartly 并列 4%";
     },
     candidates: [
@@ -2836,7 +2836,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-29 14:01 UTC';
+var BUILD_TS='2026-12-29 21:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
