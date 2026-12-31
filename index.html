@@ -2839,7 +2839,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 06:01 UTC';
+var BUILD_TS='2026-12-31 07:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3225,7 +3225,9 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     for (var i = 0; i < ACCT.length; i++) if (ACCT[i].card_name === key && ACCT[i].mask) return " ··" + ACCT[i].mask;
     return "";
   }
-  function daysFromToday(ds){ if (!ds) return null; var t = new Date(); t.setHours(0, 0, 0, 0); var d = new Date(ds + "T00:00:00"); return Math.round((d - t) / 864e5); }
+  // 到期/剩天数按美东日期（2026-12-31 补漏：此前按查看者本地日期，广州先跨年时
+  // 12/31 到期的 credit 提前约13小时显示「已过期」并从待用总额消失；与 REC/横幅同口径）
+  function daysFromToday(ds){ if (!ds) return null; var todayStr; try{ todayStr = new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }catch(e){ todayStr = localTodayStr(); } return Math.round((Date.parse(ds + "T00:00:00Z") - Date.parse(todayStr + "T00:00:00Z")) / 864e5); }
   function localTodayStr(){ var t = new Date(); function p(n){ return (n < 10 ? "0" : "") + n; } return t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); }
   // 数据截至时间按浏览者本地日期显示：updated_at 是 UTC，直接 slice 会在 UTC 跨日后显示成用户眼里的「明天」（2026-10-21 晚实测）
   function fmtDateLocal(ts){ if (!ts) return ""; var d = new Date(ts); if (isNaN(d)) return String(ts).slice(0, 10); function p(n){ return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
@@ -3366,7 +3368,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     var cards = feeCardList().slice().sort(function(x, y){ return (x.month || 99) - (y.month || 99); });
     var totFee = 0; cards.forEach(function(c){ totFee += c.fee; });
     var noFee = ACCT.filter(function(a){ return !(Number(a.annual_fee || 0) > 0); }).length;
-    var curM = new Date().getMonth() + 1;
+    var curM; try{ curM = Number(new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",month:"2-digit"}).format(new Date())); }catch(e){ curM = new Date().getMonth() + 1; } /* 美东月份，与到期判定同口径 */
     var html = "<h4 style='color:#4ecdc4;font-size:0.92em;margin:14px 0 4px'>🗓️ 年费时间线</h4>"
       + "<div class='fee-ledger-head'>年费合计 <b style='color:#ffd93d'>" + money(totFee) + "/年</b> · 需留意 <b>" + cards.length
       + " 张</b> · 无年费 " + noFee + " 张（已连接账户口径）</div>";
@@ -3665,8 +3667,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
           totBal += num(a.balance); totStmt += stmtOwed(a); totMin += num(a.min_payment);
           if (a.credit_limit == null) { nNpsl++; } else { nLimit++; totLimit += num(a.credit_limit); totLimitBal += num(a.balance); }
         });
-        var today = new Date(); today.setHours(0, 0, 0, 0);
-        function daysTo(ds){ if (!ds) return null; var d = new Date(ds + "T00:00:00"); return Math.round((d - today) / 864e5); }
+        function daysTo(ds){ return daysFromToday(ds); } /* 美东口径，与 daysFromToday 一致 */
         var dueList = rows.filter(function(a){ return a.due_date && stmtOwed(a) > 0; })
           .map(function(a){ return { a: a, days: daysTo(a.due_date) }; })
           .filter(function(x){ return x.days !== null && x.days >= -1; })
