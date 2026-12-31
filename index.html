@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 16:01 UTC';
+var BUILD_TS='2026-12-31 18:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -2906,9 +2906,9 @@ function fireCalc(){
  /* 主输入校验（2026-12-31 补漏：此前清空/填负数/寿命不大于年龄时照常出数，
     如年支出为负 FI 目标为负、寿命<=年龄逐年表为空却报「撑到」；其余计算器
     早有校验，唯独主计算器没有。非法时清掉旧结果防误读，改对自动重算。） */
- if(!(age>0)||!(ret>0)||!(life>age)||assets<0||save<0||!(spend>0)||part<0||!(real>-0.5&&real<0.5)){
+ if(!fireMainRawOk()||!(age>0)||!(ret>0)||!(life>age)||assets<0||save<0||!(spend>0)||part<0||!(real>-0.5&&real<0.5)){
   document.getElementById('f-verdict').textContent='⚠️ 输入不合法，请修正后再看结果';
-  document.getElementById('f-range').textContent='需满足：当前年龄与退休年龄为正数、预期寿命大于当前年龄、资产/每年投入/兼职收入不为负、年支出为正数、名义回报与通胀推出的实际回报在 -50%~50% 之间。';
+  document.getElementById('f-range').textContent='需满足：九项主输入都要填数字（清空不会按 0 或寿命 95 算）、当前年龄与退休年龄为正数、预期寿命大于当前年龄、资产/每年投入/兼职收入不为负、年支出为正数、名义回报与通胀推出的实际回报在 -50%~50% 之间。';
   ['f-fi','f-coast','f-barista','f-prog','f-year','f-real','f-simfi','f-mile','f-assump'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='—';});
   ['f-tbody','f-scen-tbody','f-alloc-tbody','f-path-tbody','f-path-cards','f-path-timeline','f-alloc-glide'].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML='';});
   ['f-scen-verdict','f-risk-out','f-alloc-out','f-path-rec','f-stress-out'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='⚠️ 主输入修正后自动重算。';});
@@ -2961,6 +2961,7 @@ function fireScenario(o){ // o: assets, save, spend, real, age, retire, life, sw
  return {fi:fi,simFi:simFi,proj:proj,failed:sim.failed,failAge:sim.failAge,retireBalance:sim.retireBalance,endBalance:sim.endBalance,retire:o.retire,spend:o.spend,save:o.save}}
 function scenarioCalc(){
  var tb=document.getElementById('f-scen-tbody');if(!tb)return;
+ if(!fireMainValid()){tb.innerHTML='';var vd0=document.getElementById('f-scen-verdict');if(vd0)vd0.textContent='⚠️ 主输入不合法，修正后自动重算。';return}
  var age=+document.getElementById('f-age').value||0,ret=+document.getElementById('f-retire').value||0,life=+document.getElementById('f-life').value||95;
  var assets=+document.getElementById('f-assets').value||0,save=+document.getElementById('f-save').value||0,spend=+document.getElementById('f-spend').value||0;
  var nom=(+document.getElementById('f-nom').value||0)/100,infl=(+document.getElementById('f-infl').value||0)/100,swr=+document.getElementById('f-swr').value||0.035;
@@ -3056,7 +3057,8 @@ function fireSimulateR(o,realFn,guard){ // like fireSimulate but per-year real r
    a=end}
  return {failed:failed,failAge:failAge,endBalance:a}}
 function fireInputs(){return {age:+document.getElementById('f-age').value||0,ret:+document.getElementById('f-retire').value||0,life:+document.getElementById('f-life').value||95,assets:+document.getElementById('f-assets').value||0,save:+document.getElementById('f-save').value||0,spend:+document.getElementById('f-spend').value||0,nom:(+document.getElementById('f-nom').value||0)/100,infl:(+document.getElementById('f-infl').value||0)/100}}
-function fireMainValid(){var o=fireInputs();var partEl=document.getElementById('f-part');var part=partEl?(+partEl.value||0):0;var real=fireRealReturn(o.nom,o.infl);return o.age>0&&o.ret>0&&o.life>o.age&&o.assets>=0&&o.save>=0&&o.spend>0&&part>=0&&real>-0.5&&real<0.5} /* 与 fireCalc 主校验同口径：主输入非法时子计算器改自身输入也不许绕过出数（2026-12-31 补漏） */
+function fireMainRawOk(){return ['f-age','f-retire','f-life','f-assets','f-save','f-spend','f-nom','f-infl','f-part'].every(function(id){var e=document.getElementById(id);return !e||(e.value!==''&&e.value!==null&&!isNaN(+e.value))})} /* 主输入清空不许默默按 0/寿命 95 算（2027-01-01 补漏） */
+function fireMainValid(){if(!fireMainRawOk())return false;var o=fireInputs();var partEl=document.getElementById('f-part');var part=partEl?(+partEl.value||0):0;var real=fireRealReturn(o.nom,o.infl);return o.age>0&&o.ret>0&&o.life>o.age&&o.assets>=0&&o.save>=0&&o.spend>0&&part>=0&&real>-0.5&&real<0.5} /* 与 fireCalc 主校验同口径：主输入非法时子计算器改自身输入也不许绕过出数（2026-12-31 补漏） */
 function mcRun(o,sigma,guard,seed,n){var rng=fireRng(seed),mu=fireRealReturn(o.nom,o.infl),ends=[],ok=0;
  for(var t=0;t<n;t++){var r=fireSimulateR(o,function(){var x=mu+sigma*fireGauss(rng);return Math.max(-0.95,x)},guard);ends.push(r.endBalance);if(!r.failed)ok++}
  ends.sort(function(x,y){return x-y});
@@ -3067,7 +3069,7 @@ function riskCalc(){
  if(!fireMainValid()){out.textContent='⚠️ 主输入不合法，修正后自动重算。';return}
  var o=fireInputs(),sigma=(+document.getElementById('f-risk-sigma').value||0)/100;
  var guardSel=document.getElementById('f-risk-guard').value==='on';
- if(!(sigma>0)||sigma>0.4){out.textContent='⚠️ 波动率 σ 需在 1%–40% 之间，请修正后再看结果。';return}
+ if(!(sigma>=0.01)||sigma>0.4){out.textContent='⚠️ 波动率 σ 需在 1%–40% 之间，请修正后再看结果。';return}
  var n=300,seed=20261013;
  var g=mcRun(o,sigma,true,seed,n),s=mcRun(o,sigma,false,seed,n),cur=guardSel?g:s;
  out.innerHTML='结论（当前选择护栏'+(guardSel?'开':'关')+'）：300 次 Monte Carlo 通过率 <b>'+(cur.rate*100).toFixed(1)+'%</b>（'+(cur.rate>=0.9?'稳健 ✅':(cur.rate>=0.8?'尚可，仍有翻车风险 ⚠️':'风险偏高 ❌ 两次里约有一次以上撑不到底'))+'）· 期末余额 P10 '+fireFmt(cur.p10)+' / P50 '+fireFmt(cur.p50)+' / P90 '+fireFmt(cur.p90)+'<br>'
