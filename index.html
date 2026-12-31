@@ -1256,7 +1256,7 @@ renderRecs();
 <h3 style="margin:12px 0 8px;color:#ffd93d;font-size:.95em">💰 房贷摊还演示（标准等额本息）</h3>
 <div class="fire-grid">
 <label>贷款余额 ($)<input type="number" inputmode="numeric" id="f-loan-bal" value="800000" min="0" step="1000" oninput="loanCalc()"></label>
-<label>年利率 (%)<input type="number" inputmode="decimal" id="f-loan-rate" value="6" step="0.05" oninput="loanCalc()"></label>
+<label>年利率 (%)<input type="number" inputmode="decimal" id="f-loan-rate" value="6" min="0" max="25" step="0.05" oninput="loanCalc()"></label>
 <label>期限 (年)<input type="number" inputmode="numeric" id="f-loan-years" value="30" min="1" max="40" oninput="loanCalc()"></label>
 </div>
 <p id="f-loan-out" style="color:#cfe3ff;font-size:.85em;line-height:1.7;margin:8px 0 0">—</p>
@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 12:01 UTC';
+var BUILD_TS='2026-12-31 13:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -2896,7 +2896,7 @@ function fireSimulate(o){ // o: assets, save, spend, real, age, retire, life
  return {rows:rows,failed:failed,failAge:failAge,retireBalance:retireBalance,endBalance:a}}
 function fireYearNow(){try{return Number(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric'}).format(new Date()))}catch(e){return new Date().getFullYear()}} /* FIRE 年份按美西（2026-12-31 补漏：此前本地年份，广州跨年夜达标年份/逐年表整体早一年） */
 function fireProject(assets,save,real,fi,age){var a=assets,year=fireYearNow();if(a>=fi)return{age:age,year:year};for(var i=1;i<=80;i++){a=a*(1+real)+save;if(a>=fi)return{age:age+i,year:year+i}}return null}
-function fireFmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function fireFmt(n){return '$'+(Math.round(n)||0).toLocaleString('en-US')}
 function fireCalc(){
  var age=+document.getElementById('f-age').value||0,ret=+document.getElementById('f-retire').value||0,life=+document.getElementById('f-life').value||95;
  var assets=+document.getElementById('f-assets').value||0,save=+document.getElementById('f-save').value||0,spend=+document.getElementById('f-spend').value||0;
@@ -3032,9 +3032,14 @@ function loanAmortize(balance,annualRate,years){var n=Math.round(years*12),r=ann
  var bal=balance,bal12=null,totalInterest=0,monotonic=true,prev=balance;
  for(var i=1;i<=n;i++){var interest=bal*r;totalInterest+=interest;bal=bal+interest-pmt;if(i===12)bal12=bal;if(i%12===0){if(bal>prev+0.01)monotonic=false;prev=bal}}
  return {pmt:pmt,bal12:bal12,totalInterest:totalInterest,finalBal:bal,monotonic:monotonic,payoffYears:years}}
-function loanCalc(){var b=+document.getElementById('f-loan-bal').value||0,rate=(+document.getElementById('f-loan-rate').value||0)/100,y=+document.getElementById('f-loan-years').value||0;
- var out=document.getElementById('f-loan-out');if(!out)return;var a=loanAmortize(b,rate,y);
- if(!a){out.textContent='请输入有效的贷款余额与期限。';return}
+function loanCalc(){var out=document.getElementById('f-loan-out');if(!out)return;
+ /* 输入校验（2026-12-31 20:59 轮）：清空利率旧版按 0% 照算、负利率出负总利息、100 年/0.5 年期限照算且第 12 期余额误报 $0。 */
+ var rawB=document.getElementById('f-loan-bal').value,rawR=document.getElementById('f-loan-rate').value,rawY=document.getElementById('f-loan-years').value;
+ var b=+rawB,ratePct=+rawR,y=+rawY;
+ if(rawB===''||rawR===''||rawY===''||!isFinite(b)||!isFinite(ratePct)||!isFinite(y)||b<=0||ratePct<0||ratePct>25||y<1||y>40||Math.round(y)!==y){
+  out.textContent='⚠️ 输入不合法：贷款余额需大于 0，年利率需在 0%–25% 之间，期限需为 1–40 的整年数（清空不按 0 算）。请修正后再看结果。';return}
+ var a=loanAmortize(b,ratePct/100,y);
+ if(!a){out.textContent='⚠️ 输入不合法：贷款余额需大于 0，年利率需在 0%–25% 之间，期限需为 1–40 的整年数。请修正后再看结果。';return}
  out.textContent='月供 '+fireFmt(a.pmt)+'（精确 $'+a.pmt.toFixed(2)+'）· 第 12 期后余额 '+fireFmt(a.bal12)+' · 总利息 '+fireFmt(a.totalInterest)+' · '+a.payoffYears+' 年还清（期末余额 '+fireFmt(a.finalBal)+'）· 逐年余额单调下降：'+(a.monotonic?'是 ✅':'否 ❌')}
 function fireRng(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 function fireGauss(rng){var u=0,v=0;while(u===0)u=rng();while(v===0)v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
