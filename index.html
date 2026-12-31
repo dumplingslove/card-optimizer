@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 11:01 UTC';
+var BUILD_TS='2026-12-31 12:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -2994,17 +2994,25 @@ function ssFactor(claimAge){var fra=67;claimAge=Math.max(62,Math.min(70,claimAge
 function ssAnnualDemo(piaMonthly,claimAge,curAge){return curAge>=claimAge?piaMonthly*12*ssFactor(claimAge):0}
 function healthDemo(age,magi,acaFull){if(age<65){var share=magi<=85000?0.30:(magi<=150000?0.65:1);return acaFull*share}return 2434.80+2400}
 function paycheckCalc(){
- var piaA=+document.getElementById('f-pia-a').value||0,piaB=+document.getElementById('f-pia-b').value||0;
+ var out0=document.getElementById('f-pay-out');if(!out0)return;
+ /* 输入校验（2026-12-31 补漏：此前清空/填负数照常出数——清空年龄医疗费变少、
+    负 Taxable 余额出现负取款、负支出仍报覆盖、税率 150% 不拦；且年龄 <55 时
+    医疗费被整段跳过计 0，提前退休年份低估。租金净收入可为负（净亏损），不拦。） */
+ var rawIds=['f-pia-a','f-pia-b','f-age-a','f-age-b','f-rent','f-tax','f-aca','f-pay-spend','f-bal-tax','f-bal-trad'];
+ for(var ri=0;ri<rawIds.length;ri++){var rv=document.getElementById(rawIds[ri]).value;if(rv===''||!isFinite(+rv)){out0.innerHTML='⚠️ 输入不合法：每项都要填数字（清空不按 0 算），请修正后再看结果。';return}}
+ var piaA=+document.getElementById('f-pia-a').value,piaB=+document.getElementById('f-pia-b').value;
  var cA=+document.getElementById('f-claim-a').value||67,cB=+document.getElementById('f-claim-b').value||67;
- var ageA=+document.getElementById('f-age-a').value||0,ageB=+document.getElementById('f-age-b').value||0;
- var rent=+document.getElementById('f-rent').value||0,taxR=(+document.getElementById('f-tax').value||0)/100;
- var aca=+document.getElementById('f-aca').value||0,spend=+document.getElementById('f-pay-spend').value||0;
- var balTax=+document.getElementById('f-bal-tax').value||0,balTrad=+document.getElementById('f-bal-trad').value||0;
+ var ageA=+document.getElementById('f-age-a').value,ageB=+document.getElementById('f-age-b').value;
+ var rent=+document.getElementById('f-rent').value,taxR=(+document.getElementById('f-tax').value)/100;
+ var aca=+document.getElementById('f-aca').value,spend=+document.getElementById('f-pay-spend').value;
+ var balTax=+document.getElementById('f-bal-tax').value,balTrad=+document.getElementById('f-bal-trad').value;
+ if(piaA<0||piaB<0||ageA<18||ageA>110||ageB<18||ageB>110||taxR<0||taxR>0.4||aca<0||spend<0||balTax<0||balTrad<0){
+  out0.innerHTML='⚠️ 输入不合法：PIA/ACA 保费/支出/账户余额不能为负，年龄需在 18–110 之间，平均税率需在 0%–40% 之间（租金净收入可为负）。请修正后再看结果。';return}
  var ssA=ssAnnualDemo(piaA,cA,ageA),ssB=ssAnnualDemo(piaB,cB,ageB),ss=ssA+ssB;
  var health=0,tax=0,wdTax=0,wdTrad=0,wdRoth=0,need=spend;
  for(var it=0;it<3;it++){
    var magi=ss+Math.max(0,rent)+wdTrad;
-   health=(ageA>=55?healthDemo(ageA,magi,aca):0)+(ageB>=55?healthDemo(ageB,magi,aca):0);
+   health=healthDemo(ageA,magi,aca)+healthDemo(ageB,magi,aca);
    var wNeed=Math.max(0,spend+health+tax-ss-rent);
    wdTax=Math.min(balTax,wNeed);var rem=wNeed-wdTax;
    wdTrad=Math.min(balTrad,rem);wdRoth=rem-wdTrad;
