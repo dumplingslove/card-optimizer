@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 10:00 UTC';
+var BUILD_TS='2026-12-31 11:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -2902,7 +2902,20 @@ function fireCalc(){
  var assets=+document.getElementById('f-assets').value||0,save=+document.getElementById('f-save').value||0,spend=+document.getElementById('f-spend').value||0;
  var nom=(+document.getElementById('f-nom').value||0)/100,infl=(+document.getElementById('f-infl').value||0)/100,swr=+document.getElementById('f-swr').value||0.035;
  var part=+document.getElementById('f-part').value||0;
- var real=fireRealReturn(nom,infl),fi=fireFINumber(spend,swr),coast=fireCoastNumber(fi,real,ret-age);
+ var real=fireRealReturn(nom,infl);
+ /* 主输入校验（2026-12-31 补漏：此前清空/填负数/寿命不大于年龄时照常出数，
+    如年支出为负 FI 目标为负、寿命<=年龄逐年表为空却报「撑到」；其余计算器
+    早有校验，唯独主计算器没有。非法时清掉旧结果防误读，改对自动重算。） */
+ if(!(age>0)||!(ret>0)||!(life>age)||assets<0||save<0||!(spend>0)||part<0||!(real>-0.5&&real<0.5)){
+  document.getElementById('f-verdict').textContent='⚠️ 输入不合法，请修正后再看结果';
+  document.getElementById('f-range').textContent='需满足：当前年龄与退休年龄为正数、预期寿命大于当前年龄、资产/每年投入/兼职收入不为负、年支出为正数、名义回报与通胀推出的实际回报在 -50%~50% 之间。';
+  ['f-fi','f-coast','f-barista','f-prog','f-year','f-real','f-simfi','f-mile','f-assump'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='—';});
+  ['f-tbody','f-scen-tbody','f-alloc-tbody','f-path-tbody','f-path-cards','f-path-timeline','f-alloc-glide'].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML='';});
+  ['f-scen-verdict','f-risk-out','f-alloc-out','f-path-rec','f-stress-out'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='⚠️ 主输入修正后自动重算。';});
+  var ch=document.getElementById('f-chart');if(ch)ch.innerHTML='';
+  return;
+ }
+ var fi=fireFINumber(spend,swr),coast=fireCoastNumber(fi,real,ret-age);
  var baristaFi=fireFINumber(Math.max(0,spend-part),swr);
  var simYears=Math.max(0,life-ret),simFi=fireSimFI(spend,real,simYears);
  var sim=fireSimulate({assets:assets,save:save,spend:spend,real:real,age:age,retire:ret,life:life});
