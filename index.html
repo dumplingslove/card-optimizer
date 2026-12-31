@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 09:00 UTC';
+var BUILD_TS='2026-12-31 10:00 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -2894,7 +2894,8 @@ function fireSimulate(o){ // o: assets, save, spend, real, age, retire, life
    rows.push({age:age,start:start,growth:growth,flow:flow,end:end,phase:phase,short:false});a=end}
  if(retireBalance===null)retireBalance=a;
  return {rows:rows,failed:failed,failAge:failAge,retireBalance:retireBalance,endBalance:a}}
-function fireProject(assets,save,real,fi,age){var a=assets,year=new Date().getFullYear();if(a>=fi)return{age:age,year:year};for(var i=1;i<=80;i++){a=a*(1+real)+save;if(a>=fi)return{age:age+i,year:year+i}}return null}
+function fireYearNow(){try{return Number(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric'}).format(new Date()))}catch(e){return new Date().getFullYear()}} /* FIRE 年份按美西（2026-12-31 补漏：此前本地年份，广州跨年夜达标年份/逐年表整体早一年） */
+function fireProject(assets,save,real,fi,age){var a=assets,year=fireYearNow();if(a>=fi)return{age:age,year:year};for(var i=1;i<=80;i++){a=a*(1+real)+save;if(a>=fi)return{age:age+i,year:year+i}}return null}
 function fireFmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
 function fireCalc(){
  var age=+document.getElementById('f-age').value||0,ret=+document.getElementById('f-retire').value||0,life=+document.getElementById('f-life').value||95;
@@ -2919,7 +2920,7 @@ function fireCalc(){
  document.getElementById('f-mile').textContent='里程碑：Coast '+(assets>=coast?'已达成 ✅':'未达成（还差 '+fireFmt(coast-assets)+')')+' · Barista '+(assets>=baristaFi?'已达成 ✅':'未达成（还差 '+fireFmt(baristaFi-assets)+')')+' · Full FI '+(assets>=fi?'已达成 ✅':'未达成（完成度 '+(fi>0?(assets/fi*100).toFixed(1):'0')+'%）');
  document.getElementById('f-assump').textContent='关键假设：名义回报 '+(nom*100).toFixed(1)+'% · 通胀 '+(infl*100).toFixed(1)+'% · 实际回报 '+(real*100).toFixed(2)+'%（Fisher 精确式） · SWR '+(swr*100).toFixed(2)+'% · 年支出 '+fireFmt(spend)+' · 每年投入 '+fireFmt(save)+' · 退休年龄 '+ret+' 岁 · 预期寿命 '+life+' 岁。全程实际美元（今天购买力）。税务：估算，非报税级。';
  // yearly cashflow table
- var tb=document.getElementById('f-tbody');if(tb){var yr=new Date().getFullYear();tb.innerHTML=sim.rows.map(function(r){return '<tr'+(r.short?' class="fire-short"':'')+'><td>'+r.age+' 岁（'+(yr+(r.age-age))+'）</td><td>'+r.phase+(r.short?' · 断粮':'')+'</td><td>'+fireFmt(r.start)+'</td><td>'+(r.flow>=0?'+':'−')+fireFmt(Math.abs(r.flow)).replace('$','$')+'</td><td>'+fireFmt(r.growth)+'</td><td>'+fireFmt(r.end)+'</td></tr>'}).join('')}
+ var tb=document.getElementById('f-tbody');if(tb){var yr=fireYearNow();tb.innerHTML=sim.rows.map(function(r){return '<tr'+(r.short?' class="fire-short"':'')+'><td>'+r.age+' 岁（'+(yr+(r.age-age))+'）</td><td>'+r.phase+(r.short?' · 断粮':'')+'</td><td>'+fireFmt(r.start)+'</td><td>'+(r.flow>=0?'+':'−')+fireFmt(Math.abs(r.flow)).replace('$','$')+'</td><td>'+fireFmt(r.growth)+'</td><td>'+fireFmt(r.end)+'</td></tr>'}).join('')}
  scenarioCalc();
  if(document.getElementById('f-risk-out'))riskCalc();if(document.getElementById('f-alloc-tbody'))allocCalc();if(document.getElementById('f-path-tbody'))pathCalc();
  // scenario band chart: conservative / base / optimistic asset trajectories to retirement + coast line
@@ -3237,7 +3238,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
   function daysFromToday(ds){ if (!ds) return null; var todayStr; try{ todayStr = new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }catch(e){ todayStr = localTodayStr(); } return Math.round((Date.parse(ds + "T00:00:00Z") - Date.parse(todayStr + "T00:00:00Z")) / 864e5); }
   function localTodayStr(){ var t = new Date(); function p(n){ return (n < 10 ? "0" : "") + n; } return t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); }
   // 数据截至时间按浏览者本地日期显示：updated_at 是 UTC，直接 slice 会在 UTC 跨日后显示成用户眼里的「明天」（2026-10-21 晚实测）
-  function fmtDateLocal(ts){ if (!ts) return ""; var d = new Date(ts); if (isNaN(d)) return String(ts).slice(0, 10); function p(n){ return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  function fmtDateLocal(ts){ if (!ts) return ""; var d = new Date(ts); if (isNaN(d)) return String(ts).slice(0, 10); try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(d); }catch(e){ function p(n){ return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); } } /* 数据截至按美西日期（2026-12-31 补漏：此前按查看者本地日期，广州看会比美西早一天、甚至显示未来日期） */
   // 待还账单语义（2026-10-21 铁律，2026-12-07 补 overdue 口径）：优先消费写库时的解读结论 statement_status（paid/due/overdue/unknown，由 statement_status_compute.py 依据最低还款与已入账还款流水判定；overdue 仅当 Plaid is_overdue 为真时写入）——banner 与待还合计只认解读，不再自行拿原始账单额+到期日推断逾期；“due 但到期日已过”不等于逾期（还款在途时 Plaid 仍报 is_overdue=false，见 2026-12-06 Smartly ··1875 实案：$572.46 还款 12-05 已发起未落账、到期日 12-06 已过，Plaid is_overdue 仍为 false）。paid/unknown 一律不计待还；仅当解读列缺失（旧数据）才回退最低还款口径：min_payment=0 视为已结清、缺失时按账单额计。
   function stmtOwed(a){ var stmt = a.statement_balance == null ? 0 : Number(a.statement_balance); if (stmt <= 0) return 0; if (a.statement_status) return (a.statement_status === "due" || a.statement_status === "overdue") ? stmt : 0; if (a.min_payment != null && Number(a.min_payment) <= 0) return 0; return stmt; }
   function dueInWindow(rows, n){ var s = 0; rows.forEach(function(a){ if (!a.due_date) return; var stmt = stmtOwed(a); if (stmt <= 0) return; var dd = daysFromToday(a.due_date); if (dd !== null && dd >= -3 && dd < n) s += stmt; }); return s; }
