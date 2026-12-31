@@ -1275,7 +1275,7 @@ renderRecs();
 <label>这一年 B 的年龄<input type="number" inputmode="numeric" id="f-age-b" value="64" min="55" max="100" oninput="paycheckCalc()"></label>
 <label>这一年租金净收入 ($)<input type="number" inputmode="numeric" id="f-rent" value="12000" min="0" step="500" oninput="paycheckCalc()"></label>
 <label>退休平均税率 (%)<input type="number" inputmode="decimal" id="f-tax" value="15" min="0" max="40" step="0.5" oninput="paycheckCalc()"></label>
-<label>ACA 全额保费/人/年 ($)<input type="number" inputmode="numeric" id="f-aca" value="9600" min="0" step="100" oninput="paycheckCalc()"></label>
+<label>ACA 全额保费/人/年 ($)<input type="number" inputmode="numeric" id="f-aca" value="9600" min="0" step="100" oninput="paycheckCalc();pathCalc()"></label>
 <label>Taxable 余额 ($)<input type="number" inputmode="numeric" id="f-bal-tax" value="400000" min="0" step="5000" oninput="paycheckCalc()"></label>
 <label>Traditional 余额 ($)<input type="number" inputmode="numeric" id="f-bal-trad" value="600000" min="0" step="5000" oninput="paycheckCalc()"></label>
 <label>这一年总支出 ($，默认同上年支出)<input type="number" inputmode="numeric" id="f-pay-spend" value="60000" min="0" step="1000" oninput="paycheckCalc()"></label>
@@ -1294,7 +1294,7 @@ renderRecs();
 <h3 style="margin:0 0 8px;color:#ffd93d;font-size:.95em">🎲 风险演示（Monte Carlo + 压力测试 · 均为虚构数字）</h3>
 <p style="color:#aaa;font-size:.8em;line-height:1.7;margin:0 0 8px">上面的结论用的是固定回报；真实世界回报每年不一样。把每年实际回报换成随机抽取（均值 = 上方 Fisher 实际回报，波动率可调），同一计划跑 300 次，看有多少次能撑到预期寿命——中途任一年断粮即算失败，不只看期末余额。固定种子 20261013，同参数重复运行结果逐位一致、可复现。</p>
 <div class="fire-grid">
-<label>年回报波动率 σ (%)<input type="number" inputmode="decimal" id="f-risk-sigma" value="12" min="1" max="40" step="0.5" oninput="riskCalc()"></label>
+<label>年回报波动率 σ (%)<input type="number" inputmode="decimal" id="f-risk-sigma" value="12" min="1" max="40" step="0.5" oninput="riskCalc();pathCalc()"></label>
 <label>护栏规则<select id="f-risk-guard" onchange="riskCalc()"><option value="on" selected>开：大跌年次年自动降支 10%</option><option value="off">关：支出雷打不动</option></select></label>
 </div>
 <p id="f-risk-out" style="color:#cfe3ff;font-size:.85em;line-height:1.8;margin:8px 0 0">—</p>
@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 18:02 UTC';
+var BUILD_TS='2026-12-31 19:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3160,7 +3160,7 @@ function pathCalc(){
  if([rawEmp,rawAca,rawSigma].some(function(v){return v===''||v===null||isNaN(+v)})){pathBad('⚠️ 路径演示三项（雇主医保年成本 / ACA 全额保费 / 波动率 σ）都要填数字，清空不会按 0 或默认值算。请补齐后再看路径表。');return}
  if(+rawEmp<0||+rawAca<0){pathBad('⚠️ 雇主医保年成本与 ACA 全额保费不能为负，请修正。');return}
  var sigma=(+rawSigma)/100;
- if(!(sigma>0)||sigma>0.4){pathBad('⚠️ 波动率 σ 需在 1%–40% 之间，请修正后再看路径表。');return}
+ if(!(sigma>=0.01)||sigma>0.4){pathBad('⚠️ 波动率 σ 需在 1%–40% 之间，请修正后再看路径表。');return} /* σ 下限与 riskCalc/标签 1% 对齐（2027-01-01 补漏：此前 0.5% 能算） */
  var real=fireRealReturn(o.nom,o.infl),swr=+document.getElementById('f-swr').value||0.035;
  var paths=pathSegs(o).map(function(p){
    var det=pathSim(o,p,function(){return real}),mc=pathMC(o,p,sigma,200);
