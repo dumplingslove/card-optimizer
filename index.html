@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2026-12-31 14:02 UTC';
+var BUILD_TS='2026-12-31 15:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3090,10 +3090,13 @@ function allocCalc(){
  var out=document.getElementById('f-alloc-out');
  if(!fireMainValid()){if(out)out.textContent='⚠️ 主输入不合法，修正后自动重算。';tb.innerHTML='';var gl=document.getElementById('f-alloc-glide');if(gl)gl.textContent='';return}
  var o=fireInputs(),infl=o.infl;
- var curStock=+document.getElementById('f-alloc-stock').value||0,curCash=+document.getElementById('f-alloc-cash').value||0;
- var meta=+document.getElementById('f-alloc-meta').value||0,limit=+document.getElementById('f-alloc-limit').value||10;
- if(curStock<0||curCash<0||curStock+curCash>100){out.textContent='⚠️ 当前仓位不合法：股票% 与现金% 都不能为负、两者之和不能超过 100%（剩下的按债券计）。请修正后再看配置表。';tb.innerHTML='';return}
- if(limit<1||limit>50){out.textContent='⚠️ 单一雇主股票上限需在 1%–50% 之间，请修正。';tb.innerHTML='';return}
+ var rawStock=document.getElementById('f-alloc-stock').value,rawCash=document.getElementById('f-alloc-cash').value,rawMeta=document.getElementById('f-alloc-meta').value,rawLimit=document.getElementById('f-alloc-limit').value;
+ var curStock=+rawStock,curCash=+rawCash,meta=+rawMeta,limit=+rawLimit;
+ var allocBad=function(msg){out.textContent=msg;tb.innerHTML='';var gl=document.getElementById('f-alloc-glide');if(gl)gl.textContent=''};
+ if([rawStock,rawCash,rawMeta,rawLimit].some(function(v){return v===''||v===null||isNaN(+v)})){allocBad('⚠️ 配置四项（股票% / 现金% / 雇主股票 $ / 单一雇主上限 %）都要填数字，清空不会按 0 或默认上限算。请补齐后再看配置表。');return}
+ if(curStock<0||curCash<0||curStock+curCash>100){allocBad('⚠️ 当前仓位不合法：股票% 与现金% 都不能为负、两者之和不能超过 100%（剩下的按债券计）。请修正后再看配置表。');return}
+ if(meta<0){allocBad('⚠️ 雇主股票金额不能为负，请修正。');return}
+ if(limit<1||limit>50){allocBad('⚠️ 单一雇主股票上限需在 1%–50% 之间，请修正。');return}
  var curBond=100-curStock-curCash;
  var years=Math.max(0,o.ret-o.age),recStock=allocRecStock(years);
  var ageStock=Math.max(40,Math.min(100,110-o.age));
