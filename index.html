@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2027-01-01 03:01 UTC';
+var BUILD_TS='2027-01-01 05:02 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
@@ -3493,7 +3493,7 @@ document.addEventListener('DOMContentLoaded',function(){if(document.getElementBy
     var periodPlain = qYear + " Q" + (qIdx + 1);
     var periodTxt = periodPlain + (pm && period !== curPeriod ? "（非当前季度，数据尚未切到 " + curPeriod.replace("Q", " Q") + "）" : "");
     $("rotSummary").innerHTML = periodTxt + " 已连接的轮转额度共 <b style='color:#fff'>" + money(connCap) + "</b>，已用 <b style='color:#ffd93d'>" + money(connUsed) + "</b>——该季已过 " + qPct + "%、剩 " + daysLeft + " 天。"
-      + (pool ? "<br>同期超市＋餐饮共花了 <b style='color:#fff'>" + money(Number(pool.used)) + "</b>（已连接卡合计）" + (connUsed > 0 ? "，其中落在轮转卡上的有 " + money(connUsed) + "（明细口径见每张卡备注）。" : "，却没有一笔落在轮转卡上：不是没消费，是消费没走到 5%/7% 的卡上（明细口径见每张卡备注）。") : "");
+      + (pool ? "<br>同期" + esc(pool.cats_text || "轮转类") + "共花了 <b style='color:#fff'>" + money(Number(pool.used)) + "</b>（已连接卡合计）" + (connUsed > 0 ? "，其中落在轮转卡上的有 " + money(connUsed) + "（明细口径见每张卡备注）。" : (Number(pool.used) > 0 ? "，却没有一笔落在轮转卡上：不是没消费，是消费没走到 5% 的卡上（明细口径见每张卡备注）。" : "，本季刚开始、额度全额可用。")) : "");
     $("rotList").innerHTML = cards.map(function(r){
       var cap = Number(r.cap || 1500);
       if (!r.connected) {
