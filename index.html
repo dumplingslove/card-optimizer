@@ -304,15 +304,15 @@ p{text-wrap:pretty}
 </div>
 
 <!-- Q3 -->
-<div class="section quarter-banner">
+<div class="section quarter-banner" id="q4banner">
 <h2 id="q4title">🔄 本季5%轮转 (Q4: Oct-Dec 2026<span id="q4days"></span>)</h2>
 <div class="q-grid">
 <div class="q-card"><h3>Chase Freedom/Flex</h3><ul><li>超市（不含Walmart/Target）</li><li>餐饮（Flex叠加到7%!）</li><li>美国红十字会捐款</li></ul><p style="color:#929292;font-size:0.7em;margin-top:4px">$1,500/卡 · 家庭三份 Chase 额度共 $4,500（Linjun 的老 Freedom 独立一份）· Q4激活已于12/14截止</p></div>
 <div class="q-card"><h3>Discover it®</h3><ul><li>餐饮</li><li>娱乐（史上首次!）</li><li>水电/网费/话费</li></ul><p style="color:#ffd93d;font-size:0.7em;margin-top:4px">⚡先激活再消费，无追溯</p></div>
 </div></div>
-<script>(function(){var el=document.getElementById("q4days");if(!el)return;function etToday(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}}function daysTo(end){return Math.max(0,Math.round((Date.parse(end+"T00:00:00Z")-Date.parse(etToday()+"T00:00:00Z"))/86400000));}var today=etToday();if(today<="2026-12-31"){el.textContent=" · 剩"+(daysTo("2026-12-31")+1)+"天";return;}var t4=document.getElementById("q4title");if(t4)t4.textContent="🔄 上季5%轮转 (Q4: Oct-Dec 2026 · 已结束)";var t1=document.getElementById("q1title");if(t1){if(today<="2027-03-31"){t1.textContent="🔄 本季5%轮转 (Q1 2027: Jan-Mar · 剩"+(daysTo("2027-03-31")+1)+"天)";}else{t1.textContent="🔄 上季5%轮转 (Q1 2027: Jan-Mar · 已结束)";}}})();</script>
+<script>document.addEventListener("DOMContentLoaded",function(){var el=document.getElementById("q4days");if(!el)return;function etToday(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}}function daysTo(end){return Math.max(0,Math.round((Date.parse(end+"T00:00:00Z")-Date.parse(etToday()+"T00:00:00Z"))/86400000));}var today=etToday();if(today<="2026-12-31"){el.textContent=" · 剩"+(daysTo("2026-12-31")+1)+"天";return;}var t4=document.getElementById("q4title");if(t4)t4.textContent="🔄 上季5%轮转 (Q4: Oct-Dec 2026 · 已结束)";var t1=document.getElementById("q1title");if(t1){if(today<="2027-03-31"){t1.textContent="🔄 本季5%轮转 (Q1 2027: Jan-Mar · 剩"+(daysTo("2027-03-31")+1)+"天)";}else{t1.textContent="🔄 上季5%轮转 (Q1 2027: Jan-Mar · 已结束)";}}var b4=document.getElementById("q4banner"),b1=document.getElementById("q1banner");if(b4&&b1&&b4.parentNode)b4.parentNode.insertBefore(b1,b4);});</script>
 <!-- Q1 2027 -->
-<div class="section quarter-banner">
+<div class="section quarter-banner" id="q1banner">
 <h2 id="q1title">📅 下季5%轮转 (Q1 2027: Jan-Mar · Chase 与 Discover 现均已开放激活)</h2>
 <div class="q-grid">
 <div class="q-card"><h3>Chase Freedom/Flex</h3><ul><li>超市（连续第二季!）</li><li>主流流媒体服务</li></ul><p style="color:#ffd93d;font-size:0.7em;margin-top:4px">⚡12/15起已可激活，3/14前激活可追溯1/1起消费 · $1,500/卡 · 家庭三份 Chase 额度共 $4,500</p></div>
@@ -2846,7 +2846,7 @@ cb();
 <script>
 // Copy the site's share link to clipboard
 var SITE_URL='https://dumplingslove.github.io/card-optimizer/';
-var BUILD_TS='2027-01-01 02:01 UTC';
+var BUILD_TS='2027-01-01 03:01 UTC';
 (function(){var el=document.getElementById('buildStamp');if(el)el.textContent='版本 '+BUILD_TS+'（与最新推送对不上时，点右下角 🔄 强制刷新）'})();
 function frToast(msg){var t=document.getElementById('frToast');if(!t)return;t.textContent=msg;t.classList.add('show')}
 function frStep(p,ms){return Promise.race([p,new Promise(function(res){setTimeout(res,ms)})])}
